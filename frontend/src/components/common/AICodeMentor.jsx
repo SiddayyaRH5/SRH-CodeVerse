@@ -1,12 +1,8 @@
-import { useMemo, useState } from "react"
-import { Bot, ChevronDown, Lightbulb, Send, Sparkles } from "lucide-react"
+import { useCallback, useMemo, useRef, useState } from "react"
+import { ChevronDown, Send } from "lucide-react"
 import { analyzeCode } from "../../utils/mentorGuidance"
+import MentorIdentity from "./MentorIdentity"
 
-/**
- * Local mentoring heuristics. There is no AI service connected to this
- * deployment, so every response is derived from the actual code, problem and
- * submission result supplied by the page. Nothing is fabricated.
- */
 const MODES = [
   ["hint", "Get a hint"],
   ["debug", "Debug"],
@@ -14,42 +10,57 @@ const MODES = [
   ["concept", "Explain"],
 ]
 
+const GREETING = {
+  id: "inline-mentor-greeting",
+  role: "mentor",
+  text: "Ask about your current problem, code or last submission. Guidance is generated locally from your work.",
+}
+
+/**
+ * Compact inline mentor for the coding workspace. It uses the same single
+ * conversation list as the global drawer, so guidance is never rendered twice.
+ */
 export default function AICodeMentor({ code, problem, result }) {
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState("hint")
   const [question, setQuestion] = useState("")
-  const [thread, setThread] = useState([])
-  const analysis = useMemo(() => analyzeCode(code, problem, result), [code, problem, result])
+  const [messages, setMessages] = useState([GREETING])
+  const idRef = useRef(0)
+  const inFlightRef = useRef(false)
+  const bodyRef = useRef(null)
 
-  const answer = mode === "hint"
-    ? analysis
-    : mode === "debug"
-      ? {
-          title: result?.compileError ? "Start with the compiler error" : result?.status === "FAILED" ? "Start with the first failing test" : "Run a focused edge-case check",
-          body: result?.compileError || (result?.status === "FAILED" ? "Compare the first failed test's expected output with your actual output. Avoid changing multiple parts at once." : "Try empty input, duplicate values, maximum values, and a case where the answer is already obvious."),
-          tips: analysis.tips,
-        }
-      : mode === "optimize"
-        ? {
-            title: "Optimization checklist",
-            body: "Correctness comes first. Then look for repeated work inside loops, unnecessary object creation, and data structures that can improve lookup time.",
-            tips: ["Estimate time complexity.", "Estimate extra space.", "Look for repeated searches or conversions.", "Keep the optimized version readable."],
-          }
-        : {
-            title: "Concept coach",
-            body: problem?.topic ? `Your current problem is about ${problem.topic}. Explain the idea in your own words before coding; that is the fastest way to build durable understanding.` : "Explain the approach aloud before coding. If you can explain it clearly, the implementation usually becomes much easier.",
-            tips: ["Define the invariant.", "Write one worked example.", "Identify the edge case that can break the approach."],
-          }
+  const analysis = useMemo(
+    () => analyzeCode(code, problem, result),
+    [code, problem, result]
+  )
+
+  const buildReply = useCallback((selectedMode) => {
+    if (selectedMode === "debug") {
+      return result?.compileError
+        ? `Start with the compiler error. ${result.compileError}`
+        : result?.status === "FAILED"
+          ? "Start with the first failing test. Compare its expected output with your actual output; change one thing at a time."
+          : "Run a focused edge-case check: empty input, duplicates, maximum values, and a case where the answer is obvious."
+    }
+    if (selectedMode === "optimize") {
+      return `Correctness first, then optimize. ${analysis.tips.join(" ")}`
+    }
+    if (selectedMode === "concept") {
+      return analysis.body
+    }
+    return `${analysis.title}. ${analysis.body} ${analysis.tips.join(" ")}`.trim()
+  }, [analysis, result])
 
   const submitQuestion = () => {
     const text = question.trim()
-    if (!text) return
-    // Guidance stays tied to the real code/result; no answer is invented.
-    setThread((current) => [
-      ...current.slice(-4),
-      { id: `${Date.now()}-${current.length}`, question: text, guidance: answer },
-    ])
+    if (!text || inFlightRef.current) return
+    inFlightRef.current = true
     setQuestion("")
+    const userMessage = { id: `inline-user-${++idRef.current}`, role: "user", text }
+    const mentorMessage = { id: `inline-reply-${++idRef.current}`, role: "mentor", text: buildReply(mode) }
+    setMessages((current) => [...current.slice(-8), userMessage, mentorMessage])
+    inFlightRef.current = false
+    if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight
   }
 
   return (
@@ -61,7 +72,7 @@ export default function AICodeMentor({ code, problem, result }) {
         onClick={() => setOpen((v) => !v)}
       >
         <span className="flex items-center gap-3 text-left">
-          <span className="cv-mentor-icon"><Bot size={19} strokeWidth={2} aria-hidden="true" /></span>
+          <span className="cv-mentor-icon"><MentorIdentity size={24} /></span>
           <span>
             <span className="block text-sm font-bold">AI Code Mentor</span>
             <span className="block text-[11px] text-[var(--cv-muted)]">Local hints, debugging and optimization guidance</span>
@@ -91,20 +102,21 @@ export default function AICodeMentor({ code, problem, result }) {
             ))}
           </div>
 
-          <div className="cv-mentor-message">
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold">
-              <Sparkles size={15} strokeWidth={2} aria-hidden="true" className="text-violet-500" />
-              {answer.title}
-            </p>
-            <p className="mt-2 text-xs leading-5 text-[var(--cv-muted)]">{answer.body}</p>
-            <ul className="mt-3 space-y-2">
-              {answer.tips.map((tip, index) => (
-                <li key={index} className="flex gap-2 text-xs text-[var(--cv-muted)]">
-                  <Lightbulb size={13} strokeWidth={2} aria-hidden="true" className="mt-0.5 shrink-0 text-cyan-500" />
-                  {tip}
-                </li>
-              ))}
-            </ul>
+          <div
+            ref={bodyRef}
+            className="cv-mentor-message cv-mentor-scroll cv-mentor-thread"
+            role="log"
+            aria-live="polite"
+            aria-label="Mentor conversation"
+          >
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`cv-mentor-bubble cv-mentor-bubble--${message.role}`}
+              >
+                {message.text}
+              </div>
+            ))}
           </div>
 
           <div className="mt-3 flex gap-2">
@@ -120,6 +132,7 @@ export default function AICodeMentor({ code, problem, result }) {
               type="button"
               onClick={submitQuestion}
               disabled={!question.trim()}
+              aria-label="Ask the mentor"
               className="cv-toolbar-button cv-toolbar-button--primary inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               <Send size={14} strokeWidth={2} aria-hidden="true" />
@@ -127,21 +140,8 @@ export default function AICodeMentor({ code, problem, result }) {
             </button>
           </div>
 
-          {thread.length > 0 && (
-            <div className="cv-mentor-thread mt-3" aria-live="polite">
-              {thread.map((item) => (
-                <div key={item.id} className="space-y-2">
-                  <p className="cv-mentor-bubble cv-mentor-bubble--user">{item.question}</p>
-                  <p className="cv-mentor-bubble cv-mentor-bubble--mentor">
-                    <strong>{item.guidance.title}.</strong> {item.guidance.tips[0] || item.guidance.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-
           <p className="cv-mentor-notice">
-            Guidance is generated locally from your code, problem and latest result. No AI service is connected, no API keys are used, and the mentor never runs or submits code.
+            Local guidance only. No AI service is connected and your code is never executed or submitted by the mentor.
           </p>
         </div>
       )}
