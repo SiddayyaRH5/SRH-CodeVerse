@@ -74,7 +74,7 @@ function SocialButtons() {
           onClick={() => window.location.assign(provider.url)}
           title={`${provider.key === "google" ? "Google" : "GitHub"} sign-in`}
           style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
-          className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-6 !py-3.5 text-[15px] font-medium
+          className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-4 !py-2.5 text-[13px] font-medium
             transform transition-all duration-500 ease-out
             hover:-translate-y-0.5 hover:border-violet-400/60 hover:shadow-lg hover:shadow-violet-500/20
             active:translate-y-0 active:scale-[0.98]
@@ -142,14 +142,14 @@ function StudentForm() {
       {error && (
         <div
           role="alert"
-          className="mt-6 rounded-xl border border-red-500/20 bg-red-500/10 p-3.5 text-sm text-red-400"
+          className="mt-3 rounded-xl border border-red-500/20 bg-red-500/10 p-2.5 text-[13px] text-red-400"
         >
           {error}
         </div>
       )}
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
         <div>
-          <label className="mb-2 block text-sm font-medium text-[var(--cv-muted)]" htmlFor="register-username">
+          <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="register-username">
             Username
           </label>
           <input
@@ -164,7 +164,7 @@ function StudentForm() {
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium text-[var(--cv-muted)]" htmlFor="register-email">
+          <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="register-email">
             Email address
           </label>
           <input
@@ -180,7 +180,7 @@ function StudentForm() {
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium text-[var(--cv-muted)]" htmlFor="register-password">
+          <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="register-password">
             Password
           </label>
           <div className="relative">
@@ -219,14 +219,14 @@ function StudentForm() {
         </div>
         <button
           disabled={loading}
-          className="cv-primary-btn w-full !py-3.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+          className="cv-primary-btn w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
         >
           {loading ? "Creating account..." : "Create Student Account"} →
         </button>
       </form>
 
       {/* Divider */}
-      <div className="my-6 flex items-center gap-3 text-sm text-[var(--cv-muted)]">
+      <div className="my-4 flex items-center gap-3 text-[13px] text-[var(--cv-muted)]">
         <span className="h-px flex-1 bg-[var(--cv-border)]" />
         OR
         <span className="h-px flex-1 bg-[var(--cv-border)]" />
@@ -262,10 +262,10 @@ function PrototypeForm({ title, fields, onBack }) {
   return (
     <>
       <PrototypeNotice title={title} />
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
         {fields.map((field) => (
           <div key={field.name}>
-            <label className="mb-2 block text-sm font-medium text-[var(--cv-muted)]">
+            <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]">
               {field.label}
               {field.required ? " *" : ""}
             </label>
@@ -313,7 +313,7 @@ function PrototypeForm({ title, fields, onBack }) {
             account type. See the API contract document for the required endpoint.
           </div>
         )}
-        <button type="submit" className="cv-primary-btn w-full !py-3.5">
+        <button type="submit" className="cv-primary-btn w-full !py-2.5">
           {submitted ? "Validated (prototype)" : `Create ${title} Account`} →
         </button>
       </form>
@@ -335,7 +335,7 @@ function Register() {
 
           <div className="relative z-10 max-w-sm self-start">
             <p className="text-sm font-bold text-white/75">START YOUR JOURNEY</p>
-            <h1 className="mt-4 text-5xl font-black leading-[0.94] tracking-tight sm:text-6xl">
+            <h1 className="mt-3 text-[36px] font-black leading-[1.02] tracking-tight sm:text-[42px]">
               Learn.
               <br />
               Practice.
@@ -344,7 +344,7 @@ function Register() {
               <br />
               <span className="text-violet-100">Grow.</span>
             </h1>
-            <p className="mt-5 leading-7 text-white/80">
+            <p className="mt-3 leading-6 text-white/80">
               Join SRH CodeVerse and turn every solved problem into progress you can see.
             </p>
           </div>
@@ -373,9 +373,9 @@ function Register() {
         </section>
 
         <section className="cv-auth-form-side min-w-0">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 sm:mb-12">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
                 {"</>"}
               </span>
               <span className="leading-none">
@@ -393,7 +393,7 @@ function Register() {
 
           <div className="mx-auto w-full max-w-md min-w-0">
             <p className="cv-kicker">CREATE ACCOUNT</p>
-            <h2 className="mt-2 text-4xl font-black tracking-tight sm:text-5xl">
+            <h2 className="mt-2 text-[30px] font-black tracking-tight sm:text-[32px]">
               Build your <span className="cv-gradient-text">future.</span>
             </h2>
             <p className="mt-3 text-[var(--cv-muted)]">

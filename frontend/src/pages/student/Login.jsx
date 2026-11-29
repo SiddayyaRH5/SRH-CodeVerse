@@ -53,7 +53,7 @@ function SocialButtons() {
           onClick={() => window.location.assign(provider.url)}
           title={`${provider.key === "google" ? "Google" : "GitHub"} sign-in`}
           style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
-          className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-6 !py-3.5 text-[15px] font-medium
+          className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-4 !py-2.5 text-[13px] font-medium
             transform transition-all duration-500 ease-out
             hover:-translate-y-0.5 hover:border-violet-400/60 hover:shadow-lg hover:shadow-violet-500/20
             active:translate-y-0 active:scale-[0.98]
@@ -137,9 +137,9 @@ function Login() {
         {/* Login form panel */}
         <section className="cv-auth-form-side min-w-0">
           {/* Brand header */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 sm:mb-12">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
                 {"</>"}
               </span>
 
@@ -163,18 +163,18 @@ function Login() {
           <div className="mx-auto w-full max-w-md min-w-0">
             <p className="cv-kicker">WELCOME BACK</p>
 
-            <h1 className="mt-2 text-4xl font-black tracking-tight sm:text-5xl">
+            <h1 className="mt-2 text-[30px] font-black tracking-tight sm:text-[32px]">
               Welcome <span className="cv-gradient-text">Back!</span>
             </h1>
 
-            <p className="mt-3 leading-6 text-[var(--cv-muted)]">
+            <p className="mt-2 leading-5 text-[var(--cv-muted)]">
               Login to continue your coding journey with SRH CodeVerse.
             </p>
 
             {sessionExpired && !error && (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-sm text-amber-300"
+                className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-[13px] text-amber-300"
               >
                 Your session expired. Please sign in again.
               </div>
@@ -183,19 +183,19 @@ function Login() {
             {error && (
               <div
                 role="alert"
-                className="mt-6 rounded-xl border border-red-500/20 bg-red-500/10 p-3.5 text-sm text-red-400"
+                className="mt-3 rounded-xl border border-red-500/20 bg-red-500/10 p-2.5 text-[13px] text-red-400"
               >
                 {error}
               </div>
             )}
 
             {/* Login form */}
-            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <form onSubmit={handleSubmit} className="mt-4 space-y-3">
               {/* Username */}
               <div>
                 <label
                   htmlFor="login-username"
-                  className="mb-2 block text-sm font-medium text-[var(--cv-muted)]"
+                  className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]"
                 >
                   Username
                 </label>
@@ -220,7 +220,7 @@ function Login() {
                     spellCheck={false}
                     required
                     disabled={loading}
-                    className="cv-input block w-full min-w-0 !py-4 !pl-12 !pr-4"
+                    className="cv-input block w-full min-w-0 !py-2.5 !pl-12 !pr-4"
                   />
                 </div>
               </div>
@@ -229,7 +229,7 @@ function Login() {
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-2 block text-sm font-medium text-[var(--cv-muted)]"
+                  className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]"
                 >
                   Password
                 </label>
@@ -264,7 +264,7 @@ function Login() {
                     autoComplete="current-password"
                     required
                     disabled={loading}
-                    className="cv-input block w-full min-w-0 !py-4 !pl-12 !pr-14"
+                    className="cv-input block w-full min-w-0 !py-2.5 !pl-12 !pr-14"
                   />
 
                   <button
@@ -274,7 +274,7 @@ function Login() {
                       showPassword ? "Hide password" : "Show password"
                     }
                     aria-pressed={showPassword}
-                    className="absolute right-3 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-[var(--cv-muted)] transition hover:bg-violet-500/10 hover:text-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/40"
+                    className="absolute right-3 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--cv-muted)] transition hover:bg-violet-500/10 hover:text-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/40"
                   >
                     {showPassword ? (
                       <svg
@@ -314,7 +314,7 @@ function Login() {
               </div>
 
               {/* Remember me and forgot password */}
-              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                 <label className="flex cursor-pointer items-center gap-2 text-[var(--cv-muted)]">
                   <input
                     type="checkbox"
@@ -336,7 +336,7 @@ function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="cv-primary-btn flex w-full items-center justify-center gap-2 !py-4 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                className="cv-primary-btn flex w-full items-center justify-center gap-2 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
               >
                 {loading ? (
                   <>
@@ -355,7 +355,7 @@ function Login() {
             </form>
 
             {/* Divider */}
-            <div className="my-6 flex items-center gap-3 text-sm text-[var(--cv-muted)]">
+            <div className="my-4 flex items-center gap-3 text-[13px] text-[var(--cv-muted)]">
               <span className="h-px flex-1 bg-[var(--cv-border)]" />
               OR
               <span className="h-px flex-1 bg-[var(--cv-border)]" />
@@ -363,7 +363,7 @@ function Login() {
 
             <SocialButtons />
 
-            <p className="mt-7 text-center text-sm text-[var(--cv-muted)]">
+            <p className="mt-4 text-center text-[13px] text-[var(--cv-muted)]">
               Don&apos;t have an account?{" "}
               <Link
                 to="/register"
@@ -383,7 +383,7 @@ function Login() {
           <div className="relative z-10 max-w-sm self-start">
             <p className="text-sm font-bold text-white/75">SRH CODEVERSE</p>
 
-            <h2 className="mt-4 text-5xl font-black leading-[0.94] tracking-tight sm:text-6xl">
+            <h2 className="mt-3 text-[36px] font-black leading-[1.02] tracking-tight sm:text-[42px]">
               Learn.
               <br />
               Practice.
@@ -393,7 +393,7 @@ function Login() {
               <span className="text-violet-100">Grow.</span>
             </h2>
 
-            <p className="mt-5 leading-7 text-white/80">
+            <p className="mt-3 leading-6 text-white/80">
               Build stronger coding habits, solve practical problems and
               become the developer you want to be.
             </p>
