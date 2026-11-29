@@ -9,11 +9,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import AIMentorDrawer from "./AIMentorDrawer"
 import { AuthProvider } from "../../context/AuthContext"
 import { MentorProvider } from "../../context/MentorContext"
-import { askMentor, getMentorStatus } from "../../api/mentorApi"
+import { askHybridMentor, getMentorStatus, getMentorTopics } from "../../api/mentorApi"
 
 vi.mock("../../api/mentorApi", () => ({
-  askMentor: vi.fn(),
+  askHybridMentor: vi.fn(),
   getMentorStatus: vi.fn(),
+  getMentorTopics: vi.fn(),
 }))
 
 let container
@@ -36,218 +37,198 @@ function renderDrawer() {
 }
 
 async function settle() {
-  await act(async () => { await Promise.resolve(); await Promise.resolve() })
+  await act(async () => {
+    await Promise.resolve()
+    await Promise.resolve()
+    await Promise.resolve()
+  })
 }
 
 function open(c) {
   act(() => c.querySelector('[aria-label="Open AI Code Mentor"]').click())
 }
 
-function selectGemini(c) {
-  act(() => {
-    const button = [...c.querySelectorAll(".cv-mentor-mode-row button")]
-      .find((b) => b.textContent.includes("Gemini"))
-    button.click()
-  })
+function checkConsent(c, index = 0, value = true) {
+  const checkbox = c.querySelectorAll(".cv-mentor-check input")[index]
+  act(() => { if (checkbox.checked !== value) checkbox.click() })
 }
 
-function checkConsent(c, value = true) {
-  const checkbox = c.querySelector(".cv-mentor-check input")
-  act(() => {
-    if (checkbox.checked !== value) checkbox.click()
-  })
-}
-
-function typeMessage(c, text) {
+function send(c, text = "Explain Java OOP with examples.") {
   const input = c.querySelector("#mentor-message-input")
   const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set
   act(() => {
     setter.call(input, text)
     input.dispatchEvent(new Event("input", { bubbles: true }))
   })
-}
-
-function send(c) {
   act(() => c.querySelector('[aria-label="Send message"]').click())
 }
 
-function bubbles(c) {
-  return c.querySelectorAll(".cv-mentor-bubble").length
+function answer(overrides = {}) {
+  return {
+    data: {
+      answer: "A curated built-in answer.",
+      source: "faq",
+      label: "Built-in answer",
+      category: "Java",
+      suggestions: [],
+      notice: "",
+      ...overrides,
+    },
+  }
 }
 
 beforeEach(() => {
   localStorage.setItem("srhcodeverse_token", "mock")
   localStorage.setItem("srhcodeverse_username", "demo")
   localStorage.setItem("srhcodeverse_role", "STUDENT")
-  askMentor.mockReset()
-  getMentorStatus.mockReset()
-  getMentorStatus.mockResolvedValue({ data: { configured: true, enabled: true, keyPresent: true, freeTierOnly: true, model: "gemini-3.8-flash", reason: "configured" } })
-  askMentor.mockResolvedValue({ data: { reply: "Real Gemini answer", status: "connected", source: "gemini", model: "gemini-3.8-flash" } })
+  getMentorStatus.mockResolvedValue({ data: { configured: false, groqConfigured: false, geminiConfigured: false } })
+  getMentorTopics.mockResolvedValue({ data: { categories: ["Java"], suggestions: ["Explain Java OOP with examples."] } })
+  askHybridMentor.mockResolvedValue(answer())
 })
 
 afterEach(() => {
   act(() => root?.unmount())
   container?.remove()
+  vi.clearAllMocks()
 })
 
-describe("Gemini consent", () => {
-  it("shows the free-tier privacy notice only after selecting Gemini", async () => {
+describe("Consent and provider honesty", () => {
+  it("does not request live AI without explicit consent", async () => {
     const c = renderDrawer()
     await settle()
     open(c)
-    expect(c.textContent).not.toContain("Google may use free-tier submitted content")
-    selectGemini(c)
-    expect(c.textContent).toContain("Google may use free-tier submitted content")
-    expect(c.textContent).toContain("Do not share passwords, API keys, tokens, personal information or confidential code.")
-  })
-
-  it("does not call the API without explicit consent", async () => {
-    const c = renderDrawer()
-    await settle()
-    open(c)
-    selectGemini(c)
-    typeMessage(c, "explain java streams")
     await settle()
     send(c)
     await settle()
-    expect(askMentor).not.toHaveBeenCalled()
-    expect(c.textContent).toContain("Local guidance")
+    const payload = askHybridMentor.mock.calls[0][0]
+    expect(payload.consentAccepted).toBe(false)
+    expect(payload.shareContext).toBe(false)
+    expect(payload.context).toBeUndefined()
   })
 
-  it("calls the real API after consent and shows the Gemini answer", async () => {
+  it("requests a live answer only after consent is accepted", async () => {
+    askHybridMentor.mockResolvedValueOnce(answer({
+      answer: "Groq generated this explanation.",
+      source: "groq",
+      label: "Groq · live AI",
+      category: "General",
+      model: "openai/gpt-oss-20b",
+    }))
     const c = renderDrawer()
     await settle()
     open(c)
-    selectGemini(c)
+    await settle()
     checkConsent(c)
-    typeMessage(c, "explain java streams")
-    await settle()
     send(c)
     await settle()
-    expect(askMentor).toHaveBeenCalledTimes(1)
-    expect(askMentor.mock.calls[0][0]).toMatchObject({
-      message: "explain java streams",
-      consentAccepted: true,
-    })
-    expect(c.textContent).toContain("Real Gemini answer")
-    expect(c.textContent).toContain("Connected · Gemini")
+    const payload = askHybridMentor.mock.calls[0][0]
+    expect(payload.consentAccepted).toBe(true)
+    expect(c.textContent).toContain("Groq · live AI")
+    expect(c.textContent).toContain("Groq generated this explanation.")
   })
 
-  it("withdrawing consent returns to local guidance", async () => {
+  it("shares context only when both consent and context sharing are enabled", async () => {
     const c = renderDrawer()
     await settle()
     open(c)
-    selectGemini(c)
-    checkConsent(c)
-    checkConsent(c, false)
-    typeMessage(c, "hello")
     await settle()
+    checkConsent(c, 1)
     send(c)
     await settle()
-    expect(askMentor).not.toHaveBeenCalled()
-    expect(c.textContent).toContain("Local guidance")
+    expect(askHybridMentor.mock.calls[0][0].shareContext).toBe(false)
+
+    checkConsent(c)
+    checkConsent(c, 1)
+    send(c)
+    await settle()
+    expect(askHybridMentor.mock.calls[1][0].shareContext).toBe(true)
+    expect(askHybridMentor.mock.calls[1][0].context).toBeTruthy()
   })
 
-  it("sends context only when the user explicitly enables it", async () => {
+  it("shows a built-in notice when live AI is configured but unavailable", async () => {
+    askHybridMentor.mockResolvedValueOnce(answer({
+      notice: "Live AI is unavailable: Free-tier AI limit reached. Showing a built-in answer instead.",
+    }))
     const c = renderDrawer()
     await settle()
     open(c)
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "debug my code")
     await settle()
     send(c)
     await settle()
-    expect(askMentor.mock.calls[0][0].shareContext).toBe(false)
+    expect(c.textContent).toContain("Live AI is unavailable")
+    expect(c.textContent).toContain("Built-in answer")
+  })
+
+  it("maps 429 to a quota message and 503 to a configuration message", async () => {
+    const c = renderDrawer()
+    await settle()
+    open(c)
+    await settle()
+    askHybridMentor.mockRejectedValueOnce({ response: { status: 429 } })
+    send(c, "quota question")
+    await settle()
+    expect(c.textContent).toContain("Free-tier limit reached")
+
+    askHybridMentor.mockRejectedValueOnce({ response: { status: 503 } })
+    send(c, "config question")
+    await settle()
+    expect(c.textContent).toContain("Live AI is not configured")
+  })
+
+  it("prevents duplicate provider requests from a repeated send", async () => {
+    let resolveAnswer
+    askHybridMentor.mockReturnValue(new Promise((resolve) => { resolveAnswer = resolve }))
+    const c = renderDrawer()
+    await settle()
+    open(c)
+    await settle()
+    send(c, "one question")
+    send(c, "one question")
+    await settle()
+    expect(askHybridMentor).toHaveBeenCalledTimes(1)
+    await act(async () => { resolveAnswer(answer()); await Promise.resolve() })
   })
 })
 
 describe("Backend configuration status", () => {
-  it("shows configuration unavailable instead of claiming Gemini is active", async () => {
-    getMentorStatus.mockResolvedValue({ data: { configured: false, reason: "gemini_disabled" } })
+  it("shows Built-in FAQ when no provider is configured", async () => {
     const c = renderDrawer()
     await settle()
     open(c)
     await settle()
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "hello")
-    await settle()
-    send(c)
-    await settle()
-    expect(c.textContent).toContain("Gemini is not configured on this server. Local coding guidance is available.")
-    expect(c.textContent).not.toContain("Gemini free tier is active")
-    expect(askMentor).not.toHaveBeenCalled()
+    expect(c.querySelector(".cv-mentor-status").textContent).toContain("Built-in FAQ")
+    expect(c.textContent).not.toMatch(/Gemini free tier is active/)
   })
 
-  it("shows active-only footer after a connected response", async () => {
+  it("shows Live AI when a provider is configured", async () => {
+    getMentorStatus.mockResolvedValue({ data: { configured: false, groqConfigured: true, geminiConfigured: false } })
     const c = renderDrawer()
     await settle()
     open(c)
     await settle()
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "hello")
-    await settle()
-    send(c)
-    await settle()
-    expect(c.textContent).toContain("Gemini free tier is active")
-    expect(c.textContent).toContain("Connected · Gemini")
+    expect(c.querySelector(".cv-mentor-status").textContent).toContain("Live AI")
   })
 
-  it("keeps local mode accurate when status fetch fails", async () => {
-    getMentorStatus.mockRejectedValue(new Error("offline"))
+  it("keeps Built-in FAQ accurate when the status fetch fails", async () => {
+    getMentorStatus.mockRejectedValueOnce(new Error("offline"))
     const c = renderDrawer()
     await settle()
     open(c)
     await settle()
-    expect(c.textContent).toContain("Local guidance")
-    expect(c.textContent).not.toContain("Gemini free tier is active")
-  })
-})
-
-describe("Gemini response states", () => {
-  it("maps quota exhaustion and offers local retry", async () => {
-    askMentor.mockRejectedValue({ response: { status: 429 } })
-    const c = renderDrawer()
-    await settle()
-    open(c)
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "hello")
-    await settle()
-    send(c)
-    await settle()
-    expect(c.textContent).toContain("Free-tier limit reached")
-    expect(c.textContent).toContain("Retry with local guidance")
+    expect(c.querySelector(".cv-mentor-status").textContent).toContain("Built-in FAQ")
   })
 
-  it("maps configuration unavailable", async () => {
-    askMentor.mockRejectedValue({ response: { status: 503 } })
+  it("loads categories and suggestions from the backend topic endpoint", async () => {
+    getMentorTopics.mockResolvedValue({
+      data: { categories: ["React", "Career"], suggestions: ["Explain React hooks."] },
+    })
     const c = renderDrawer()
     await settle()
     open(c)
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "hello")
     await settle()
-    send(c)
-    await settle()
-    expect(c.textContent).toContain("Configuration unavailable")
-  })
-
-  it("prevents duplicate provider requests from a repeated send", async () => {
-    const c = renderDrawer()
-    await settle()
-    open(c)
-    selectGemini(c)
-    checkConsent(c)
-    typeMessage(c, "hello")
-    await settle()
-    const button = c.querySelector('[aria-label="Send message"]')
-    act(() => { button.click(); button.click() })
-    await settle()
-    expect(askMentor).toHaveBeenCalledTimes(1)
-    expect(bubbles(c)).toBe(3) // greeting + one user message + one reply
+    const chips = [...c.querySelectorAll(".cv-mentor-chip")].map((b) => b.textContent)
+    expect(chips).toContain("React")
+    expect(chips).toContain("Career")
+    expect(c.textContent).toContain("Explain React hooks.")
   })
 })

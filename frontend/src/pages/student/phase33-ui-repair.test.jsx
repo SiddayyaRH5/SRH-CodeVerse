@@ -12,8 +12,14 @@ import AIMentorDrawer from "../../components/common/AIMentorDrawer"
 import { AuthProvider } from "../../context/AuthContext"
 import { MentorProvider } from "../../context/MentorContext"
 import * as analyticsApi from "../../api/analyticsApi"
+import * as mentorApi from "../../api/mentorApi"
 
 vi.mock("../../api/analyticsApi", () => ({ getAnalytics: vi.fn() }))
+vi.mock("../../api/mentorApi", () => ({
+  askHybridMentor: vi.fn(),
+  getMentorStatus: vi.fn(),
+  getMentorTopics: vi.fn(),
+}))
 
 // jsdom has no layout engine; verify component/data wiring here and use the
 // browser check for actual SVG geometry.
@@ -180,6 +186,11 @@ describe("AI Code Mentor drawer", () => {
     localStorage.setItem("srhcodeverse_token", "mock")
     localStorage.setItem("srhcodeverse_username", "demo")
     localStorage.setItem("srhcodeverse_role", "STUDENT")
+    mentorApi.getMentorStatus.mockResolvedValue({ data: { configured: false } })
+    mentorApi.getMentorTopics.mockResolvedValue({ data: { categories: [], suggestions: [] } })
+    mentorApi.askHybridMentor.mockResolvedValue({
+      data: { answer: "A built-in FAQ answer.", source: "faq", label: "Built-in answer", suggestions: [], notice: "" },
+    })
   })
 
   function renderDrawer() {
@@ -221,8 +232,7 @@ describe("AI Code Mentor drawer", () => {
     act(() => send.click())
     await settle()
     expect(c.textContent).toContain("How do I start?")
-    expect(c.textContent.toLowerCase()).toContain("local")
-    expect(c.textContent).toContain("No AI service is connected")
+    expect(c.textContent).toContain("Built-in answer")
     expect(c.textContent).not.toMatch(/rzp_live_|sk-[A-Za-z0-9]{16,}/)
   })
 })
