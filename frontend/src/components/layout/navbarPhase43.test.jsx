@@ -59,26 +59,42 @@ describe("Compact navigation and inline More expansion", () => {
     await settle()
     expect([...c.querySelectorAll(".cv-nav-primary > .cv-nav-link")].map((a) => a.textContent.trim()))
       .toEqual(["Home", "Courses", "Practice", "Live Arena"])
-    expect(moreButton(c).textContent).toContain("More")
+    expect(moreButton(c).textContent.trim()).toBe("More")
     expect(moreButton(c).getAttribute("aria-expanded")).toBe("false")
     expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
+    expect(c.textContent).not.toContain("Less")
   })
 
-  it("expands all six More links inline and collapses them again", async () => {
+  it("keeps More as the only toggle while expanding and collapsing inline links", async () => {
+    const c = renderNav()
+    await settle()
+    const toggle = moreButton(c)
+    expect(toggle.textContent.trim()).toBe("More")
+
+    act(() => toggle.click())
+    await settle()
+    expect(c.querySelector(".cv-nav-inline-links").className).toContain("is-open")
+    expect(toggle.textContent.trim()).toBe("More")
+    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(inlineLinks(c).map((a) => a.textContent.trim())).toEqual([
+      "Interview Arena", "Learning Path", "Analytics", "Roadmap", "Certificates", "Leaderboard",
+    ])
+    expect(c.textContent).not.toContain("Less")
+
+    act(() => toggle.click())
+    await settle()
+    expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
+    expect(toggle.textContent.trim()).toBe("More")
+    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(c.textContent).not.toContain("Less")
+  })
+
+  it("never renders a separate Less control", async () => {
     const c = renderNav()
     await settle()
     act(() => moreButton(c).click())
     await settle()
-    expect(c.querySelector(".cv-nav-inline-links").className).toContain("is-open")
-    expect(moreButton(c).textContent).toContain("Less")
-    expect(moreButton(c).getAttribute("aria-expanded")).toBe("true")
-    expect(inlineLinks(c).map((a) => a.textContent.trim())).toEqual([
-      "Interview Arena", "Learning Path", "Analytics", "Roadmap", "Certificates", "Leaderboard",
-    ])
-    act(() => moreButton(c).click())
-    await settle()
-    expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
-    expect(moreButton(c).textContent).toContain("More")
+    expect([...c.querySelectorAll("button")].filter((b) => b.textContent.trim() === "Less").length).toBe(0)
   })
 
   it("navigates through every expanded route and collapses after selection", async () => {
@@ -152,9 +168,14 @@ describe("Compact navigation and inline More expansion", () => {
     const labels = [...menu.querySelectorAll("a")].map((a) => a.textContent.trim())
     expect(labels).toContain("Interview Arena")
     expect(labels).toContain("Leaderboard")
+    expect(labels).toContain("My Submissions")
     expect(labels).toContain("Workspaces")
+    const headings = [...menu.querySelectorAll(".cv-mobile-nav-heading")].map((h) => h.textContent.trim())
+    expect(headings).toEqual(["Explore", "More"])
+    expect(document.body.style.overflow).toBe("hidden")
     act(() => c.querySelector('[aria-label="Close menu"]').click())
     await settle()
     expect(c.querySelector(".cv-mobile-nav").className).not.toContain("is-open")
+    expect(document.body.style.overflow).not.toBe("hidden")
   })
 })

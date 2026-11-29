@@ -8,7 +8,7 @@ import {
   Bell,
   BookOpen,
   ChevronDown,
-  ChevronUp,
+  ClipboardList,
   Code2,
   House,
   Map,
@@ -37,6 +37,11 @@ const MORE_LINKS = [
   { label: "Roadmap", to: "/roadmap", icon: Map },
   { label: "Certificates", to: "/certificates", icon: Award },
   { label: "Leaderboard", to: "/leaderboard", icon: Trophy },
+]
+
+const MOBILE_MORE_LINKS = [
+  ...MORE_LINKS,
+  { label: "My Submissions", to: "/my-submissions", icon: ClipboardList },
 ]
 
 function Navbar() {
@@ -78,6 +83,14 @@ function Navbar() {
     setMoreOpen(false)
   }, [location.pathname])
 
+  // Prevent the page behind the drawer from scrolling while it is open.
+  useEffect(() => {
+    if (!mobileNavOpen) return undefined
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => { document.body.style.overflow = previous }
+  }, [mobileNavOpen])
+
   const handleLogout = () => {
     logout()
     setMenuOpen(false)
@@ -95,7 +108,7 @@ function Navbar() {
     `cv-nav-link font-medium ${extra} ${isActive(to) ? "active" : ""}`
 
   const mobileLinkClass = (to) =>
-    `px-3 py-2.5 rounded-xl flex items-center gap-2.5 ${
+    `cv-mobile-nav-link px-3 rounded-xl flex items-center gap-2.5 ${
       isActive(to)
         ? "bg-violet-500/10 text-violet-400 font-bold"
         : "text-[var(--cv-muted)] hover:bg-[var(--cv-surface-2)]"
@@ -212,12 +225,13 @@ function Navbar() {
               aria-controls="cv-nav-inline-links"
               onClick={() => setMoreOpen((value) => !value)}
             >
-              {moreOpen ? "Less" : "More"}
-              {moreOpen ? (
-                <ChevronUp size={14} strokeWidth={2} aria-hidden="true" />
-              ) : (
-                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
-              )}
+              More
+              <ChevronDown
+                size={14}
+                strokeWidth={2}
+                aria-hidden="true"
+                className={moreOpen ? "rotate-180 transition-transform" : "transition-transform"}
+              />
             </button>
 
             <div
@@ -265,7 +279,7 @@ function Navbar() {
         {searchField(true)}
 
         <p className="cv-mobile-nav-heading">Explore</p>
-        <div className="grid sm:grid-cols-2 gap-1">
+        <div className="grid gap-1">
           {PRIMARY_LINKS.map(({ label, to, icon: Icon }) => (
             <Link key={to} to={to} className={mobileLinkClass(to)} tabIndex={mobileNavOpen ? 0 : -1}>
               <Icon size={16} strokeWidth={1.9} aria-hidden="true" /> {label}
@@ -274,30 +288,21 @@ function Navbar() {
         </div>
 
         <p className="cv-mobile-nav-heading">More</p>
-        <div className="grid sm:grid-cols-2 gap-1">
-          {MORE_LINKS.map(({ label, to, icon: Icon }) => (
+        <div className="grid gap-1">
+          {MOBILE_MORE_LINKS.map(({ label, to, icon: Icon }) => (
             <Link key={to} to={to} className={mobileLinkClass(to)} tabIndex={mobileNavOpen ? 0 : -1}>
               <Icon size={16} strokeWidth={1.9} aria-hidden="true" /> {label}
             </Link>
           ))}
         </div>
 
-        <div className="mt-3 pt-3 border-t border-[var(--cv-border)] grid sm:grid-cols-2 gap-1">
-          {user && (
-            <>
-              <Link to="/my-submissions" className={mobileLinkClass("/my-submissions")} tabIndex={mobileNavOpen ? 0 : -1}>My Submissions</Link>
-              <Link to="/notifications" className={mobileLinkClass("/notifications")} tabIndex={mobileNavOpen ? 0 : -1}>Notifications</Link>
-              <Link to="/workspace/select" className={mobileLinkClass("/workspace/select")} tabIndex={mobileNavOpen ? 0 : -1}>Workspaces</Link>
-            </>
-          )}
-        </div>
-
-        <div className="mt-3 pt-3 border-t border-[var(--cv-border)] flex gap-2">
+        <div className="cv-mobile-nav-actions mt-3 pt-3 border-t border-[var(--cv-border)] flex gap-2">
           {user ? (
             <>
               <Link to={user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard"} className="cv-secondary-btn flex-1 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>
                 Dashboard
               </Link>
+              <Link to="/workspace/select" className="cv-secondary-btn !py-2" tabIndex={mobileNavOpen ? 0 : -1}>Workspaces</Link>
               <button onClick={handleLogout} className="cv-secondary-btn !text-red-500 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>Logout</button>
             </>
           ) : (
