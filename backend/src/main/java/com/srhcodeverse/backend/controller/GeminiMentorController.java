@@ -41,6 +41,10 @@ public class GeminiMentorController {
                 mentorConfig.hasApiKey(),
                 mentorConfig.isFreeTierOnly(),
                 mentorConfig.model(),
-                mentorConfig.statusReason());
+                mentorConfig.statusReason(),
+                mentorConfig.aiProvider(),
+                mentorConfig.isGroqEnabled() && mentorConfig.hasGroqKey(),
+                mentorConfig.isConfigured(),
+                mentorConfig.aiFallbackMode());
     }
 }

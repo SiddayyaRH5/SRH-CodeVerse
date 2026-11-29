@@ -54,6 +54,27 @@ public class GeminiMentorConfig {
     @Value("${gemini.global-per-minute:30}")
     private int globalPerMinute;
 
+    @Value("${groq.enabled:false}")
+    private boolean groqEnabled;
+
+    @Value("${groq.api.key:}")
+    private String groqApiKey;
+
+    @Value("${groq.model:openai/gpt-oss-20b}")
+    private String groqModel;
+
+    @Value("${ai.provider:groq}")
+    private String aiProvider;
+
+    @Value("${ai.fallback-mode:faq}")
+    private String aiFallbackMode;
+
+    @Value("${ai.connect-timeout-ms:3000}")
+    private int aiConnectTimeoutMs;
+
+    @Value("${ai.response-timeout-ms:20000}")
+    private int aiResponseTimeoutMs;
+
     private boolean hasRealKey() {
         if (apiKey == null || apiKey.isBlank()) return false;
         String trimmed = apiKey.trim();
@@ -108,4 +129,24 @@ public class GeminiMentorConfig {
     public int maxContextChars() { return Math.max(0, maxContextChars); }
     public int perUserPerMinute() { return Math.max(1, perUserPerMinute); }
     public int globalPerMinute() { return Math.max(1, globalPerMinute); }
+
+    public boolean isGroqEnabled() { return groqEnabled; }
+    public boolean hasGroqKey() {
+        return groqApiKey != null && !groqApiKey.isBlank()
+                && !groqApiKey.trim().toUpperCase().startsWith("REPLACE_WITH");
+    }
+    public String groqKey() { return groqApiKey == null ? "" : groqApiKey.trim(); }
+    public String groqModel() {
+        return groqModel == null || groqModel.isBlank() ? "openai/gpt-oss-20b" : groqModel.trim();
+    }
+    public String aiProvider() {
+        String value = aiProvider == null ? "groq" : aiProvider.trim().toLowerCase();
+        return value.isEmpty() ? "groq" : value;
+    }
+    public String aiFallbackMode() {
+        String value = aiFallbackMode == null ? "faq" : aiFallbackMode.trim().toLowerCase();
+        return value.isEmpty() ? "faq" : value;
+    }
+    public int aiConnectTimeoutMs() { return Math.max(500, aiConnectTimeoutMs); }
+    public int aiResponseTimeoutMs() { return Math.max(1000, aiResponseTimeoutMs); }
 }
