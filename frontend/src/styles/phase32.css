@@ -44,6 +44,10 @@
 }
 
 @media (max-width: 1280px) {
+  .cv-nav-search:not(.cv-nav-search--mobile) { flex-basis: 150px; width: 150px; }
+}
+
+@media (max-width: 1023px) {
   .cv-nav-search:not(.cv-nav-search--mobile) { display: none; }
 }
 
@@ -836,7 +840,12 @@
 }
 
 @media (max-width: 480px) {
-  .cv-mentor-fab { right: 14px; bottom: 14px; width: 50px; height: 50px; }
+  .cv-mentor-fab {
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
   .cv-mentor-drawer {
     inset: 10px 10px 74px;
     width: auto;
@@ -845,54 +854,205 @@
   .cv-mentor-bubble { max-width: 92%; }
 }
 
-/* ---------------- Compact navigation ---------------- */
+/* ---------------- Mobile homepage: Popular Courses (Phase 45) ---------------- */
+/* premium.css sets vertical-only padding on cv-premium-section; restore
+   balanced inline padding here so cards never touch the viewport edges. */
+.cv-premium-section.cv-home-courses {
+  padding: 36px 16px 40px;
+}
+
+.cv-home-course-card {
+  min-height: 178px;
+}
+
+@media (min-width: 640px) {
+  .cv-premium-section.cv-home-courses { padding: 48px 24px 56px; }
+}
+
+@media (min-width: 1024px) {
+  .cv-premium-section.cv-home-courses { padding: 64px 32px 72px; }
+}
+
+/* ---------------- Responsive inline navigation (Phase 45) ---------------- */
+.cv-navbar-row {
+  gap: 10px;
+}
+
+/* Override the legacy 56px logo rule in index.css. */
+.cv-navbar .cv-navbar-row img {
+  height: 40px;
+  max-width: 160px;
+}
+
+.cv-navbar-actions {
+  gap: 8px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.cv-nav-primary {
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.cv-nav-link {
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cv-nav-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
 .cv-nav-more-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 7px 11px;
+  gap: 4px;
+  min-height: 34px;
+  padding: 6px 10px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 10px;
   color: var(--cv-muted);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .cv-nav-more-trigger:hover,
-.cv-nav-more-trigger.active {
+.cv-nav-more-trigger.active,
+.cv-nav-more-trigger[aria-expanded="true"] {
   color: var(--cv-primary);
   border-color: rgba(124, 58, 237, 0.4);
   background: rgba(124, 58, 237, 0.08);
 }
 
 .cv-nav-more-trigger:focus-visible,
-.cv-nav-more-item:focus-visible,
-.cv-profile-trigger:focus-visible {
+.cv-nav-inline-link:focus-visible,
+.cv-profile-trigger:focus-visible,
+.cv-mobile-nav a:focus-visible,
+.cv-mobile-nav button:focus-visible {
   outline: 2px solid var(--cv-primary);
   outline-offset: 2px;
 }
 
-.cv-nav-more-menu {
-  max-height: min(70vh, 420px);
+/* Expanded links animate inline on wide desktops and become a compact panel
+   at intermediate widths. Nothing is clipped or horizontally scrolled. */
+.cv-nav-inline-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 320ms;
+}
+
+.cv-nav-inline-links.is-open {
+  max-width: 860px;
+  opacity: 1;
+  visibility: visible;
+  overflow: visible;
+}
+
+.cv-nav-inline-link {
+  padding-block: 8px;
+}
+
+@media (min-width: 1600px) {
+  .cv-navbar-row { gap: 14px; }
+  .cv-nav-primary,
+  .cv-nav-inline-links { gap: 14px; }
+  .cv-nav-inline-links.is-open { max-width: 940px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .cv-nav-inline-links {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 232px;
+    max-width: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: var(--cv-surface);
+    box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.55);
+    transform: translateY(-6px);
+    transition:
+      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease,
+      visibility 280ms,
+      transform 220ms ease,
+      padding 280ms ease;
+  }
+
+  .cv-nav-inline-links.is-open {
+    max-width: 232px;
+    padding: 8px;
+    border-color: var(--cv-border);
+    transform: translateY(0);
+    overflow-y: auto;
+  }
+
+  .cv-nav-inline-link {
+    padding: 7px 9px;
+    border-radius: 9px;
+  }
+
+  .cv-nav-inline-link:hover,
+  .cv-nav-inline-link.active {
+    background: rgba(124, 58, 237, 0.1);
+  }
+}
+
+/* Mobile drawer: always mounted so open and close both animate. */
+/* The More control replaces the hamburger on desktop. */
+@media (min-width: 1024px) {
+  .cv-mobile-menu-trigger { display: none !important; }
+}
+
+@media (max-width: 1023px) {
+  .cv-mobile-menu-trigger { display: inline-flex !important; }
+}
+
+.cv-mobile-nav {
+  max-height: 0;
+  padding-right: 16px;
+  padding-left: 16px;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-top: 0 solid transparent;
+  transition:
+    max-height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    padding 320ms ease;
+}
+
+.cv-mobile-nav.is-open {
+  max-height: calc(100vh - 68px);
+  padding-top: 16px;
+  padding-bottom: 16px;
+  opacity: 1;
   overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-.cv-nav-more-item {
-  color: var(--cv-muted);
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-.cv-nav-more-item svg { color: var(--accent-cyan, #06b6d4); flex: 0 0 auto; }
-
-.cv-nav-more-item:hover,
-.cv-nav-more-item.active {
-  color: var(--cv-text);
-  background: rgba(124, 58, 237, 0.12);
+  border-top-width: 1px;
+  border-top-color: var(--cv-border);
+  box-shadow: 0 16px 30px -20px rgba(15, 23, 42, 0.6);
 }
 
 .cv-mobile-nav-heading {
@@ -909,7 +1069,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cv-nav-more-trigger,
-  .cv-nav-more-item { transition: none !important; }
+  .cv-nav-inline-links,
+  .cv-mobile-nav { transition: none !important; }
 }
 
 /* ---------------- Hybrid AI Mentor (FAQ + live provider) ---------------- */

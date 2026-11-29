@@ -149,13 +149,27 @@ function Landing() {
         </div>
       </section>
 
-    <section className="cv-premium-section max-w-[1280px] mx-auto px-5 sm:px-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"><div><p className="cv-kicker">LEARN WITH STRUCTURE</p><h2 className="text-3xl sm:text-4xl font-black mt-2">Popular Courses</h2><p className="text-[var(--cv-muted)] mt-2">Learn from structured courses designed for beginners to advanced learners.</p></div><Link to="/courses" className="text-sm font-bold text-violet-600 hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">View All Courses <ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></Link></div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        {courses.map(([icon,title,desc,lessons,accent]) => <Link to={`/courses/${({Java:"java-programming",Python:"python-programming",JavaScript:"javascript",React:"react-js","Spring Boot":"spring-boot","Web Development":"html-css"})[title] || ""}`} key={title} className="cv-course-card rounded-2xl p-5 group">
-          <span className="w-12 h-12 rounded-xl grid place-items-center text-2xl" style={{background:`color-mix(in srgb, ${accent} 10%, var(--cv-surface))`}}>{icon}</span><h3 className="font-extrabold mt-5">{title}</h3><p className="text-sm leading-5 text-[var(--cv-muted)] mt-2 min-h-10">{desc}</p><div className="mt-5 flex items-center justify-between"><span className="text-sm font-semibold text-[var(--cv-muted)]">{lessons}</span><span className="w-8 h-8 rounded-full grid place-items-center bg-violet-500/10 text-violet-600 group-hover:bg-violet-600 group-hover:text-white transition"><ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></span></div>
+    <section className="cv-premium-section cv-home-courses max-w-[1280px] mx-auto w-full">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6 sm:mb-8">
+        <div className="min-w-0">
+          <p className="cv-kicker">LEARN WITH STRUCTURE</p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black mt-2">Popular Courses</h2>
+          <p className="text-[var(--cv-muted)] mt-2 max-w-xl leading-6">Learn from structured courses designed for beginners to advanced learners.</p>
+        </div>
+        <Link to="/courses" className="self-start sm:self-end shrink-0 text-[13px] font-bold text-violet-600 hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">View All Courses <ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></Link>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+        {courses.map(([icon,title,desc,lessons,accent]) => <Link to={`/courses/${({Java:"java-programming",Python:"python-programming",JavaScript:"javascript",React:"react-js","Spring Boot":"spring-boot","Web Development":"html-css"})[title] || ""}`} key={title} className="cv-course-card cv-home-course-card flex h-full min-h-[178px] flex-col rounded-2xl p-4 sm:p-5 group">
+          <span className="w-10 h-10 rounded-xl grid place-items-center text-xl" style={{background:`color-mix(in srgb, ${accent} 10%, var(--cv-surface))`}}>{icon}</span>
+          <h3 className="font-bold mt-3">{title}</h3>
+          <p className="text-[13px] leading-5 text-[var(--cv-muted)] mt-1.5">{desc}</p>
+          <div className="mt-auto pt-4 flex items-center justify-between gap-2">
+            <span className="text-[13px] font-semibold text-[var(--cv-muted)]">{lessons}</span>
+            <span className="w-8 h-8 rounded-full grid place-items-center bg-violet-500/10 text-violet-600 group-hover:bg-violet-600 group-hover:text-white transition"><ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></span>
+          </div>
         </Link>)}
       </div>
+      <div className="h-20 sm:hidden" aria-hidden="true" />
     </section>
 
     <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 grid lg:grid-cols-[1.45fr_.75fr] gap-5">
