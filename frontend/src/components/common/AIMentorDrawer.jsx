@@ -3,25 +3,45 @@ import { CircleAlert, RotateCcw, Send, X } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { useMentorContext } from "../../context/useMentorContext"
 import { analyzeCode } from "../../utils/mentorGuidance"
+import { askMentor } from "../../api/mentorApi"
 import MentorIdentity from "./MentorIdentity"
 
 const QUICK_ACTIONS = [
-  ["Explain problem", "concept"],
+  ["Explain problem", "explain"],
   ["Give me a hint", "hint"],
   ["Debug my code", "debug"],
-  ["Time complexity", "optimize"],
+  ["Time complexity", "complexity"],
 ]
 
 const GREETING = {
   id: "mentor-greeting",
   role: "mentor",
-  text: "Ask about your current problem, code or last submission. Guidance is generated locally from your work.",
+  roleLabel: "Local Coding Assistant",
+  text: "Ask about your current problem, code or last submission. Choose Gemini after consent for a real AI answer, or stay in local guidance mode.",
 }
 
-/**
- * Global mentor entry point. No AI service is connected: every reply comes
- * from local heuristics using the current problem, code and result.
- */
+const CONSENT_NOTICE =
+  "Your message and any code or problem context you choose to include will be sent to Google Gemini using its free-tier API. Google may use free-tier submitted content to improve its products. Do not share passwords, API keys, tokens, personal information or confidential code."
+
+const STATUS_LABELS = {
+  idle: "Local guidance",
+  connecting: "Connecting",
+  connected: "Connected · Gemini",
+  quota_exhausted: "Free-tier limit reached",
+  configuration_unavailable: "Configuration unavailable",
+  local: "Local guidance",
+  error: "Connection problem",
+}
+
+function mapProviderError(error) {
+  const status = error?.response?.status
+  if (status === 429) return { status: "quota_exhausted", message: "Free-tier limit reached. Try again later or use local guidance." }
+  if (status === 401 || status === 403 || status === 404 || status === 503) {
+    return { status: "configuration_unavailable", message: "Gemini is not configured for this server. Use local guidance instead." }
+  }
+  return { status: "error", message: "Network problem. Check your connection or use local guidance." }
+}
+
 export default function AIMentorDrawer() {
   const { user } = useAuth()
   const { context } = useMentorContext()
@@ -31,11 +51,18 @@ export default function AIMentorDrawer() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
   const [lastQuestion, setLastQuestion] = useState("")
+  const [connectionStatus, setConnectionStatus] = useState("idle")
+  const [useGemini, setUseGemini] = useState(false)
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const [shareContext, setShareContext] = useState(false)
   const idRef = useRef(0)
   const inFlightRef = useRef(false)
   const inputRef = useRef(null)
   const triggerRef = useRef(null)
   const bodyRef = useRef(null)
+  const messagesRef = useRef(messages)
+
+  useEffect(() => { messagesRef.current = messages }, [messages])
 
   useEffect(() => {
     if (!open) return undefined
@@ -60,37 +87,89 @@ export default function AIMentorDrawer() {
     triggerRef.current?.focus()
   }
 
-  const buildReply = useCallback((mode) => {
+  const localReply = useCallback((action) => {
     const analysis = analyzeCode(context.code || "", context.problem || null, context.result || null)
-    const prefix = mode === "debug" && context.result?.compileError
-      ? "Start with the compiler error. "
-      : mode === "optimize"
-        ? "Correctness first, then optimize. "
-        : ""
-    const tips = analysis.tips.length ? ` ${analysis.tips.join(" ")}` : ""
-    return `${prefix}${analysis.title}. ${analysis.body}${tips}`
+    if (action === "debug") return `Check the first failing case. ${analysis.tips.join(" ")}`
+    if (action === "complexity") return `Correctness first, then complexity. ${analysis.tips.join(" ")}`
+    if (action === "explain") return analysis.body
+    return `${analysis.title}. ${analysis.body} ${analysis.tips.join(" ")}`.trim()
   }, [context])
 
-  const send = useCallback((question, mode = "hint") => {
+  const buildHistory = useCallback(() => messagesRef.current
+      .filter((message) => message.id !== GREETING.id)
+      .slice(-8)
+      .map((message) => ({ role: message.role, content: message.text })),
+  [])
+
+  const buildContext = useCallback(() => ({
+    problemTitle: context.problem?.title || "",
+    problemStatement: context.problem?.description || "",
+    programmingLanguage: context.code ? "java" : "",
+    sourceCode: context.code || "",
+    executionResult: context.result ? JSON.stringify(context.result) : "",
+    compilerError: context.result?.compileError || "",
+    selectedContext: "mentor drawer",
+  }), [context])
+
+  const send = useCallback(async (question, action = "general") => {
     const text = (question ?? input).trim()
     if (!text || inFlightRef.current) return
     inFlightRef.current = true
+    const realRequest = useGemini && consentAccepted
     setError("")
     setLastQuestion(text)
     setInput("")
     setPending(true)
+    setConnectionStatus(realRequest ? "connecting" : "local")
+
+    const userMessage = {
+      id: `mentor-user-${++idRef.current}`,
+      role: "user",
+      source: realRequest ? "gemini" : "local",
+      text,
+    }
+    setMessages((current) => [...current, userMessage])
+
+    let replyText
+    let source = "local"
     try {
-      // One action => one user message and one mentor message, appended atomically.
-      const userMessage = { id: `mentor-user-${++idRef.current}`, role: "user", text }
-      const mentorMessage = { id: `mentor-reply-${++idRef.current}`, role: "mentor", text: buildReply(mode) }
-      setMessages((current) => [...current, userMessage, mentorMessage])
-    } catch {
-      setError("Local guidance could not be generated. Please try again.")
+      if (realRequest) {
+        const response = await askMentor({
+          message: text,
+          mentorAction: action,
+          consentAccepted: true,
+          shareContext,
+          history: buildHistory(),
+          context: shareContext ? buildContext() : undefined,
+        })
+        const data = response.data || {}
+        replyText = data.reply || "The mentor returned an empty answer."
+        source = "gemini"
+        setConnectionStatus(data.status || "connected")
+      } else {
+        replyText = localReply(action)
+        setConnectionStatus("local")
+      }
+    } catch (requestError) {
+      const mapped = mapProviderError(requestError)
+      setConnectionStatus(mapped.status)
+      setError(mapped.message)
+      // Honest fallback: local guidance, clearly labelled as such.
+      replyText = localReply(action)
     } finally {
+      setMessages((current) => [
+        ...current,
+        {
+          id: `mentor-reply-${++idRef.current}`,
+          role: "mentor",
+          source,
+          text: replyText,
+        },
+      ])
       setPending(false)
       inFlightRef.current = false
     }
-  }, [input, buildReply])
+  }, [input, useGemini, consentAccepted, shareContext, buildHistory, buildContext, localReply])
 
   const retry = () => {
     if (lastQuestion) send(lastQuestion)
@@ -121,10 +200,49 @@ export default function AIMentorDrawer() {
               <h2 className="cv-mentor-drawer-title">AI Code Mentor</h2>
               <p className="cv-mentor-drawer-subtitle">Local Coding Assistant</p>
             </div>
+            <span className={`cv-mentor-status cv-mentor-status--${connectionStatus}`} role="status">
+              {STATUS_LABELS[connectionStatus] || "Local guidance"}
+            </span>
             <button type="button" onClick={close} aria-label="Close AI Code Mentor" className="cv-icon-btn">
               <X size={18} strokeWidth={2} aria-hidden="true" />
             </button>
           </header>
+
+          <div className="cv-mentor-consent">
+            <div className="cv-mentor-mode-row" aria-label="Mentor mode">
+              <button type="button" className="cv-mentor-mode" aria-pressed={!useGemini} onClick={() => setUseGemini(false)}>
+                Local
+              </button>
+              <button type="button" className="cv-mentor-mode" aria-pressed={useGemini} onClick={() => setUseGemini(true)}>
+                Gemini (free tier)
+              </button>
+            </div>
+            {useGemini && (
+              <div className="cv-mentor-consent-body">
+                <p className="cv-mentor-notice">{CONSENT_NOTICE}</p>
+                <label className="cv-mentor-check">
+                  <input
+                    type="checkbox"
+                    checked={consentAccepted}
+                    onChange={(event) => setConsentAccepted(event.target.checked)}
+                  />
+                  <span>I consent to sending my message to Google Gemini (free tier).</span>
+                </label>
+                <label className="cv-mentor-check">
+                  <input
+                    type="checkbox"
+                    checked={shareContext}
+                    disabled={!consentAccepted}
+                    onChange={(event) => setShareContext(event.target.checked)}
+                  />
+                  <span>Include my current problem/code/result context.</span>
+                </label>
+                <p className="cv-mentor-consent-hint">
+                  You can withdraw consent any time by unchecking the box or switching to Local.
+                </p>
+              </div>
+            )}
+          </div>
 
           <div
             ref={bodyRef}
@@ -134,11 +252,13 @@ export default function AIMentorDrawer() {
             aria-label="Mentor conversation"
           >
             {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`cv-mentor-bubble cv-mentor-bubble--${message.role}`}
-              >
-                {message.text}
+              <div key={message.id} className="cv-mentor-message-group">
+                <div className={`cv-mentor-bubble cv-mentor-bubble--${message.role}`}>
+                  {message.text}
+                </div>
+                <span className="cv-mentor-source">
+                  {message.source === "gemini" ? "Gemini" : "Local guidance"}
+                </span>
               </div>
             ))}
             {pending && <p className="cv-mentor-pending">Preparing guidance…</p>}
@@ -146,15 +266,15 @@ export default function AIMentorDrawer() {
               <div className="cv-mentor-error" role="alert">
                 <span className="inline-flex items-center gap-1.5"><CircleAlert size={14} aria-hidden="true" /> {error}</span>
                 <button type="button" onClick={retry} className="mt-2 inline-flex items-center gap-1 font-bold underline">
-                  <RotateCcw size={12} aria-hidden="true" /> Retry
+                  <RotateCcw size={12} aria-hidden="true" /> Retry with local guidance
                 </button>
               </div>
             )}
           </div>
 
           <div className="cv-mentor-drawer-actions" aria-label="Mentor quick actions">
-            {QUICK_ACTIONS.map(([label, mode]) => (
-              <button key={mode} type="button" className="cv-mentor-mode" onClick={() => send(label, mode)}>
+            {QUICK_ACTIONS.map(([label, action]) => (
+              <button key={action} type="button" className="cv-mentor-mode" onClick={() => send(label, action)}>
                 {label}
               </button>
             ))}
@@ -190,7 +310,9 @@ export default function AIMentorDrawer() {
             </button>
           </div>
           <p className="cv-mentor-notice cv-mentor-drawer-notice">
-            No AI service is connected in this deployment. Local guidance only. Your code is never executed or submitted by the mentor.
+            {useGemini && consentAccepted
+              ? "Gemini free tier is active. Your message is sent to Google; code/context only if you enabled sharing."
+              : "No AI service is connected in this deployment. Local guidance only. Your code is never executed or submitted by the mentor."}
           </p>
         </aside>
       )}

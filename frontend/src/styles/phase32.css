@@ -845,6 +845,92 @@
   .cv-mentor-bubble { max-width: 92%; }
 }
 
+/* ---------------- Gemini mentor states & consent ---------------- */
+.cv-mentor-status {
+  flex: 0 0 auto;
+  max-width: 108px;
+  padding: 4px 8px;
+  border: 1px solid var(--cv-border);
+  border-radius: 999px;
+  color: var(--cv-muted);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cv-mentor-status--connected { color: #22d3ee; border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.08); }
+.cv-mentor-status--connecting { color: #a5b4fc; border-color: rgba(129, 140, 248, 0.4); background: rgba(129, 140, 248, 0.08); }
+.cv-mentor-status--quota_exhausted,
+.cv-mentor-status--configuration_unavailable,
+.cv-mentor-status--error { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.08); }
+
+.cv-mentor-consent {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--cv-border);
+  background: var(--cv-surface-2);
+}
+
+.cv-mentor-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cv-mentor-consent-body {
+  margin-top: 7px;
+}
+
+.cv-mentor-consent .cv-mentor-notice {
+  margin: 0 0 7px;
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+.cv-mentor-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--cv-text);
+  cursor: pointer;
+}
+
+.cv-mentor-check input {
+  margin-top: 1px;
+  accent-color: #7c3aed;
+}
+
+.cv-mentor-consent-hint {
+  margin-top: 5px;
+  font-size: 9px;
+  color: var(--cv-muted);
+}
+
+.cv-mentor-message-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.cv-mentor-message-group:has(.cv-mentor-bubble--user) {
+  align-items: flex-end;
+}
+
+.cv-mentor-source {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--cv-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-mentor-status { transition: none !important; }
+}
+
 /* ---------------- Compact filter panels ---------------- */
 .cv-compact-filters {
   padding: 14px !important;
