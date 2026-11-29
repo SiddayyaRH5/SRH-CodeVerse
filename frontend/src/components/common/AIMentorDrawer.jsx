@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react"
-import { Bot, CircleAlert, RotateCcw, Send, Sparkles, X } from "lucide-react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { CircleAlert, RotateCcw, Send, X } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { useMentorContext } from "../../context/useMentorContext"
 import { analyzeCode } from "../../utils/mentorGuidance"
+import MentorIdentity from "./MentorIdentity"
 
 const QUICK_ACTIONS = [
   ["Explain problem", "concept"],
@@ -11,23 +12,30 @@ const QUICK_ACTIONS = [
   ["Time complexity", "optimize"],
 ]
 
+const GREETING = {
+  id: "mentor-greeting",
+  role: "mentor",
+  text: "Ask about your current problem, code or last submission. Guidance is generated locally from your work.",
+}
+
 /**
- * Global mentor entry point. There is no AI backend configured in this build,
- * so replies are derived locally from the current problem/code/result. The UI
- * keeps a pending/error contract so a real secure backend can replace the
- * local adapter without changing the interface.
+ * Global mentor entry point. No AI service is connected: every reply comes
+ * from local heuristics using the current problem, code and result.
  */
 export default function AIMentorDrawer() {
   const { user } = useAuth()
   const { context } = useMentorContext()
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState("")
-  const [messages, setMessages] = useState([])
+  const [messages, setMessages] = useState([GREETING])
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
   const [lastQuestion, setLastQuestion] = useState("")
+  const idRef = useRef(0)
+  const inFlightRef = useRef(false)
   const inputRef = useRef(null)
   const triggerRef = useRef(null)
+  const bodyRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
@@ -42,12 +50,17 @@ export default function AIMentorDrawer() {
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [open])
 
+  useEffect(() => {
+    if (!open || !bodyRef.current) return
+    bodyRef.current.scrollTop = bodyRef.current.scrollHeight
+  }, [messages, open])
+
   const close = () => {
     setOpen(false)
     triggerRef.current?.focus()
   }
 
-  const buildReply = (question, mode) => {
+  const buildReply = useCallback((mode) => {
     const analysis = analyzeCode(context.code || "", context.problem || null, context.result || null)
     const prefix = mode === "debug" && context.result?.compileError
       ? "Start with the compiler error. "
@@ -56,28 +69,28 @@ export default function AIMentorDrawer() {
         : ""
     const tips = analysis.tips.length ? ` ${analysis.tips.join(" ")}` : ""
     return `${prefix}${analysis.title}. ${analysis.body}${tips}`
-  }
+  }, [context])
 
-  const send = (question, mode = "hint") => {
-    const text = (question || input).trim()
-    if (!text) return
+  const send = useCallback((question, mode = "hint") => {
+    const text = (question ?? input).trim()
+    if (!text || inFlightRef.current) return
+    inFlightRef.current = true
     setError("")
     setLastQuestion(text)
-    setMessages((current) => [...current, { id: `${Date.now()}-u`, role: "user", text }])
     setInput("")
     setPending(true)
     try {
-      // Local adapter. No network call, no key, no fake AI response.
-      setMessages((current) => [
-        ...current,
-        { id: `${Date.now()}-m`, role: "mentor", text: buildReply(text, mode) },
-      ])
+      // One action => one user message and one mentor message, appended atomically.
+      const userMessage = { id: `mentor-user-${++idRef.current}`, role: "user", text }
+      const mentorMessage = { id: `mentor-reply-${++idRef.current}`, role: "mentor", text: buildReply(mode) }
+      setMessages((current) => [...current, userMessage, mentorMessage])
     } catch {
       setError("Local guidance could not be generated. Please try again.")
     } finally {
       setPending(false)
+      inFlightRef.current = false
     }
-  }
+  }, [input, buildReply])
 
   const retry = () => {
     if (lastQuestion) send(lastQuestion)
@@ -92,41 +105,45 @@ export default function AIMentorDrawer() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open AI Code Mentor"
+        title="AI Code Mentor"
         aria-expanded={open}
         className="cv-mentor-fab"
       >
-        <Bot size={22} strokeWidth={2} aria-hidden="true" />
+        <MentorIdentity size={32} />
         <span className="cv-mentor-fab-dot" aria-hidden="true" />
       </button>
 
       {open && (
         <aside className="cv-mentor-drawer" role="dialog" aria-modal="false" aria-label="AI Code Mentor">
           <header className="cv-mentor-drawer-header">
-            <span className="cv-mentor-icon"><Sparkles size={18} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="cv-mentor-icon"><MentorIdentity size={24} /></span>
             <div className="min-w-0 flex-1">
-              <h2 className="text-sm font-bold">AI Code Mentor</h2>
-              <p className="text-[11px] text-[var(--cv-muted)]">Local contextual guidance</p>
+              <h2 className="cv-mentor-drawer-title">AI Code Mentor</h2>
+              <p className="cv-mentor-drawer-subtitle">Local Coding Assistant</p>
             </div>
             <button type="button" onClick={close} aria-label="Close AI Code Mentor" className="cv-icon-btn">
               <X size={18} strokeWidth={2} aria-hidden="true" />
             </button>
           </header>
 
-          <div className="cv-mentor-drawer-body" aria-live="polite">
-            <p className="cv-mentor-bubble cv-mentor-bubble--mentor">
-              Ask about your current problem, code or last submission. Guidance is generated locally from your work.
-            </p>
+          <div
+            ref={bodyRef}
+            className="cv-mentor-drawer-body cv-mentor-scroll"
+            role="log"
+            aria-live="polite"
+            aria-label="Mentor conversation"
+          >
             {messages.map((message) => (
-              <p
+              <div
                 key={message.id}
                 className={`cv-mentor-bubble cv-mentor-bubble--${message.role}`}
               >
                 {message.text}
-              </p>
+              </div>
             ))}
-            {pending && <p className="text-xs text-[var(--cv-muted)]">Preparing guidance…</p>}
+            {pending && <p className="cv-mentor-pending">Preparing guidance…</p>}
             {error && (
-              <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400" role="alert">
+              <div className="cv-mentor-error" role="alert">
                 <span className="inline-flex items-center gap-1.5"><CircleAlert size={14} aria-hidden="true" /> {error}</span>
                 <button type="button" onClick={retry} className="mt-2 inline-flex items-center gap-1 font-bold underline">
                   <RotateCcw size={12} aria-hidden="true" /> Retry
@@ -135,7 +152,7 @@ export default function AIMentorDrawer() {
             )}
           </div>
 
-          <div className="cv-mentor-drawer-actions">
+          <div className="cv-mentor-drawer-actions" aria-label="Mentor quick actions">
             {QUICK_ACTIONS.map(([label, mode]) => (
               <button key={mode} type="button" className="cv-mentor-mode" onClick={() => send(label, mode)}>
                 {label}
@@ -144,7 +161,9 @@ export default function AIMentorDrawer() {
           </div>
 
           <div className="cv-mentor-drawer-input">
+            <label className="sr-only" htmlFor="mentor-message-input">Message the AI Code Mentor</label>
             <textarea
+              id="mentor-message-input"
               ref={inputRef}
               value={input}
               onChange={(event) => setInput(event.target.value)}
@@ -157,21 +176,21 @@ export default function AIMentorDrawer() {
               rows={2}
               aria-label="Message the AI Code Mentor"
               placeholder="Ask a question… Enter to send, Shift+Enter for a new line"
-              className="cv-input !min-h-[64px] !py-2 !text-xs"
+              className="cv-input cv-mentor-textarea"
             />
             <button
               type="button"
               onClick={() => send(input)}
               disabled={!input.trim() || pending}
               aria-label="Send message"
-              className="cv-toolbar-button cv-toolbar-button--primary inline-flex items-center gap-1.5 disabled:opacity-50"
+              className="cv-toolbar-button cv-toolbar-button--primary cv-mentor-send"
             >
               <Send size={14} strokeWidth={2} aria-hidden="true" />
               Send
             </button>
           </div>
-          <p className="cv-mentor-notice px-4 pb-4">
-            No AI service is connected in this deployment. No API keys are used and the mentor never runs or submits code.
+          <p className="cv-mentor-notice cv-mentor-drawer-notice">
+            No AI service is connected in this deployment. Local guidance only. Your code is never executed or submitted by the mentor.
           </p>
         </aside>
       )}
