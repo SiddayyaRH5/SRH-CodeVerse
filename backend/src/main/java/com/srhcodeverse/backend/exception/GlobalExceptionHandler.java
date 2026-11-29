@@ -27,6 +27,13 @@ public class GlobalExceptionHandler {
                 .body(new ApiError("You are not allowed to perform this action"));
     }
 
+    @ExceptionHandler(GeminiMentorException.class)
+    public ResponseEntity<ApiError> handleGeminiMentor(GeminiMentorException ex) {
+        // Public message is already sanitized; no provider details are logged.
+        return ResponseEntity.status(ex.getHttpStatus())
+                .body(new ApiError(ex.getPublicMessage()));
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiError> handleResponseStatus(ResponseStatusException ex) {
         return ResponseEntity.status(ex.getStatusCode())
