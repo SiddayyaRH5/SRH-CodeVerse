@@ -39,9 +39,9 @@ function FocusTimer() {
       <div className="cv-premium-page flex items-center justify-between mb-2">
         <div>
           <h2 className="font-semibold">Focus Forge ⏱️</h2>
-          <p className="text-xs text-[var(--color-text-secondary)]">25-minute deep-work sessions</p>
+          <p className="text-sm text-[var(--color-text-secondary)]">25-minute deep-work sessions</p>
         </div>
-        <span className="text-xs px-2 py-1 rounded-full bg-[var(--color-forge-500)]/10 text-[var(--color-forge-500)]">
+        <span className="text-sm px-2 py-1 rounded-full bg-[var(--color-forge-500)]/10 text-[var(--color-forge-500)]">
           {mode === "focus" ? "FOCUS" : "BREAK"}
         </span>
       </div>
@@ -102,7 +102,7 @@ function StudyHub() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-6">
-        <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-forge-500)] font-semibold">SRH Learning Suite</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-[var(--color-forge-500)] font-semibold">SRH Learning Suite</p>
         <h1 className="text-3xl font-bold mt-1">Study Hub 🚀</h1>
         <p className="text-sm text-[var(--color-text-secondary)] mt-1">Your private workspace for focused coding practice.</p>
       </div>
@@ -113,7 +113,7 @@ function StudyHub() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <h2 className="font-semibold">Weekly Forge Goal 🎯</h2>
-              <p className="text-xs text-[var(--color-text-secondary)]">Keep a realistic target and build consistency.</p>
+              <p className="text-sm text-[var(--color-text-secondary)]">Keep a realistic target and build consistency.</p>
             </div>
             <select value={goal} onChange={(e) => { const v = Number(e.target.value); setGoal(v); setWeeklyGoal(v) }}
               className="bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg px-3 py-2 text-sm">
@@ -127,15 +127,15 @@ function StudyHub() {
           <div className="h-3 bg-[var(--color-bg-tertiary)] rounded-full overflow-hidden">
             <div className="h-full bg-[var(--color-forge-500)] rounded-full transition-all" style={{ width: `${goalProgress}%` }} />
           </div>
-          <p className="text-xs text-[var(--color-text-secondary)] mt-3">Tip: pair one Easy problem with one Medium problem during each focused session.</p>
+          <p className="text-sm text-[var(--color-text-secondary)] mt-3">Tip: pair one Easy problem with one Medium problem during each focused session.</p>
         </section>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4 mb-6">
         <section className="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <div><h2 className="font-semibold">Saved Problems 🔖</h2><p className="text-xs text-[var(--color-text-secondary)]">{bookmarks.length} bookmarked</p></div>
-            <Link to="/problems" className="text-xs text-[var(--color-forge-500)] hover:underline">Browse problems →</Link>
+            <div><h2 className="font-semibold">Saved Problems 🔖</h2><p className="text-sm text-[var(--color-text-secondary)]">{bookmarks.length} bookmarked</p></div>
+            <Link to="/problems" className="text-sm text-[var(--color-forge-500)] hover:underline">Browse problems →</Link>
           </div>
           {bookmarks.length === 0 ? <p className="text-sm text-[var(--color-text-secondary)] py-6 text-center">Bookmark problems you want to revisit.</p> :
             <div className="space-y-2 max-h-72 overflow-auto">
@@ -143,7 +143,7 @@ function StudyHub() {
                 <div key={p.id} className="flex items-center justify-between gap-3 p-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]">
                   <Link to={`/problems/${p.id}`} className="min-w-0">
                     <p className="font-medium text-sm truncate">{p.title}</p>
-                    <p className="text-xs text-[var(--color-text-secondary)]">{p.topic} · {p.estimatedTimeMinutes} min</p>
+                    <p className="text-sm text-[var(--color-text-secondary)]">{p.topic} · {p.estimatedTimeMinutes} min</p>
                   </Link>
                   <div className="flex items-center gap-2">
                     <DifficultyBadge difficulty={p.difficulty} />
@@ -155,13 +155,13 @@ function StudyHub() {
         </section>
 
         <section className="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-5">
-          <div className="mb-4"><h2 className="font-semibold">Problem Notes 📝</h2><p className="text-xs text-[var(--color-text-secondary)]">{noteCount} saved notes · stored privately in your browser</p></div>
+          <div className="mb-4"><h2 className="font-semibold">Problem Notes 📝</h2><p className="text-sm text-[var(--color-text-secondary)]">{noteCount} saved notes · stored privately in your browser</p></div>
           {bookmarks.length === 0 ? <p className="text-sm text-[var(--color-text-secondary)] py-6 text-center">Open a problem and use Notes to capture your approach.</p> :
             <div className="space-y-2 max-h-72 overflow-auto">
               {bookmarks.map((p) => (
                 <button key={p.id} onClick={() => openNote(p.id)} className="w-full text-left p-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-forge-500)]">
                   <div className="flex justify-between gap-2"><span className="text-sm font-medium truncate">{p.title}</span><span>{notes[String(p.id)] ? "✓" : "＋"}</span></div>
-                  <p className="text-xs text-[var(--color-text-secondary)] mt-1">{notes[String(p.id)] ? notes[String(p.id)].slice(0, 90) : "Add your approach, mistakes, or key insight."}</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] mt-1">{notes[String(p.id)] ? notes[String(p.id)].slice(0, 90) : "Add your approach, mistakes, or key insight."}</p>
                 </button>
               ))}
             </div>}
@@ -172,7 +172,7 @@ function StudyHub() {
         <section className="bg-[var(--color-bg-secondary)] border border-[var(--color-forge-500)]/40 rounded-xl p-5 mb-6">
           <div className="flex justify-between items-center mb-3">
             <h2 className="font-semibold">Note for {bookmarks.find((p) => String(p.id) === String(selectedNote))?.title}</h2>
-            <button onClick={() => setSelectedNote(null)} className="text-xs text-[var(--color-text-secondary)]">Close</button>
+            <button onClick={() => setSelectedNote(null)} className="text-sm text-[var(--color-text-secondary)]">Close</button>
           </div>
           <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} rows={5}
             placeholder="Write your approach, edge cases, mistakes, or what you learned..."
@@ -182,14 +182,14 @@ function StudyHub() {
       )}
 
       <section className="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-5">
-        <div className="mb-4"><h2 className="font-semibold">Java Quick Snippets ⚡</h2><p className="text-xs text-[var(--color-text-secondary)]">Small patterns for revision — not full solutions.</p></div>
+        <div className="mb-4"><h2 className="font-semibold">Java Quick Snippets ⚡</h2><p className="text-sm text-[var(--color-text-secondary)]">Small patterns for revision — not full solutions.</p></div>
         <div className="grid md:grid-cols-3 gap-3">
           {snippets.map(([name, code]) => (
             <div key={name} className="bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg overflow-hidden">
               <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--color-border)]"><span className="text-sm font-medium">{name}</span>
-                <button onClick={() => navigator.clipboard?.writeText(code)} className="text-xs text-[var(--color-forge-500)]">Copy</button>
+                <button onClick={() => navigator.clipboard?.writeText(code)} className="text-sm text-[var(--color-forge-500)]">Copy</button>
               </div>
-              <pre className="p-3 text-xs overflow-auto font-mono text-[var(--color-text-secondary)]">{code}</pre>
+              <pre className="p-3 text-sm overflow-auto font-mono text-[var(--color-text-secondary)]">{code}</pre>
             </div>
           ))}
         </div>

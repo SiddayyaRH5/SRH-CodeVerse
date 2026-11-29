@@ -136,7 +136,7 @@ function StudentForm() {
 
   return (
     <>
-      <p className="mt-2 text-xs text-[var(--cv-muted)]">
+      <p className="mt-2 text-sm text-[var(--cv-muted)]">
         Student registration is connected to the real backend and always creates a STUDENT account.
       </p>
       {error && (
@@ -213,7 +213,7 @@ function StudentForm() {
                   }`}
                 />
               </div>
-              <span className="text-[10px] text-[var(--cv-muted)]">{strength}</span>
+              <span className="text-sm text-[var(--cv-muted)]">{strength}</span>
             </div>
           )}
         </div>
@@ -226,7 +226,7 @@ function StudentForm() {
       </form>
 
       {/* Divider */}
-      <div className="my-6 flex items-center gap-3 text-xs text-[var(--cv-muted)]">
+      <div className="my-6 flex items-center gap-3 text-sm text-[var(--cv-muted)]">
         <span className="h-px flex-1 bg-[var(--cv-border)]" />
         OR
         <span className="h-px flex-1 bg-[var(--cv-border)]" />
@@ -350,8 +350,8 @@ function Register() {
           </div>
 
           <div className="cv-mini-code relative z-10">
-            <div className="mb-3 text-xs text-white/50">learning_path.json</div>
-            <div className="font-mono text-xs leading-7 sm:text-sm">
+            <div className="mb-3 text-sm text-white/50">learning_path.json</div>
+            <div className="font-mono text-sm leading-7 sm:text-sm">
               {"{"}
               <br />
               <span className="inline-block pl-4">

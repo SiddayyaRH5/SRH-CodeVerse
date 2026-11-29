@@ -314,7 +314,7 @@ function Login() {
               </div>
 
               {/* Remember me and forgot password */}
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                 <label className="flex cursor-pointer items-center gap-2 text-[var(--cv-muted)]">
                   <input
                     type="checkbox"
@@ -355,7 +355,7 @@ function Login() {
             </form>
 
             {/* Divider */}
-            <div className="my-6 flex items-center gap-3 text-xs text-[var(--cv-muted)]">
+            <div className="my-6 flex items-center gap-3 text-sm text-[var(--cv-muted)]">
               <span className="h-px flex-1 bg-[var(--cv-border)]" />
               OR
               <span className="h-px flex-1 bg-[var(--cv-border)]" />
@@ -363,7 +363,7 @@ function Login() {
 
             <SocialButtons />
 
-            <p className="mt-7 text-center text-xs text-[var(--cv-muted)]">
+            <p className="mt-7 text-center text-sm text-[var(--cv-muted)]">
               Don&apos;t have an account?{" "}
               <Link
                 to="/register"
@@ -406,7 +406,7 @@ function Login() {
               <i className="h-2 w-2 rounded-full bg-green-400" />
             </div>
 
-            <code className="text-xs leading-6 sm:text-sm">
+            <code className="text-sm leading-6 sm:text-sm">
               <span className="text-violet-300">const</span> developer = {"{"}
               <br />
               <span className="inline-block pl-4">

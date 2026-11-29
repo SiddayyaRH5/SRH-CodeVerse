@@ -4,7 +4,7 @@ export default function PremiumProgress({ value = 0, label, tone = "violet" }) {
   return (
     <div className="w-full">
       {(label !== undefined || label !== null) && (
-        <div className="mb-1.5 flex items-center justify-between text-[11px] text-[var(--cv-muted)]">
+        <div className="mb-1.5 flex items-center justify-between text-sm text-[var(--cv-muted)]">
           {label !== undefined && label !== null && <span>{label}</span>}
           <span className="font-bold">{safe}%</span>
         </div>

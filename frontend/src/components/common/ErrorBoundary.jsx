@@ -79,10 +79,10 @@ class ErrorBoundary extends Component {
 
           {this.props.showDetails !== false && (
             <details className="mt-8 w-full text-left">
-              <summary className="cursor-pointer text-xs text-[var(--cv-muted)]">
+              <summary className="cursor-pointer text-sm text-[var(--cv-muted)]">
                 Technical details
               </summary>
-              <pre className="mt-3 max-h-48 overflow-auto rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-4 text-left text-xs text-[var(--cv-muted)]">
+              <pre className="mt-3 max-h-48 overflow-auto rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-4 text-left text-sm text-[var(--cv-muted)]">
                 {String(error?.message || "Unknown error")}
               </pre>
             </details>

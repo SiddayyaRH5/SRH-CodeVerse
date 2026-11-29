@@ -7,7 +7,7 @@ function DifficultyBadge({ difficulty }) {
 
   return (
     <span
-      className="text-xs font-semibold px-2 py-1 rounded"
+      className="text-sm font-semibold px-2 py-1 rounded"
       style={{ color: colorMap[difficulty], backgroundColor: `${colorMap[difficulty]}1A` }}
     >
       {difficulty}

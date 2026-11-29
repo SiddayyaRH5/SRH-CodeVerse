@@ -88,7 +88,7 @@ function Settings() {
   return (
     <main className="cv-settings-page cv-premium-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-forge-500)]">
+        <p className="mb-2 text-sm font-bold uppercase tracking-[0.22em] text-[var(--color-forge-500)]">
           PREFERENCES
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
@@ -255,7 +255,7 @@ function Settings() {
                 className="cv-theme-toggle shrink-0"
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               >
-                <span className="text-xs">
+                <span className="text-sm">
                   {theme === "dark" ? "Dark" : "Light"}
                 </span>
                 <span className="cv-toggle-track">
@@ -294,7 +294,7 @@ function Settings() {
               <option value="18">18 px — Large</option>
               <option value="20">20 px — Extra large</option>
             </select>
-            <p className="mt-3 text-xs text-[var(--color-text-secondary)]">
+            <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
               This preference is saved in this browser.
             </p>
           </section>

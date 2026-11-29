@@ -122,7 +122,7 @@
   gap: 5px;
   margin: 0;
   color: var(--accent-purple);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
@@ -148,7 +148,7 @@
   margin: 0 0 6px;
   padding-bottom: 8px;
   color: var(--footer-text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -171,7 +171,7 @@
   gap: 9px;
   max-width: 100%;
   color: var(--footer-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   text-decoration: none;
   transition: color 200ms ease, transform 200ms ease;
@@ -221,7 +221,7 @@
   border: 1px solid var(--footer-border);
   border-radius: 999px;
   color: var(--footer-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -264,7 +264,7 @@
 .cv-footer-bottom p {
   margin: 0;
   color: var(--footer-muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -277,7 +277,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--footer-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: color 200ms ease, border-color 200ms ease,
@@ -380,7 +380,7 @@
   }
 
   .cv-footer-description {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .cv-footer-bottom {
@@ -397,7 +397,7 @@
   }
 
   .cv-footer-socials a {
-    font-size: 10px;
+    font-size: 13px;
     padding: 6px 9px;
   }
 }

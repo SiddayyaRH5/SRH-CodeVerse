@@ -27,7 +27,7 @@
 .cv-ad-hero-lead {
   max-width: 58ch;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--cv-muted);
 }
@@ -96,7 +96,7 @@
 
 .cv-ad-stat-label {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--cv-muted);
 }
 
@@ -145,7 +145,7 @@
 }
 
 .cv-ad-panel-kicker {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -173,7 +173,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--cv-muted);
 }
 
@@ -197,7 +197,7 @@
   border: 1px dashed var(--cv-border);
   border-radius: 12px;
   color: var(--cv-muted);
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -223,7 +223,7 @@
 
 .cv-ad-donut-center span {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--cv-muted);
 }
 
@@ -241,13 +241,13 @@
 }
 
 .cv-ad-mastery-name {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   text-transform: capitalize;
 }
 
 .cv-ad-mastery-values {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--cv-muted);
   white-space: nowrap;
 }
@@ -293,13 +293,13 @@
 }
 
 .cv-ad-insight h3 {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .cv-ad-insight p {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--cv-muted);
 }

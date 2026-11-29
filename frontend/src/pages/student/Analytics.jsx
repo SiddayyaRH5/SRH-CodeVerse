@@ -134,7 +134,7 @@ export default function Analytics() {
             See how consistently you code, which difficulty levels you have mastered, and where your next improvement can come from.
           </p>
         </div>
-        <span className="relative inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-violet-500">
+        <span className="relative inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-sm font-bold uppercase tracking-wide text-violet-500">
           <Sparkles size={12} aria-hidden="true" /> Live progress
         </span>
       </section>
@@ -181,8 +181,8 @@ export default function Analytics() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--cv-border)" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fill: "var(--cv-muted)", fontSize: 10 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-                  <YAxis allowDecimals={false} tick={{ fill: "var(--cv-muted)", fontSize: 10 }} tickLine={false} axisLine={false} width={36} />
+                  <XAxis dataKey="date" tick={{ fill: "var(--cv-muted)", fontSize: 12 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+                  <YAxis allowDecimals={false} tick={{ fill: "var(--cv-muted)", fontSize: 12 }} tickLine={false} axisLine={false} width={36} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--cv-text)" }} />
                   <Area
                     type="monotone"
@@ -257,7 +257,7 @@ export default function Analytics() {
               <p className="cv-ad-panel-kicker">Difficulty mastery</p>
               <h2 className="cv-ad-panel-title">Progress by difficulty</h2>
             </div>
-            <span className="text-xs text-[var(--cv-muted)]">Solved out of available</span>
+            <span className="text-sm text-[var(--cv-muted)]">Solved out of available</span>
           </div>
           {difficulty.length === 0 ? (
             <div className="cv-ad-empty">Solve a problem to start tracking difficulty mastery.</div>

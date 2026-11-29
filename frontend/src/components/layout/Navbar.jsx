@@ -91,7 +91,7 @@ function Navbar() {
             <Link
               key={label}
               to={path}
-              className={`cv-nav-link text-xs whitespace-nowrap shrink-0 ${
+              className={`cv-nav-link text-sm whitespace-nowrap shrink-0 ${
                 isActive(path) ? "active" : ""
               }`}
             >
@@ -143,11 +143,11 @@ function Navbar() {
                 onClick={() => setMenuOpen((v) => !v)}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/50 transition"
               >
-                <span className="w-8 h-8 rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white text-xs font-black">
+                <span className="w-8 h-8 rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white text-sm font-black">
                   {user.username?.slice(0, 1)?.toUpperCase() || "S"}
                 </span>
 
-                <span className="max-w-20 truncate text-xs font-bold">
+                <span className="max-w-20 truncate text-sm font-bold">
                   {user.username}
                 </span>
 
@@ -218,14 +218,14 @@ function Navbar() {
             <>
               <Link
                 to="/login"
-                className="cv-secondary-btn !px-4 !py-2.5 !rounded-full text-xs"
+                className="cv-secondary-btn !px-4 !py-2.5 !rounded-full text-sm"
               >
                 Login
               </Link>
 
               <Link
                 to="/register"
-                className="cv-primary-btn !px-5 !py-2.5 !rounded-full text-xs"
+                className="cv-primary-btn !px-5 !py-2.5 !rounded-full text-sm"
               >
                 Sign Up
               </Link>

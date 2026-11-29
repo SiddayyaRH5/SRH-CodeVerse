@@ -80,7 +80,7 @@ function Notifications() {
     <main className="cv-premium-page mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <section className="mb-8 flex flex-col gap-5 rounded-3xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-6 shadow-sm sm:flex-row sm:items-end sm:justify-between sm:p-8">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-violet-500">
+          <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-violet-500">
             Stay on top of your work
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Notifications</h1>
@@ -162,14 +162,14 @@ function Notifications() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full border px-3 py-1 text-[11px] font-bold ${
+                      className={`rounded-full border px-3 py-1 text-sm font-bold ${
                         CATEGORY_STYLES[item.category] || CATEGORY_STYLES.SYSTEM
                       }`}
                     >
                       {String(item.category || "SYSTEM").toUpperCase()}
                     </span>
                     {!item.read && (
-                      <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-600">
+                      <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-sm font-bold text-violet-600">
                         New
                       </span>
                     )}
@@ -177,14 +177,14 @@ function Notifications() {
 
                   <h2 className="mt-3 font-bold">{item.title}</h2>
                   <p className="mt-1 text-sm leading-6 text-[var(--cv-muted)]">{item.body}</p>
-                  <p className="mt-2 text-xs text-[var(--cv-subtle)]">{formatDate(item.createdAt)}</p>
+                  <p className="mt-2 text-sm text-[var(--cv-subtle)]">{formatDate(item.createdAt)}</p>
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   {item.link && (
                     <Link
                       to={item.link}
-                      className="rounded-xl border border-[var(--cv-border)] px-3 py-2 text-xs font-semibold transition hover:bg-black/5"
+                      className="rounded-xl border border-[var(--cv-border)] px-3 py-2 text-sm font-semibold transition hover:bg-black/5"
                     >
                       Open
                     </Link>
@@ -193,7 +193,7 @@ function Notifications() {
                     type="button"
                     onClick={() => handleMarkRead(item.id)}
                     disabled={item.read}
-                    className="rounded-xl border border-[var(--cv-border)] px-3 py-2 text-xs font-semibold transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-xl border border-[var(--cv-border)] px-3 py-2 text-sm font-semibold transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {item.read ? "Read" : "Mark as read"}
                   </button>

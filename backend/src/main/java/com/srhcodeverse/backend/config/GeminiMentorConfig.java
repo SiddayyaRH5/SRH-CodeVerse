@@ -1,5 +1,8 @@
 package com.srhcodeverse.backend.config;
 
+import jakarta.annotation.PostConstruct;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +12,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class GeminiMentorConfig {
+
+    private static final Logger log = LoggerFactory.getLogger(GeminiMentorConfig.class);
 
     @Value("${gemini.api.key:}")
     private String apiKey;
@@ -49,12 +54,43 @@ public class GeminiMentorConfig {
     @Value("${gemini.global-per-minute:30}")
     private int globalPerMinute;
 
+    private boolean hasRealKey() {
+        if (apiKey == null || apiKey.isBlank()) return false;
+        String trimmed = apiKey.trim();
+        return !trimmed.toUpperCase().startsWith("REPLACE_WITH")
+                && !trimmed.toUpperCase().startsWith("YOUR_");
+    }
+
     public boolean isConfigured() {
-        return enabled && apiKey != null && !apiKey.isBlank();
+        return enabled && hasRealKey() && modelIsValid() && freeTierOnly;
+    }
+
+    private boolean modelIsValid() {
+        String value = model();
+        return value.matches("[a-z0-9][a-z0-9._-]{2,60}");
+    }
+
+    /** Non-sensitive internal reason used by diagnostics and error messages. */
+    public String statusReason() {
+        if (!enabled) return "gemini_disabled";
+        if (!hasRealKey()) return "api_key_missing";
+        if (!modelIsValid() || !freeTierOnly) return "invalid_configuration";
+        return "configured";
     }
 
     public String apiKey() {
         return apiKey == null ? "" : apiKey.trim();
+    }
+
+    /** True only for a non-placeholder key value; never returns the value. */
+    public boolean hasApiKey() {
+        return hasRealKey();
+    }
+
+    @PostConstruct
+    void logSafeStatus() {
+        log.info("Gemini mentor status: configured={}, enabled={}, keyPresent={}, freeTierOnly={}, model={}, reason={}",
+                isConfigured(), enabled, hasRealKey(), freeTierOnly, model(), statusReason());
     }
 
     public String model() {

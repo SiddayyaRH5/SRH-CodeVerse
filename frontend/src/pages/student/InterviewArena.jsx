@@ -246,7 +246,7 @@ export default function InterviewArena() {
             <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${session.mode === "TIMED" ? (remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-violet-500/10 text-violet-400") : "bg-emerald-500/10 text-emerald-400"}`}>
               {session.mode === "TIMED" ? `⏱ ${formatTime(remaining)}` : "Practice mode"}
             </span>
-            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" disabled={busy} onClick={submit}>
+            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={submit}>
               {busy ? "Submitting…" : "Submit interview"}
             </button>
           </div>
@@ -260,13 +260,13 @@ export default function InterviewArena() {
             {activeQuestion ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[var(--cv-muted)]">
+                  <span className="text-sm font-bold text-[var(--cv-muted)]">
                     Question {activeIndex + 1} of {session.questions.length} · {activeQuestion.topic} · {activeQuestion.difficulty}
                   </span>
                   <button
                     type="button"
                     onClick={() => save(activeQuestion, { flagged: !activeQuestion.flagged })}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold ${activeQuestion.flagged ? "bg-amber-500/15 text-amber-500" : "bg-[var(--cv-surface-2)] text-[var(--cv-muted)]"}`}
+                    className={`rounded-lg px-2.5 py-1 text-sm font-bold ${activeQuestion.flagged ? "bg-amber-500/15 text-amber-500" : "bg-[var(--cv-surface-2)] text-[var(--cv-muted)]"}`}
                   >
                     {activeQuestion.flagged ? "⚑ Flagged" : "⚐ Flag"}
                   </button>
@@ -286,7 +286,7 @@ export default function InterviewArena() {
                             : "border-[var(--color-border)] hover:border-violet-500/40"
                         }`}
                       >
-                        <span className="mr-2 font-mono text-xs font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
+                        <span className="mr-2 font-mono text-sm font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
                         {option}
                       </button>
                     ))}
@@ -294,7 +294,7 @@ export default function InterviewArena() {
                 ) : (
                   <div className="mt-5">
                     <textarea
-                      className={`cv-input min-h-48 w-full resize-y ${activeQuestion.type === "CODING" ? "font-mono text-xs" : ""}`}
+                      className={`cv-input min-h-48 w-full resize-y ${activeQuestion.type === "CODING" ? "font-mono text-sm" : ""}`}
                       placeholder={activeQuestion.type === "HR"
                         ? "Use the STAR structure: situation, task, action, result…"
                         : "Write your answer…"}
@@ -302,11 +302,11 @@ export default function InterviewArena() {
                       onChange={(event) => updateQuestion(activeQuestion.sessionQuestionId, { answerText: event.target.value })}
                       onBlur={() => save(activeQuestion, {})}
                     />
-                    <button type="button" className="cv-secondary-btn mt-2 !px-3 !py-2 text-xs" onClick={() => save(activeQuestion, {}, true)}>
+                    <button type="button" className="cv-secondary-btn mt-2 !px-3 !py-2 text-sm" onClick={() => save(activeQuestion, {}, true)}>
                       Save answer
                     </button>
                     {activeQuestion.type === "HR" && (
-                      <p className="mt-2 text-xs text-[var(--cv-muted)]">
+                      <p className="mt-2 text-sm text-[var(--cv-muted)]">
                         Behavioural answers are not auto-scored. A reference answer and rubric are shown in the review.
                       </p>
                     )}
@@ -314,7 +314,7 @@ export default function InterviewArena() {
                 )}
 
                 <div className="mt-6 flex flex-wrap justify-between gap-2">
-                  <button type="button" disabled={activeIndex === 0} onClick={() => setActiveIndex((i) => i - 1)} className="cv-secondary-btn inline-flex items-center gap-1.5 !px-4 !py-2 text-xs disabled:opacity-40">
+                  <button type="button" disabled={activeIndex === 0} onClick={() => setActiveIndex((i) => i - 1)} className="cv-secondary-btn inline-flex items-center gap-1.5 !px-4 !py-2 text-sm disabled:opacity-40">
                     <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
                     Previous
                   </button>
@@ -322,7 +322,7 @@ export default function InterviewArena() {
                     type="button"
                     disabled={activeIndex >= session.questions.length - 1}
                     onClick={() => setActiveIndex((i) => i + 1)}
-                    className="cv-primary-btn !px-4 !py-2 text-xs disabled:opacity-40"
+                    className="cv-primary-btn !px-4 !py-2 text-sm disabled:opacity-40"
                   >
                     Next →
                   </button>
@@ -334,7 +334,7 @@ export default function InterviewArena() {
           </div>
 
           <aside className="cv-interview-setup cv-panel h-fit">
-            <p className="text-xs font-black uppercase tracking-wide text-[var(--cv-muted)]">Progress</p>
+            <p className="text-sm font-black uppercase tracking-wide text-[var(--cv-muted)]">Progress</p>
             <p className="mt-1 text-sm font-bold">{answeredCount} / {session.questions.length} answered</p>
             <div className="mt-3 grid grid-cols-5 gap-2">
               {session.questions.map((question, index) => (
@@ -342,7 +342,7 @@ export default function InterviewArena() {
                   key={question.sessionQuestionId}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`grid h-9 place-items-center rounded-lg text-xs font-black ${
+                  className={`grid h-9 place-items-center rounded-lg text-sm font-black ${
                     index === activeIndex
                       ? "bg-violet-500 text-white"
                       : question.flagged
@@ -356,7 +356,7 @@ export default function InterviewArena() {
                 </button>
               ))}
             </div>
-            <div className="mt-4 space-y-1 text-xs text-[var(--cv-muted)]">
+            <div className="mt-4 space-y-1 text-sm text-[var(--cv-muted)]">
               <p>Mode: {session.mode}</p>
               <p>Duration: {session.durationMinutes} minutes</p>
               <p>Answers autosave as you move through the round.</p>
@@ -403,15 +403,15 @@ export default function InterviewArena() {
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl bg-[var(--cv-surface-2)]/50 p-3">
-              <p className="text-[10px] font-black uppercase text-[var(--cv-muted)]">Earned points</p>
+              <p className="text-sm font-black uppercase text-[var(--cv-muted)]">Earned points</p>
               <p className="mt-1 text-lg font-black">{result.earnedPoints}/{result.maxPoints}</p>
             </div>
             <div className="rounded-xl bg-[var(--cv-surface-2)]/50 p-3">
-              <p className="text-[10px] font-black uppercase text-[var(--cv-muted)]">Questions</p>
+              <p className="text-sm font-black uppercase text-[var(--cv-muted)]">Questions</p>
               <p className="mt-1 text-lg font-black">{result.totalQuestions}</p>
             </div>
             <div className="rounded-xl bg-[var(--cv-surface-2)]/50 p-3">
-              <p className="text-[10px] font-black uppercase text-[var(--cv-muted)]">Submitted</p>
+              <p className="text-sm font-black uppercase text-[var(--cv-muted)]">Submitted</p>
               <p className="mt-1 text-sm font-bold">{result.submittedAt ? new Date(result.submittedAt).toLocaleString() : "—"}</p>
             </div>
           </div>
@@ -419,13 +419,13 @@ export default function InterviewArena() {
           {result.strengths.length > 0 && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                <p className="text-[10px] font-black uppercase text-emerald-500">Strengths</p>
+                <p className="text-sm font-black uppercase text-emerald-500">Strengths</p>
                 <ul className="mt-2 space-y-1 text-sm">
                   {result.strengths.map((item) => <li key={item.topic}>{item.topic}: {item.correct}/{item.total} ({item.percent}%)</li>)}
                 </ul>
               </div>
               <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
-                <p className="text-[10px] font-black uppercase text-amber-500">Areas to improve</p>
+                <p className="text-sm font-black uppercase text-amber-500">Areas to improve</p>
                 <ul className="mt-2 space-y-1 text-sm">
                   {result.weaknesses.length === 0 ? <li>No weak topics in this round.</li> : result.weaknesses.map((item) => (
                     <li key={item.topic}>{item.topic}: {item.correct}/{item.total} ({item.percent}%)</li>
@@ -437,7 +437,7 @@ export default function InterviewArena() {
 
           {result.recommendations.length > 0 && (
             <div className="mt-4 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4">
-              <p className="text-[10px] font-black uppercase text-violet-400">Recommended next practice</p>
+              <p className="text-sm font-black uppercase text-violet-400">Recommended next practice</p>
               <ul className="mt-2 space-y-1 text-sm text-[var(--cv-muted)]">
                 {result.recommendations.map((item) => <li key={item}>• {item}</li>)}
               </ul>
@@ -449,8 +449,8 @@ export default function InterviewArena() {
           {result.questions.map((question) => (
             <div key={question.sessionQuestionId} className="cv-panel">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[var(--cv-muted)]">Question {question.order} · {question.topic} · {question.type}</span>
-                <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${
+                <span className="text-sm font-bold text-[var(--cv-muted)]">Question {question.order} · {question.topic} · {question.type}</span>
+                <span className={`rounded-full px-2.5 py-1 text-sm font-black uppercase ${
                   question.correct ? "bg-emerald-500/10 text-emerald-500" : question.reviewStatus === "SELF_REVIEW" ? "bg-amber-500/10 text-amber-500" : "bg-red-500/10 text-red-400"
                 }`}>
                   {question.reviewStatus}
@@ -476,17 +476,17 @@ export default function InterviewArena() {
               )}
               {question.answerText && (
                 <div className="mt-3 rounded-lg bg-[var(--cv-surface-2)] p-3 text-sm">
-                  <p className="text-[10px] font-black uppercase text-[var(--cv-muted)]">Your answer</p>
+                  <p className="text-sm font-black uppercase text-[var(--cv-muted)]">Your answer</p>
                   <p className="mt-1 whitespace-pre-line">{question.answerText}</p>
                 </div>
               )}
               {question.referenceAnswer && (
                 <div className="mt-2 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-3 text-sm">
-                  <p className="text-[10px] font-black uppercase text-cyan-400">Reference answer</p>
+                  <p className="text-sm font-black uppercase text-cyan-400">Reference answer</p>
                   <p className="mt-1 whitespace-pre-line text-[var(--cv-muted)]">{question.referenceAnswer}</p>
                 </div>
               )}
-              {question.explanation && <p className="mt-2 text-xs leading-5 text-[var(--cv-muted)]">{question.explanation}</p>}
+              {question.explanation && <p className="mt-2 text-sm leading-5 text-[var(--cv-muted)]">{question.explanation}</p>}
             </div>
           ))}
         </div>
@@ -528,9 +528,9 @@ export default function InterviewArena() {
           <section className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {(analytics?.categories || []).slice(0, 4).map((item) => (
               <div key={item.category} className="cv-stat-card rounded-2xl p-4">
-                <p className="text-[10px] font-black uppercase tracking-wide text-[var(--cv-muted)]">{item.category}</p>
+                <p className="text-sm font-black uppercase tracking-wide text-[var(--cv-muted)]">{item.category}</p>
                 <p className="mt-2 text-2xl font-black">{item.bestScore}%</p>
-                <p className="text-xs text-[var(--cv-muted)]">{item.attempts} attempts · avg {item.averageScore}%</p>
+                <p className="text-sm text-[var(--cv-muted)]">{item.attempts} attempts · avg {item.averageScore}%</p>
               </div>
             ))}
           </section>
@@ -550,11 +550,11 @@ export default function InterviewArena() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-lg font-black">{category.name}</h3>
-                      <span className="rounded-full bg-[var(--cv-surface-2)] px-2 py-1 text-[10px] font-bold text-[var(--cv-muted)]">
+                      <span className="rounded-full bg-[var(--cv-surface-2)] px-2 py-1 text-sm font-bold text-[var(--cv-muted)]">
                         {category.questionCount} Q
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--cv-muted)]">
+                    <p className="mt-2 text-sm text-[var(--cv-muted)]">
                       Easy {category.easy} · Medium {category.medium} · Hard {category.hard}
                     </p>
                   </button>
@@ -564,10 +564,10 @@ export default function InterviewArena() {
 
             <aside className="cv-interview-setup cv-panel h-fit">
               <h2 className="text-lg font-black">Session setup</h2>
-              <p className="mt-1 text-xs text-[var(--cv-muted)]">Selected: {form.category}</p>
+              <p className="mt-1 text-sm text-[var(--cv-muted)]">Selected: {form.category}</p>
               <div className="mt-4 space-y-3">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-[var(--cv-muted)]">Difficulty</span>
+                  <span className="mb-1 block text-sm font-bold text-[var(--cv-muted)]">Difficulty</span>
                   <CustomSelect
                     label="Interview difficulty"
                     value={form.difficulty}
@@ -577,9 +577,9 @@ export default function InterviewArena() {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-[var(--cv-muted)]">Questions</span>
+                  <span className="mb-1 block text-sm font-bold text-[var(--cv-muted)]">Questions</span>
                   <input type="number" min="5" max={maxQuestions} className="cv-input w-full" value={form.questionCount} onChange={(event) => setForm((current) => ({ ...current, questionCount: event.target.value }))} />
-                  <p className="mt-1 text-[11px] text-[var(--cv-muted)]">
+                  <p className="mt-1 text-sm text-[var(--cv-muted)]">
                     {categories.length === 0
                       ? "Loading question bank…"
                       : availableQuestions >= 5
@@ -588,11 +588,11 @@ export default function InterviewArena() {
                   </p>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-[var(--cv-muted)]">Duration (minutes)</span>
+                  <span className="mb-1 block text-sm font-bold text-[var(--cv-muted)]">Duration (minutes)</span>
                   <input type="number" min="5" max="120" className="cv-input w-full" value={form.durationMinutes} onChange={(event) => setForm((current) => ({ ...current, durationMinutes: event.target.value }))} />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-[var(--cv-muted)]">Mode</span>
+                  <span className="mb-1 block text-sm font-bold text-[var(--cv-muted)]">Mode</span>
                   <CustomSelect
                     label="Interview mode"
                     value={form.mode}
@@ -604,7 +604,7 @@ export default function InterviewArena() {
                 <button type="button" className="cv-primary-btn w-full !py-3 text-sm" disabled={busy || availableQuestions < 5} onClick={start}>
                   {busy ? "Starting…" : "Start interview"}
                 </button>
-                <p className="text-[11px] leading-5 text-[var(--cv-muted)]">
+                <p className="text-sm leading-5 text-[var(--cv-muted)]">
                   Timed mode counts down and auto-submits when time expires. Answers are saved to the backend as you go.
                 </p>
               </div>
@@ -629,12 +629,12 @@ export default function InterviewArena() {
                   >
                     <div>
                       <p className="text-sm font-bold">{item.category} · {item.difficulty} · {item.questionCount} questions</p>
-                      <p className="text-xs text-[var(--cv-muted)]">
+                      <p className="text-sm text-[var(--cv-muted)]">
                         {new Date(item.startedAt).toLocaleString()} · {item.durationMinutes} min · {item.mode}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${
+                      <span className={`rounded-full px-2.5 py-1 text-sm font-black uppercase ${
                         item.status === "IN_PROGRESS" ? "bg-amber-500/10 text-amber-500" : "bg-emerald-500/10 text-emerald-500"
                       }`}>
                         {item.status === "IN_PROGRESS" ? "Resume" : "Review"}

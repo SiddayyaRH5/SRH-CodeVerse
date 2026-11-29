@@ -25,7 +25,7 @@ function Profile() {
     <main className="cv-profile-page cv-premium-page mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-forge-500)]">YOUR SPACE</p>
+          <p className="mb-2 text-sm font-bold uppercase tracking-[0.22em] text-[var(--color-forge-500)]">YOUR SPACE</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Profile</h1>
           <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Your coding journey, progress, and activity in one place.</p>
         </div>
@@ -40,7 +40,7 @@ function Profile() {
             </div>
             <div>
               <h2 className="text-lg font-semibold">{profile.username}</h2>
-              <span className="text-xs text-[var(--color-forge-500)] font-medium">{profile.role}</span>
+              <span className="text-sm text-[var(--color-forge-500)] font-medium">{profile.role}</span>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-border)] pt-5 text-sm sm:grid-cols-2">

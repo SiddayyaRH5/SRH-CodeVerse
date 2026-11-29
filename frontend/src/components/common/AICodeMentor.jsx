@@ -75,7 +75,7 @@ export default function AICodeMentor({ code, problem, result }) {
           <span className="cv-mentor-icon"><MentorIdentity size={24} /></span>
           <span>
             <span className="block text-sm font-bold">AI Code Mentor</span>
-            <span className="block text-[11px] text-[var(--cv-muted)]">Local hints, debugging and optimization guidance</span>
+            <span className="block text-sm text-[var(--cv-muted)]">Local hints, debugging and optimization guidance</span>
           </span>
         </span>
         <ChevronDown
@@ -124,7 +124,7 @@ export default function AICodeMentor({ code, problem, result }) {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && submitQuestion()}
-              className="cv-input !min-h-[42px] !py-2 !text-xs"
+              className="cv-input !min-h-[42px] !py-2 !text-sm"
               placeholder="Ask a question about your approach..."
               aria-label="Ask the mentor a question"
             />

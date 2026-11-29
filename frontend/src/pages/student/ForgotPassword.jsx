@@ -167,7 +167,7 @@ function ForgotPassword() {
               </form>
             )}
 
-            <p className="mt-7 text-center text-xs text-[var(--cv-muted)]">
+            <p className="mt-7 text-center text-sm text-[var(--cv-muted)]">
               <Link to="/login" className="inline-flex items-center gap-1.5 font-bold text-violet-500 transition hover:text-cyan-400">
                 <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
                 Return to login

@@ -6,8 +6,8 @@ import BackButton from "../../components/common/BackButton"
 function Detail({ label, value, mono = false }) {
   return (
     <div>
-      <p className="text-[10px] font-black uppercase tracking-widest text-[var(--cv-muted)]">{label}</p>
-      <p className={`mt-1 text-sm font-bold ${mono ? "break-all font-mono text-xs" : ""}`}>{value || "—"}</p>
+      <p className="text-sm font-black uppercase tracking-widest text-[var(--cv-muted)]">{label}</p>
+      <p className={`mt-1 text-sm font-bold ${mono ? "break-all font-mono text-sm" : ""}`}>{value || "—"}</p>
     </div>
   )
 }
@@ -69,9 +69,9 @@ export default function CertificateVerify() {
           <p className="text-4xl">⚠️</p>
           <h2 className="mt-3 text-xl font-black">Certificate not verified</h2>
           <p className="mt-2 text-sm text-[var(--cv-muted)]">{error}</p>
-          <p className="mt-2 break-all font-mono text-xs text-[var(--cv-muted)]">{verificationCode}</p>
+          <p className="mt-2 break-all font-mono text-sm text-[var(--cv-muted)]">{verificationCode}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <button type="button" className="cv-secondary-btn !px-4 !py-2 text-xs" onClick={load}>
+            <button type="button" className="cv-secondary-btn !px-4 !py-2 text-sm" onClick={load}>
               Try again
             </button>
             <BackButton to="/">Back to home</BackButton>
@@ -92,7 +92,7 @@ export default function CertificateVerify() {
                 <p className="text-sm font-black">
                   {certificate.valid ? "Valid certificate" : "Certificate is not active"}
                 </p>
-                <p className="text-xs text-[var(--cv-muted)]">
+                <p className="text-sm text-[var(--cv-muted)]">
                   Status: {certificate.status}
                 </p>
               </div>
@@ -101,11 +101,11 @@ export default function CertificateVerify() {
           </div>
 
           <div className="p-5 sm:p-7">
-            <p className="text-[10px] font-black uppercase tracking-widest text-violet-400">Awarded to</p>
+            <p className="text-sm font-black uppercase tracking-widest text-violet-400">Awarded to</p>
             <h2 className="cv-gradient-text mt-1 text-3xl font-black">{certificate.studentName}</h2>
             <p className="mt-4 text-sm text-[var(--cv-muted)]">for successfully completing</p>
             <h3 className="mt-1 text-xl font-black">{certificate.title}</h3>
-            <p className="mt-1 text-xs text-[var(--cv-muted)]">{certificate.category}</p>
+            <p className="mt-1 text-sm text-[var(--cv-muted)]">{certificate.category}</p>
 
             <div className="mt-6 grid gap-4 border-t border-[var(--color-border)] pt-5 sm:grid-cols-2">
               <Detail label="Certificate ID" value={certificate.certificateNumber} mono />
@@ -119,7 +119,7 @@ export default function CertificateVerify() {
               <Detail label="Verification code" value={verificationCode} mono />
             </div>
 
-            <p className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--cv-surface-2)]/40 p-3 text-[11px] leading-5 text-[var(--cv-muted)]">
+            <p className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--cv-surface-2)]/40 p-3 text-sm leading-5 text-[var(--cv-muted)]">
               This record is stored by SRH CodeVerse and is returned directly by the certificate service.
               Anyone can verify it using the verification code above.
             </p>

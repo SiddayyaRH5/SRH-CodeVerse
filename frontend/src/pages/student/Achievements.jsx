@@ -43,12 +43,12 @@ function Achievements() {
                 <span className="text-2xl">{a.icon}</span>
                 <div>
                   <p className="font-semibold text-sm">{a.name}</p>
-                  <p className="text-xs text-[var(--color-text-secondary)]">{a.description}</p>
+                  <p className="text-sm text-[var(--color-text-secondary)]">{a.description}</p>
                 </div>
               </div>
 
               {a.earned ? (
-                <p className="text-xs text-[var(--color-success)] mt-2">
+                <p className="text-sm text-[var(--color-success)] mt-2">
                   ✓ Earned {new Date(a.earnedAt).toLocaleDateString()}
                 </p>
               ) : (
@@ -59,7 +59,7 @@ function Achievements() {
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <p className="text-xs text-[var(--color-text-secondary)] mt-1">
+                  <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                     {a.currentProgress}/{a.targetProgress}
                   </p>
                 </div>

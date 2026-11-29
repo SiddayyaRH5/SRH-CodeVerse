@@ -220,16 +220,16 @@ export default function CourseLessonDetail() {
       {/* Lesson heading */}
       <section className="cv-section-panel rounded-3xl p-6 sm:p-9">
         <div className="flex flex-wrap gap-2 items-center mb-4">
-          <span className="text-xs font-bold text-violet-600">
+          <span className="text-sm font-bold text-violet-600">
             {course.title}
           </span>
 
-          <span className="text-xs text-[var(--cv-muted)]">
+          <span className="text-sm text-[var(--cv-muted)]">
             • Lesson {index + 1} of {lessons.length}
           </span>
 
           {lesson.completed && (
-            <span className="text-xs font-bold text-emerald-600">
+            <span className="text-sm font-bold text-emerald-600">
               ✓ Completed
             </span>
           )}
@@ -245,7 +245,7 @@ export default function CourseLessonDetail() {
           </p>
         )}
 
-        <p className="mt-4 text-xs text-[var(--cv-muted)]">
+        <p className="mt-4 text-sm text-[var(--cv-muted)]">
           Estimated time: {lesson.estimatedMinutes ?? 20} minutes
         </p>
       </section>
@@ -338,23 +338,23 @@ export default function CourseLessonDetail() {
 
           <div className="relative h-full flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs sm:text-sm font-bold text-white">
+              <span className="text-sm sm:text-sm font-bold text-white">
                 <span className="text-sky-400">◆</span> SRH CodeVerse
               </span>
-              <span className="text-xs text-violet-300 font-bold">
+              <span className="text-sm text-violet-300 font-bold">
                 {videoIndex === 0 ? "LEARN" : "PRACTICE"}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] sm:text-xs uppercase tracking-widest text-sky-300 font-bold">
+                <p className="text-sm sm:text-sm uppercase tracking-widest text-sky-300 font-bold">
                   {course.title}
                 </p>
                 <h3 className="text-lg sm:text-2xl font-black text-white leading-tight line-clamp-2 mt-1">
                   {lesson.title}
                 </h3>
-                <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-[9px] sm:text-[10px] font-bold text-white">
+                <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-sm sm:text-sm font-bold text-white">
                   {videoIndex === 0 ? "CONCEPT EXPLAINED" : "CODE • PRACTICE • BUILD"}
                 </span>
               </div>
@@ -372,7 +372,7 @@ export default function CourseLessonDetail() {
 
         <div className="p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-violet-600">
+            <span className="text-sm font-bold text-violet-600">
               VIDEO {videoIndex + 1}
             </span>
             <span className="text-red-500 text-lg">▶</span>
@@ -384,7 +384,7 @@ export default function CourseLessonDetail() {
               : "Practical coding and examples"}
           </h3>
 
-          <p className="text-xs text-[var(--cv-muted)] mt-2">
+          <p className="text-sm text-[var(--cv-muted)] mt-2">
             {video.query}
           </p>
 
@@ -396,7 +396,7 @@ export default function CourseLessonDetail() {
     ))}
   </div>
 
-  <p className="text-xs text-[var(--cv-muted)] mt-4">
+  <p className="text-sm text-[var(--cv-muted)] mt-4">
     YouTube search results may include different creators and video lengths.
     Choose a suitable free tutorial.
   </p>

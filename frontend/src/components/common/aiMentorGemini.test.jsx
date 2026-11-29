@@ -9,9 +9,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import AIMentorDrawer from "./AIMentorDrawer"
 import { AuthProvider } from "../../context/AuthContext"
 import { MentorProvider } from "../../context/MentorContext"
-import { askMentor } from "../../api/mentorApi"
+import { askMentor, getMentorStatus } from "../../api/mentorApi"
 
-vi.mock("../../api/mentorApi", () => ({ askMentor: vi.fn() }))
+vi.mock("../../api/mentorApi", () => ({
+  askMentor: vi.fn(),
+  getMentorStatus: vi.fn(),
+}))
 
 let container
 let root
@@ -77,6 +80,8 @@ beforeEach(() => {
   localStorage.setItem("srhcodeverse_username", "demo")
   localStorage.setItem("srhcodeverse_role", "STUDENT")
   askMentor.mockReset()
+  getMentorStatus.mockReset()
+  getMentorStatus.mockResolvedValue({ data: { configured: true, enabled: true, keyPresent: true, freeTierOnly: true, model: "gemini-3.8-flash", reason: "configured" } })
   askMentor.mockResolvedValue({ data: { reply: "Real Gemini answer", status: "connected", source: "gemini", model: "gemini-3.8-flash" } })
 })
 
@@ -154,6 +159,50 @@ describe("Gemini consent", () => {
     send(c)
     await settle()
     expect(askMentor.mock.calls[0][0].shareContext).toBe(false)
+  })
+})
+
+describe("Backend configuration status", () => {
+  it("shows configuration unavailable instead of claiming Gemini is active", async () => {
+    getMentorStatus.mockResolvedValue({ data: { configured: false, reason: "gemini_disabled" } })
+    const c = renderDrawer()
+    await settle()
+    open(c)
+    await settle()
+    selectGemini(c)
+    checkConsent(c)
+    typeMessage(c, "hello")
+    await settle()
+    send(c)
+    await settle()
+    expect(c.textContent).toContain("Gemini is not configured on this server. Local coding guidance is available.")
+    expect(c.textContent).not.toContain("Gemini free tier is active")
+    expect(askMentor).not.toHaveBeenCalled()
+  })
+
+  it("shows active-only footer after a connected response", async () => {
+    const c = renderDrawer()
+    await settle()
+    open(c)
+    await settle()
+    selectGemini(c)
+    checkConsent(c)
+    typeMessage(c, "hello")
+    await settle()
+    send(c)
+    await settle()
+    expect(c.textContent).toContain("Gemini free tier is active")
+    expect(c.textContent).toContain("Connected · Gemini")
+  })
+
+  it("keeps local mode accurate when status fetch fails", async () => {
+    getMentorStatus.mockRejectedValue(new Error("offline"))
+    const c = renderDrawer()
+    await settle()
+    open(c)
+    await settle()
+    expect(c.textContent).toContain("Local guidance")
+    expect(c.textContent).not.toContain("Gemini free tier is active")
   })
 })
 

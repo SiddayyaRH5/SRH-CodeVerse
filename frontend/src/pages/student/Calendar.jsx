@@ -40,7 +40,7 @@ export default function Calendar() {
                 <p className="text-sm text-[var(--cv-muted)] mt-1">
                   {event.date} · {event.time}
                 </p>
-                <p className="text-xs text-[var(--cv-muted)] mt-1">{event.location || "Online"}</p>
+                <p className="text-sm text-[var(--cv-muted)] mt-1">{event.location || "Online"}</p>
               </div>
             </div>
           </div>

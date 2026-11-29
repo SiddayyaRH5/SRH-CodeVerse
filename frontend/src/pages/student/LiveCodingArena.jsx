@@ -325,9 +325,9 @@ export default function LiveCodingArena() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-[15px] font-bold text-[color:var(--ar-strong)] leading-tight">Live Coding Arena</h1>
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded border border-[color:var(--ar-accent-line)] bg-[var(--ar-accent-bg)] text-[color:var(--ar-blue)]">PRO</span>
+                <span className="text-sm font-semibold px-1.5 py-0.5 rounded border border-[color:var(--ar-accent-line)] bg-[var(--ar-accent-bg)] text-[color:var(--ar-blue)]">PRO</span>
               </div>
-              <p className="text-xs text-slate-500">Focus. Solve. Submit.</p>
+              <p className="text-sm text-slate-500">Focus. Solve. Submit.</p>
             </div>
           </div>
           <div className="w-px h-8 bg-white/10 hidden md:block" />
@@ -352,7 +352,7 @@ export default function LiveCodingArena() {
           <button
             onClick={() => setStarted(true)}
             disabled={started}
-            className="hidden sm:flex items-center gap-2 h-9 px-4 rounded-full border border-[color:var(--ar-line2)] bg-[var(--ar-control)] text-xs text-[color:var(--ar-body)] disabled:cursor-default"
+            className="hidden sm:flex items-center gap-2 h-9 px-4 rounded-full border border-[color:var(--ar-line2)] bg-[var(--ar-control)] text-sm text-[color:var(--ar-body)] disabled:cursor-default"
           >
             <span className={`w-2 h-2 rounded-full ${started ? "bg-emerald-400" : "bg-slate-500"}`} />
             {started ? "Session Active" : "Start Session"}
@@ -385,7 +385,7 @@ export default function LiveCodingArena() {
               <p className="text-slate-500">Select a challenge.</p>
             ) : leftTab === "Description" ? (
               <>
-                <div className="flex flex-wrap items-center gap-3 text-xs">
+                <div className="flex flex-wrap items-center gap-3 text-sm">
                   <span className={`px-2.5 py-1 rounded-md font-semibold capitalize ${diffStyle[diffKey] || "bg-slate-500/15 text-[color:var(--ar-body)]"}`}>{diffKey || "n/a"}</span>
                   {problem.likes != null && <span className="text-[color:var(--ar-muted)] flex items-center gap-1.5"><Icon d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z" className="w-3.5 h-3.5" />{problem.likes}</span>}
                   {problem.acceptanceRate != null && <span className="text-[color:var(--ar-muted)]">Acceptance Rate: <b className="text-[color:var(--ar-text)]">{problem.acceptanceRate}%</b></span>}
@@ -397,7 +397,7 @@ export default function LiveCodingArena() {
                 {problem.topic && (
                   <div className="flex flex-wrap gap-2 mt-4">
                     {String(problem.topic).split(",").map((t) => (
-                      <span key={t} className="px-2.5 py-1 rounded-md bg-[var(--ar-tag)] border border-[color:var(--ar-line)] text-xs text-[color:var(--ar-body)]">{t.trim()}</span>
+                      <span key={t} className="px-2.5 py-1 rounded-md bg-[var(--ar-tag)] border border-[color:var(--ar-line)] text-sm text-[color:var(--ar-body)]">{t.trim()}</span>
                     ))}
                   </div>
                 )}
@@ -407,7 +407,7 @@ export default function LiveCodingArena() {
                 {problem.constraints && (
                   <>
                     <h3 className="text-sm font-semibold text-[color:var(--ar-strong)] mt-6 mb-2">Constraints</h3>
-                    <pre className="text-xs leading-6 whitespace-pre-wrap text-[color:var(--ar-muted)] font-mono">{problem.constraints}</pre>
+                    <pre className="text-sm leading-6 whitespace-pre-wrap text-[color:var(--ar-muted)] font-mono">{problem.constraints}</pre>
                   </>
                 )}
 
@@ -417,10 +417,10 @@ export default function LiveCodingArena() {
                 <div className="space-y-3">
                   {cases.map((tc, i) => (
                     <div key={i} className="rounded-xl border border-[color:var(--ar-line2)] bg-[var(--ar-card)] p-4 text-sm font-mono">
-                      <p className="text-[color:var(--ar-muted)] text-xs mb-2">Example {i + 1}:</p>
-                      <p className="text-xs text-[color:var(--ar-muted)]">Input:</p>
+                      <p className="text-[color:var(--ar-muted)] text-sm mb-2">Example {i + 1}:</p>
+                      <p className="text-sm text-[color:var(--ar-muted)]">Input:</p>
                       <pre className="text-[color:var(--ar-text)] whitespace-pre-wrap overflow-x-auto mb-2">{tc.input}</pre>
-                      <p className="text-xs text-[color:var(--ar-muted)]">Output:</p>
+                      <p className="text-sm text-[color:var(--ar-muted)]">Output:</p>
                       <pre className="text-[color:var(--ar-green)] whitespace-pre-wrap overflow-x-auto">{tc.expectedOutput}</pre>
                     </div>
                   ))}
@@ -454,13 +454,13 @@ export default function LiveCodingArena() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-medium text-[color:var(--ar-text)]">{formatSubmissionDate(submission.submittedAt)}</p>
-                        <p className="mt-1 text-xs text-[color:var(--ar-muted)]">Language: {formatSubmissionLanguage(submission.language)}</p>
+                        <p className="mt-1 text-sm text-[color:var(--ar-muted)]">Language: {formatSubmissionLanguage(submission.language)}</p>
                       </div>
-                      <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${submissionStatusClass(submission.status)}`}>
+                      <span className={`rounded-full border px-2 py-0.5 text-sm font-semibold ${submissionStatusClass(submission.status)}`}>
                         {submission.status || "UNKNOWN"}
                       </span>
                     </div>
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-[color:var(--ar-muted)]">
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-[color:var(--ar-muted)]">
                       <span>Tests: <b className="text-[color:var(--ar-text)]">{submission.passedTestCount ?? 0}/{submission.totalTestCount ?? 0}</b></span>
                       <span>Runtime: <b className="text-[color:var(--ar-text)]">{submission.runtimeMs ?? 0} ms</b></span>
                     </div>
@@ -494,7 +494,7 @@ export default function LiveCodingArena() {
             <div className="flex items-center gap-4 text-sm text-[color:var(--ar-muted)]">
               <button onClick={formatCode} className="flex items-center gap-1.5 hover:text-[color:var(--ar-strong)]"><Icon d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" className="w-4 h-4 text-[color:var(--ar-blue)]" />Format</button>
               <button onClick={copyCode} className="flex items-center gap-1.5 hover:text-[color:var(--ar-strong)]"><Icon d="M9 9h11v11H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" />{copied ? "Copied" : "Copy"}</button>
-              <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono ${saved ? "border-emerald-500/30 bg-emerald-500/10 text-[color:var(--ar-green)]" : "border-[color:var(--ar-line2)] text-[color:var(--ar-muted)]"}`}>
+              <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-sm font-mono ${saved ? "border-emerald-500/30 bg-emerald-500/10 text-[color:var(--ar-green)]" : "border-[color:var(--ar-line2)] text-[color:var(--ar-muted)]"}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${saved ? "bg-emerald-400" : "bg-slate-400"}`} />
                 {saved ? "Auto-saved" : "Saving..."}
               </span>
@@ -563,7 +563,7 @@ export default function LiveCodingArena() {
                       ))}
                     </div>
                     <div className="mt-3 rounded-xl border border-[color:var(--ar-line2)] bg-[var(--ar-card)] p-4">
-                      <div className="flex justify-between text-xs font-mono text-[color:var(--ar-muted)] mb-2">
+                      <div className="flex justify-between text-sm font-mono text-[color:var(--ar-muted)] mb-2">
                         <span>Input Parameters:</span>
                         <span className="text-slate-500">Editable for custom testing</span>
                       </div>
@@ -574,7 +574,7 @@ export default function LiveCodingArena() {
                         spellCheck={false}
                         className="w-full resize-none rounded-lg bg-[var(--ar-panel)] border border-[color:var(--ar-line2)] px-3 py-2 text-sm font-mono text-[color:var(--ar-text)] outline-none focus:border-[color:var(--ar-accent-line)]"
                       />
-                      <p className="text-xs font-mono text-[color:var(--ar-muted)] mt-3">Expected Output:</p>
+                      <p className="text-sm font-mono text-[color:var(--ar-muted)] mt-3">Expected Output:</p>
                       <pre className="text-sm font-mono text-[color:var(--ar-green)] mt-1 whitespace-pre-wrap">{currentCase?.expectedOutput}</pre>
                     </div>
                   </>
@@ -582,16 +582,16 @@ export default function LiveCodingArena() {
               ) : !result ? (
                 <p className="text-sm text-slate-500">Run your code to see results here.</p>
               ) : result.compileError ? (
-                <pre className="text-xs text-[color:var(--ar-red)] whitespace-pre-wrap font-mono">{result.compileError}</pre>
+                <pre className="text-sm text-[color:var(--ar-red)] whitespace-pre-wrap font-mono">{result.compileError}</pre>
               ) : (
                 <>
                   <p className={`font-semibold ${result.status === "PASSED" ? "text-[color:var(--ar-green)]" : "text-[color:var(--ar-red)]"}`}>
                     {result.status === "PASSED" ? "✓ All tests passed" : "✗ Tests need attention"}
                   </p>
-                  <p className="text-xs text-[color:var(--ar-muted)] mt-1">{result.passedTestCount}/{result.totalTestCount} tests · {result.runtimeMs}ms</p>
+                  <p className="text-sm text-[color:var(--ar-muted)] mt-1">{result.passedTestCount}/{result.totalTestCount} tests · {result.runtimeMs}ms</p>
                   <div className="mt-3 space-y-2">
                     {result.testResults?.map((tr) => (
-                      <div key={tr.testNumber} className={`rounded-lg border px-3 py-2 text-xs ${tr.passed ? "border-emerald-500/20 bg-emerald-500/5" : "border-rose-500/20 bg-rose-500/5"}`}>
+                      <div key={tr.testNumber} className={`rounded-lg border px-3 py-2 text-sm ${tr.passed ? "border-emerald-500/20 bg-emerald-500/5" : "border-rose-500/20 bg-rose-500/5"}`}>
                         <span className={tr.passed ? "text-[color:var(--ar-green)]" : "text-[color:var(--ar-red)]"}>{tr.passed ? "✓" : "✗"}</span> Test {tr.testNumber} {tr.hidden ? "🔒 Hidden test" : ""}
                         {tr.errorMessage && <span className="block text-[color:var(--ar-red)] mt-1">{tr.errorMessage}</span>}
                         {tr.actualOutput != null && !tr.passed && !tr.hidden && <span className="block text-[color:var(--ar-muted)] mt-1 font-mono">Your output: {tr.actualOutput}</span>}
