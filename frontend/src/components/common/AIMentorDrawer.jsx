@@ -3,7 +3,7 @@ import { CircleAlert, RotateCcw, Send, X } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { useMentorContext } from "../../context/useMentorContext"
 import { analyzeCode } from "../../utils/mentorGuidance"
-import { askMentor } from "../../api/mentorApi"
+import { askMentor, getMentorStatus } from "../../api/mentorApi"
 import MentorIdentity from "./MentorIdentity"
 
 const QUICK_ACTIONS = [
@@ -52,6 +52,8 @@ export default function AIMentorDrawer() {
   const [error, setError] = useState("")
   const [lastQuestion, setLastQuestion] = useState("")
   const [connectionStatus, setConnectionStatus] = useState("idle")
+  const [backendConfigured, setBackendConfigured] = useState(null)
+  const [statusReason, setStatusReason] = useState("")
   const [useGemini, setUseGemini] = useState(false)
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [shareContext, setShareContext] = useState(false)
@@ -75,6 +77,26 @@ export default function AIMentorDrawer() {
     document.addEventListener("keydown", onKeyDown)
     inputRef.current?.focus()
     return () => document.removeEventListener("keydown", onKeyDown)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+    let active = true
+    getMentorStatus()
+      .then((response) => {
+        if (!active) return
+        const data = response.data || {}
+        const configured = Boolean(data.configured)
+        setBackendConfigured(configured)
+        setStatusReason(data.reason || "")
+        if (!configured) setConnectionStatus("configuration_unavailable")
+      })
+      .catch(() => {
+        if (!active) return
+        setBackendConfigured(false)
+        setStatusReason("configuration_unavailable")
+      })
+    return () => { active = false }
   }, [open])
 
   useEffect(() => {
@@ -115,12 +137,13 @@ export default function AIMentorDrawer() {
     const text = (question ?? input).trim()
     if (!text || inFlightRef.current) return
     inFlightRef.current = true
-    const realRequest = useGemini && consentAccepted
+    const configUnavailable = useGemini && backendConfigured === false
+    const realRequest = useGemini && consentAccepted && !configUnavailable
     setError("")
     setLastQuestion(text)
     setInput("")
     setPending(true)
-    setConnectionStatus(realRequest ? "connecting" : "local")
+    setConnectionStatus(configUnavailable ? "configuration_unavailable" : realRequest ? "connecting" : "local")
 
     const userMessage = {
       id: `mentor-user-${++idRef.current}`,
@@ -169,7 +192,7 @@ export default function AIMentorDrawer() {
       setPending(false)
       inFlightRef.current = false
     }
-  }, [input, useGemini, consentAccepted, shareContext, buildHistory, buildContext, localReply])
+  }, [input, useGemini, consentAccepted, shareContext, backendConfigured, buildHistory, buildContext, localReply])
 
   const retry = () => {
     if (lastQuestion) send(lastQuestion)
@@ -210,13 +233,26 @@ export default function AIMentorDrawer() {
 
           <div className="cv-mentor-consent">
             <div className="cv-mentor-mode-row" aria-label="Mentor mode">
-              <button type="button" className="cv-mentor-mode" aria-pressed={!useGemini} onClick={() => setUseGemini(false)}>
+              <button type="button" className="cv-mentor-mode" aria-pressed={!useGemini} onClick={() => { setUseGemini(false); setConnectionStatus("local") }}>
                 Local
               </button>
-              <button type="button" className="cv-mentor-mode" aria-pressed={useGemini} onClick={() => setUseGemini(true)}>
+              <button
+                type="button"
+                className="cv-mentor-mode"
+                aria-pressed={useGemini}
+                onClick={() => {
+                  setUseGemini(true)
+                  setConnectionStatus(backendConfigured === false ? "configuration_unavailable" : "idle")
+                }}
+              >
                 Gemini (free tier)
               </button>
             </div>
+            {useGemini && backendConfigured === false && (
+              <p className="cv-mentor-unavailable" role="status" data-reason={statusReason}>
+                Gemini is not configured on this server. Local coding guidance is available.
+              </p>
+            )}
             {useGemini && (
               <div className="cv-mentor-consent-body">
                 <p className="cv-mentor-notice">{CONSENT_NOTICE}</p>
@@ -310,9 +346,17 @@ export default function AIMentorDrawer() {
             </button>
           </div>
           <p className="cv-mentor-notice cv-mentor-drawer-notice">
-            {useGemini && consentAccepted
-              ? "Gemini free tier is active. Your message is sent to Google; code/context only if you enabled sharing."
-              : "No AI service is connected in this deployment. Local guidance only. Your code is never executed or submitted by the mentor."}
+            {connectionStatus === "configuration_unavailable" || (useGemini && backendConfigured === false)
+              ? "Gemini is not configured on this server. Local coding guidance is available."
+              : connectionStatus === "quota_exhausted"
+                ? "Free-tier limit reached. Local coding guidance is available; no paid fallback is used."
+                : connectionStatus === "connected"
+                  ? "Gemini free tier is active. Your message is sent to Google; code/context only if you enabled sharing."
+                  : connectionStatus === "connecting"
+                    ? "Connecting to Gemini… no message has been sent yet. Consent and context-sharing safeguards remain active."
+                    : connectionStatus === "error"
+                      ? "Gemini is temporarily unavailable. Local coding guidance is available."
+                      : "No AI service is connected in this deployment. Local guidance only. Your code is never executed or submitted by the mentor."}
           </p>
         </aside>
       )}

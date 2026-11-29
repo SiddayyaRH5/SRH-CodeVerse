@@ -26,7 +26,7 @@ export default function LessonPoster({ poster, title, durationMinutes, onPlay })
       <span className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 text-left">
         <span className="line-clamp-2 text-sm font-bold text-white sm:text-base">{title}</span>
         {durationMinutes > 0 && (
-          <span className="rounded-md bg-slate-950/70 px-2 py-1 text-[10px] font-bold text-white">
+          <span className="rounded-md bg-slate-950/70 px-2 py-1 text-sm font-bold text-white">
             {durationMinutes} min
           </span>
         )}

@@ -86,6 +86,19 @@ class GeminiMentorIntegrationTest {
     private String auth() { return "Bearer " + token; }
 
     @Test
+    void statusEndpointReportsConfiguredWithoutLeakingKey() throws Exception {
+        String body = mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .get("/api/ai/mentor/status").header("Authorization", auth()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.configured").value(true))
+                .andExpect(jsonPath("$.enabled").value(true))
+                .andExpect(jsonPath("$.keyPresent").value(true))
+                .andExpect(jsonPath("$.reason").value("configured"))
+                .andReturn().getResponse().getContentAsString();
+        org.junit.jupiter.api.Assertions.assertFalse(body.contains("test-gemini-key"));
+    }
+
+    @Test
     void unauthenticatedRequestIsRejected() throws Exception {
         mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"message\":\"hello\"}"))

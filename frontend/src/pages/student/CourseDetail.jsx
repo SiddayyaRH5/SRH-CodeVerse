@@ -310,11 +310,11 @@ function CourseDetail() {
         <div className="flex flex-col lg:flex-row justify-between gap-8 mt-5">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[10px] font-black tracking-widest text-violet-600">
+              <span className="text-sm font-black tracking-widest text-violet-600">
                 {course.category} · {course.level}
               </span>
               <span
-                className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide ${
+                className={`rounded-full px-3 py-1 text-sm font-black uppercase tracking-wide ${
                   paid ? 'bg-amber-400 text-slate-900' : 'bg-emerald-500 text-white'
                 }`}
               >
@@ -334,7 +334,7 @@ function CourseDetail() {
               {(course.skillsGained || []).map((skill, index) => (
                 <span
                   key={`${skill}-${index}`}
-                  className="text-xs px-3 py-1.5 rounded-full bg-[var(--cv-surface)] border border-[var(--cv-border)]"
+                  className="text-sm px-3 py-1.5 rounded-full bg-[var(--cv-surface)] border border-[var(--cv-border)]"
                 >
                   {skill}
                 </span>
@@ -347,11 +347,11 @@ function CourseDetail() {
               <PremiumProgress value={course.progressPercent ?? 0} label="Course completion" />
             </div>
 
-            <p className="text-xs text-[var(--cv-muted)] mt-3">
+            <p className="text-sm text-[var(--cv-muted)] mt-3">
               By {course.instructor || 'SRH CodeVerse'}
             </p>
 
-            <p className="text-xs text-[var(--cv-muted)] mt-3">
+            <p className="text-sm text-[var(--cv-muted)] mt-3">
               {course.lessonCount ?? (course.lessons || []).length} lessons
               {' · '}
               {course.problemCount ?? 0} practice tasks
@@ -385,7 +385,7 @@ function CourseDetail() {
                   Continue Learning
                 </Link>
               ) : (
-                <span className="text-xs font-bold text-emerald-500">You are enrolled</span>
+                <span className="text-sm font-bold text-emerald-500">You are enrolled</span>
               )}
             </div>
           </div>
@@ -463,7 +463,7 @@ function CourseDetail() {
                   className="w-full p-5 flex justify-between text-left"
                 >
                   <span>
-                    <span className="text-[10px] text-violet-600 font-black">
+                    <span className="text-sm text-violet-600 font-black">
                       MODULE {order}
                     </span>
                     <b className="block mt-1">{module.name}</b>
@@ -515,12 +515,12 @@ function CourseDetail() {
                               {lesson.title}
                             </Link>
                           )}
-                          <p className="text-xs text-[var(--cv-muted)] mt-1">
+                          <p className="text-sm text-[var(--cv-muted)] mt-1">
                             {lesson.description}
                           </p>
                         </div>
 
-                        <span className="text-[10px] text-[var(--cv-muted)] whitespace-nowrap">
+                        <span className="text-sm text-[var(--cv-muted)] whitespace-nowrap">
                           {lesson.estimatedMinutes ?? 20} min
                         </span>
                       </div>
@@ -554,7 +554,7 @@ function CourseDetail() {
                 onClick={() => setSelectedProject(project)}
                 className="cv-section-panel rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-violet-500 hover:shadow-lg hover:shadow-violet-500/10 focus:outline-none focus:ring-2 focus:ring-violet-500"
               >
-                <span className="text-[10px] text-violet-600 font-black">
+                <span className="text-sm text-violet-600 font-black">
                   {project.difficulty || 'PROJECT'}
                 </span>
 
@@ -566,15 +566,15 @@ function CourseDetail() {
                   {project.description}
                 </p>
 
-                <p className="text-xs mt-4">
+                <p className="text-sm mt-4">
                   <b>Tech:</b> {project.technologies}
                 </p>
 
-                <p className="text-xs text-[var(--cv-muted)] mt-2">
+                <p className="text-sm text-[var(--cv-muted)] mt-2">
                   {project.outcome}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-violet-600">
+                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
                   View project details
                   <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -599,7 +599,7 @@ function CourseDetail() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-black text-violet-600">
+                <span className="text-sm font-black text-violet-600">
                   {selectedProject.difficulty || 'PROJECT'}
                 </span>
 
@@ -641,7 +641,7 @@ function CourseDetail() {
                 </h3>
               </div>
 
-              <p className="text-xs text-[var(--cv-muted)] mb-4">
+              <p className="text-sm text-[var(--cv-muted)] mb-4">
                 Learn how to build {selectedProject.title} with practical tutorials.
               </p>
 
@@ -680,17 +680,17 @@ function CourseDetail() {
 
                       <div className="relative h-full flex flex-col justify-between">
                         <div className="flex justify-between items-center gap-2">
-                          <span className="text-xs font-bold text-white">
+                          <span className="text-sm font-bold text-white">
                             <span className="text-sky-400">◆</span> SRH CodeVerse
                           </span>
-                          <span className="text-[9px] font-bold text-violet-300">
+                          <span className="text-sm font-bold text-violet-300">
                             {videoIndex === 0 ? "BUILD" : "IMPLEMENT"}
                           </span>
                         </div>
 
                         <div className="flex items-end justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <p className="text-[9px] uppercase tracking-widest text-sky-300 font-bold">
+                            <p className="text-sm uppercase tracking-widest text-sky-300 font-bold">
                               {course.title}
                             </p>
 
@@ -698,7 +698,7 @@ function CourseDetail() {
                               {selectedProject.title}
                             </h4>
 
-                            <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-[8px] font-bold text-white">
+                            <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-sm font-bold text-white">
                               {video.tag}
                             </span>
                           </div>
@@ -715,7 +715,7 @@ function CourseDetail() {
                     </div>
 
                     <div className="p-3">
-                      <span className="text-[9px] font-black text-violet-600">
+                      <span className="text-sm font-black text-violet-600">
                         VIDEO {videoIndex + 1}
                       </span>
 
@@ -723,11 +723,11 @@ function CourseDetail() {
                         {video.title}
                       </h4>
 
-                      <p className="text-[10px] text-[var(--cv-muted)] mt-1 line-clamp-2">
+                      <p className="text-sm text-[var(--cv-muted)] mt-1 line-clamp-2">
                         {video.query}
                       </p>
 
-                      <span className="inline-block mt-3 text-xs font-bold text-violet-600 group-hover:translate-x-1 transition-transform">
+                      <span className="inline-block mt-3 text-sm font-bold text-violet-600 group-hover:translate-x-1 transition-transform">
                         Find tutorials →
                       </span>
                     </div>
@@ -768,12 +768,12 @@ function CourseDetail() {
                 className="cv-section-panel rounded-2xl p-5 hover:-translate-y-1 hover:border-violet-500 transition-all duration-300"
               >
                 <div className="flex justify-between gap-3">
-                  <span className="text-xs font-black text-violet-600">
+                  <span className="text-sm font-black text-violet-600">
                     {resource.type}
                   </span>
 
                   {resource.free && (
-                    <span className="text-[10px] font-bold text-emerald-600">
+                    <span className="text-sm font-bold text-emerald-600">
                       FREE
                     </span>
                   )}
@@ -783,7 +783,7 @@ function CourseDetail() {
                   {resource.title}
                 </h3>
 
-                <p className="text-xs text-[var(--cv-muted)] mt-1">
+                <p className="text-sm text-[var(--cv-muted)] mt-1">
                   {resource.provider}
                 </p>
 
@@ -791,7 +791,7 @@ function CourseDetail() {
                   {resource.description}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-violet-600">
+                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
                   Open resource
                   <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -891,7 +891,7 @@ function CourseProblems({ slug }) {
             type="button"
             aria-pressed={filter === level}
             onClick={() => setFilter(level)}
-            className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${
+            className={`px-4 py-2 rounded-full text-sm font-bold border transition-colors ${
               filter === level
                 ? 'bg-violet-600 text-white border-violet-600'
                 : 'border-[var(--cv-border)] hover:border-violet-500'
@@ -931,25 +931,25 @@ function CourseProblems({ slug }) {
                   {index + 1}. {problem.title || 'Untitled problem'}
                 </b>
 
-                <span className="shrink-0 text-[10px] font-black text-violet-600">
+                <span className="shrink-0 text-sm font-black text-violet-600">
                   {problem.difficulty || 'UNRATED'}
                 </span>
               </div>
 
-              <p className="text-xs text-[var(--cv-muted)] mt-3 leading-6">
+              <p className="text-sm text-[var(--cv-muted)] mt-3 leading-6">
                 {problem.statement ||
                   problem.description ||
                   'Open this problem to view its details.'}
               </p>
 
-              <div className="flex justify-between gap-2 mt-4 text-[10px] text-[var(--cv-muted)]">
+              <div className="flex justify-between gap-2 mt-4 text-sm text-[var(--cv-muted)]">
                 <span>{problem.topic || 'General'}</span>
                 <span>
                   +{problem.xp ?? 0} XP · {problem.estimatedTimeMinutes ?? 0} min
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-violet-600">
+              <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
                 Solve problem
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </span>

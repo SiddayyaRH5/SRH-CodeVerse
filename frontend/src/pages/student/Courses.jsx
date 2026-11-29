@@ -235,7 +235,7 @@ function Courses() {
           </div>
 
           <div className="w-fit rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface-2)] px-4 py-3">
-            <p className="text-xs text-[var(--cv-muted)]">Available courses</p>
+            <p className="text-sm text-[var(--cv-muted)]">Available courses</p>
             <p className="mt-1 text-2xl font-black">{courses.length}</p>
           </div>
         </div>
@@ -246,7 +246,7 @@ function Courses() {
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <label
               htmlFor="course-search"
-              className="mb-2 block text-xs font-semibold text-[var(--cv-muted)]"
+              className="mb-2 block text-sm font-semibold text-[var(--cv-muted)]"
             >
               SEARCH COURSES
             </label>
@@ -262,7 +262,7 @@ function Courses() {
           <div className="min-w-0">
             <label
               htmlFor="course-category"
-              className="mb-2 block text-xs font-semibold text-[var(--cv-muted)]"
+              className="mb-2 block text-sm font-semibold text-[var(--cv-muted)]"
             >
               CATEGORY
             </label>
@@ -283,7 +283,7 @@ function Courses() {
           <div className="min-w-0">
             <label
               htmlFor="course-level"
-              className="mb-2 block text-xs font-semibold text-[var(--cv-muted)]"
+              className="mb-2 block text-sm font-semibold text-[var(--cv-muted)]"
             >
               DIFFICULTY
             </label>
@@ -304,7 +304,7 @@ function Courses() {
           <div className="min-w-0">
             <label
               htmlFor="course-access"
-              className="mb-2 block text-xs font-semibold text-[var(--cv-muted)]"
+              className="mb-2 block text-sm font-semibold text-[var(--cv-muted)]"
             >
               ACCESS
             </label>
@@ -325,7 +325,7 @@ function Courses() {
           <div className="min-w-0">
             <label
               htmlFor="course-sort"
-              className="mb-2 block text-xs font-semibold text-[var(--cv-muted)]"
+              className="mb-2 block text-sm font-semibold text-[var(--cv-muted)]"
             >
               SORT BY
             </label>
@@ -345,7 +345,7 @@ function Courses() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[var(--cv-muted)]">
+          <p className="text-sm text-[var(--cv-muted)]">
             Showing {filtered.length} of {courses.length} courses
           </p>
 
@@ -353,7 +353,7 @@ function Courses() {
             <button
               type="button"
               onClick={clearFilters}
-              className="text-xs font-semibold text-violet-400 hover:text-violet-300"
+              className="text-sm font-semibold text-violet-400 hover:text-violet-300"
             >
               Clear filters
             </button>
@@ -406,7 +406,7 @@ function Courses() {
                   )}
 
                   <span
-                    className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wide shadow-sm ${
+                    className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-sm font-black uppercase tracking-wide shadow-sm ${
                       paid
                         ? "bg-amber-400 text-slate-950"
                         : "bg-emerald-700 text-white"
@@ -415,7 +415,7 @@ function Courses() {
                     {paid ? "Paid" : "Free"}
                   </span>
 
-                  <span className="absolute right-4 top-4 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] px-3 py-1.5 text-[10px] font-bold text-[var(--cv-text)] shadow-sm">
+                  <span className="absolute right-4 top-4 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] px-3 py-1.5 text-sm font-bold text-[var(--cv-text)] shadow-sm">
                     {course.level || course.difficulty || "All levels"}
                   </span>
                 </div>
@@ -423,12 +423,12 @@ function Courses() {
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     {course.category && (
-                      <span className="rounded-full bg-[var(--cv-surface-2)] px-3 py-1 text-[10px] font-semibold text-[var(--cv-muted)]">
+                      <span className="rounded-full bg-[var(--cv-surface-2)] px-3 py-1 text-sm font-semibold text-[var(--cv-muted)]">
                         {course.category}
                       </span>
                     )}
                     {course.rating > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[10px] font-semibold text-amber-400">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-sm font-semibold text-amber-400">
                         <Star size={12} strokeWidth={2} fill="currentColor" aria-hidden="true" />
                         {course.rating}
                       </span>
@@ -439,7 +439,7 @@ function Courses() {
                     {course.title}
                   </h2>
 
-                  <p className="mt-2 text-xs font-semibold text-[var(--cv-muted)]">
+                  <p className="mt-2 text-sm font-semibold text-[var(--cv-muted)]">
                     By {course.instructor || "SRH CodeVerse"}
                   </p>
 
@@ -450,20 +450,20 @@ function Courses() {
                   <div className="mt-5 grid grid-cols-3 gap-2">
                     <div className="rounded-xl bg-[var(--cv-surface-2)] p-3 text-center">
                       <p className="text-lg font-black">{course.lessonCount ?? 0}</p>
-                      <p className="mt-1 text-[10px] text-[var(--cv-muted)]">Lessons</p>
+                      <p className="mt-1 text-sm text-[var(--cv-muted)]">Lessons</p>
                     </div>
                     <div className="rounded-xl bg-[var(--cv-surface-2)] p-3 text-center">
                       <p className="text-lg font-black">{course.problemCount ?? 0}</p>
-                      <p className="mt-1 text-[10px] text-[var(--cv-muted)]">Practice</p>
+                      <p className="mt-1 text-sm text-[var(--cv-muted)]">Practice</p>
                     </div>
                     <div className="rounded-xl bg-[var(--cv-surface-2)] p-3 text-center">
                       <p className="text-lg font-black">{durationHours}h</p>
-                      <p className="mt-1 text-[10px] text-[var(--cv-muted)]">Learning</p>
+                      <p className="mt-1 text-sm text-[var(--cv-muted)]">Learning</p>
                     </div>
                   </div>
 
                   <div className="mt-6">
-                    <div className="flex items-center justify-between gap-3 text-xs">
+                    <div className="flex items-center justify-between gap-3 text-sm">
                       <span className="text-[var(--cv-muted)]">Progress</span>
                       <span className="font-semibold">{progress}%</span>
                     </div>

@@ -36,7 +36,7 @@ function StatusPill({ status }) {
     LOCKED: "Locked",
   }
   return (
-    <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wide ${styles[status] || styles.LOCKED}`}>
+    <span className={`rounded-full px-2.5 py-1 text-sm font-black uppercase tracking-wide ${styles[status] || styles.LOCKED}`}>
       {labels[status] || status}
     </span>
   )
@@ -54,11 +54,11 @@ function RoadmapCard({ roadmap, onOpen }) {
           {roadmap.icon || "CV"}
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className="rounded-full bg-[var(--cv-surface-2)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--cv-muted)]">
+          <span className="rounded-full bg-[var(--cv-surface-2)] px-2.5 py-1 text-sm font-bold uppercase tracking-wide text-[var(--cv-muted)]">
             {roadmap.difficulty}
           </span>
           {roadmap.enrolled && (
-            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-500">
+            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-sm font-bold uppercase tracking-wide text-emerald-500">
               {roadmap.status === "COMPLETED" ? "Completed" : "Enrolled"}
             </span>
           )}
@@ -68,19 +68,19 @@ function RoadmapCard({ roadmap, onOpen }) {
       <p className="mt-2 flex-1 text-sm leading-6 text-[var(--cv-muted)]">{roadmap.shortDescription}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {roadmap.skills.slice(0, 3).map((skill) => (
-          <span key={skill} className="rounded-lg bg-[var(--cv-surface-2)] px-2 py-1 text-[11px] text-[var(--cv-muted)]">
+          <span key={skill} className="rounded-lg bg-[var(--cv-surface-2)] px-2 py-1 text-sm text-[var(--cv-muted)]">
             {skill}
           </span>
         ))}
       </div>
       <div className="mt-5">
-        <div className="mb-2 flex items-center justify-between text-xs">
+        <div className="mb-2 flex items-center justify-between text-sm">
           <span className="text-[var(--cv-muted)]">{roadmap.completedTopics} / {roadmap.topicCount} topics</span>
           <strong>{roadmap.progressPercent}%</strong>
         </div>
         <ProgressBar value={roadmap.progressPercent} />
       </div>
-      <div className="mt-4 flex items-center justify-between text-xs text-[var(--cv-muted)]">
+      <div className="mt-4 flex items-center justify-between text-sm text-[var(--cv-muted)]">
         <span>{roadmap.stageCount} stages · {roadmap.estimatedHours}h</span>
         <span className="font-bold text-violet-400 group-hover:text-violet-300">
           {roadmap.enrolled ? "Continue →" : "View roadmap →"}
@@ -112,46 +112,46 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
             <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--cv-muted)]">{roadmap.description}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {roadmap.skills.map((skill) => (
-                <span key={skill} className="rounded-lg bg-[var(--cv-surface-2)] px-2.5 py-1 text-xs text-[var(--cv-muted)]">
+                <span key={skill} className="rounded-lg bg-[var(--cv-surface-2)] px-2.5 py-1 text-sm text-[var(--cv-muted)]">
                   {skill}
                 </span>
               ))}
             </div>
           </div>
           <div className="w-full shrink-0 rounded-2xl border border-[var(--color-border)] bg-[var(--cv-surface-2)]/50 p-4 lg:w-72">
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center justify-between text-sm">
               <span className="text-[var(--cv-muted)]">Overall progress</span>
               <strong>{roadmap.progressPercent}%</strong>
             </div>
             <ProgressBar value={roadmap.progressPercent} className="mt-3" />
-            <p className="mt-2 text-xs text-[var(--cv-muted)]">
+            <p className="mt-2 text-sm text-[var(--cv-muted)]">
               {roadmap.completedTopics} of {roadmap.totalTopics} topics completed
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {!roadmap.enrolled ? (
-                <button type="button" disabled={busy} onClick={onEnroll} className="cv-primary-btn !px-4 !py-2.5 text-xs">
+                <button type="button" disabled={busy} onClick={onEnroll} className="cv-primary-btn !px-4 !py-2.5 text-sm">
                   {busy ? "Starting…" : "Start roadmap"}
                 </button>
               ) : roadmap.status === "COMPLETED" ? (
-                <span className="rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-500">
+                <span className="rounded-xl bg-emerald-500/10 px-3 py-2 text-sm font-bold text-emerald-500">
                   Roadmap completed
                 </span>
               ) : (
-                <span className="rounded-xl bg-violet-500/10 px-3 py-2 text-xs font-bold text-violet-400">
+                <span className="rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-bold text-violet-400">
                   In progress
                 </span>
               )}
               {roadmap.enrolled && roadmap.completedTopics === 0 && (
-                <button type="button" disabled={busy} onClick={onUnenroll} className="cv-secondary-btn !px-3 !py-2.5 text-xs">
+                <button type="button" disabled={busy} onClick={onUnenroll} className="cv-secondary-btn !px-3 !py-2.5 text-sm">
                   Leave roadmap
                 </button>
               )}
             </div>
             {roadmap.nextTopic && (
               <div className="mt-4 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3">
-                <p className="text-[10px] font-black uppercase tracking-wide text-violet-400">Next recommended</p>
+                <p className="text-sm font-black uppercase tracking-wide text-violet-400">Next recommended</p>
                 <p className="mt-1 text-sm font-bold">{roadmap.nextTopic.title}</p>
-                <p className="mt-1 text-xs text-[var(--cv-muted)]">{roadmap.nextTopic.description}</p>
+                <p className="mt-1 text-sm text-[var(--cv-muted)]">{roadmap.nextTopic.description}</p>
               </div>
             )}
           </div>
@@ -180,7 +180,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                     </div>
                     <p className="mt-1 text-sm text-[var(--cv-muted)]">{stage.description}</p>
                     {stage.status === "LOCKED" && (
-                      <p className="mt-1 text-xs text-amber-500">
+                      <p className="mt-1 text-sm text-amber-500">
                         Complete stage {stage.prerequisites.join(", ")} first.
                       </p>
                     )}
@@ -188,7 +188,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
                   <div className="w-28">
-                    <div className="mb-1 flex justify-between text-[11px] text-[var(--cv-muted)]">
+                    <div className="mb-1 flex justify-between text-sm text-[var(--cv-muted)]">
                       <span>{stage.completedTopics}/{stage.totalTopics}</span>
                       <span>{stage.progressPercent}%</span>
                     </div>
@@ -200,7 +200,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
 
               {open && (
                 <div className="mt-5 border-t border-[var(--color-border)] pt-4">
-                  <div className="mb-4 grid gap-3 text-xs text-[var(--cv-muted)] sm:grid-cols-3">
+                  <div className="mb-4 grid gap-3 text-sm text-[var(--cv-muted)] sm:grid-cols-3">
                     <p><span className="font-bold text-[var(--cv-text)]">Skills:</span> {stage.skills.join(", ") || "—"}</p>
                     <p><span className="font-bold text-[var(--cv-text)]">Time:</span> {stage.estimatedHours}h</p>
                     <p><span className="font-bold text-[var(--cv-text)]">Done when:</span> {stage.completionCriteria}</p>
@@ -214,7 +214,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                             disabled={busy || !roadmap.enrolled || stage.status === "LOCKED"}
                             onClick={() => onToggleTopic(topic)}
                             aria-label={topic.completed ? `Mark ${topic.title} incomplete` : `Mark ${topic.title} complete`}
-                            className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border text-[11px] font-black ${
+                            className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border text-sm font-black ${
                               topic.completed
                                 ? "border-emerald-500 bg-emerald-500 text-white"
                                 : "border-[var(--cv-border)] bg-[var(--cv-surface)]"
@@ -226,17 +226,17 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                             <p className={`text-sm font-bold ${topic.completed ? "text-[var(--cv-muted)] line-through" : ""}`}>
                               {topic.title}
                             </p>
-                            <p className="mt-1 text-xs leading-5 text-[var(--cv-muted)]">{topic.description}</p>
+                            <p className="mt-1 text-sm leading-5 text-[var(--cv-muted)]">{topic.description}</p>
                           </div>
                         </div>
                         <div className="flex shrink-0 items-center gap-3 pl-8 sm:pl-0">
-                          <span className="text-[11px] text-[var(--cv-muted)]">{topic.estimatedMinutes} min</span>
+                          <span className="text-sm text-[var(--cv-muted)]">{topic.estimatedMinutes} min</span>
                           {topic.resourceUrl && (
                             <a
                               href={topic.resourceUrl}
                               target={topic.resourceUrl.startsWith("http") ? "_blank" : undefined}
                               rel="noreferrer"
-                              className="text-[11px] font-bold text-violet-400 hover:text-violet-300"
+                              className="text-sm font-bold text-violet-400 hover:text-violet-300"
                             >
                               {topic.resourceTitle || "Open resource"} ↗
                             </a>
@@ -361,7 +361,7 @@ export default function Roadmap() {
         {!detailLoading && !detail && error && (
           <div className="cv-panel">
             <p className="text-sm text-red-400">{error}</p>
-            <button type="button" className="cv-secondary-btn mt-4 !px-4 !py-2 text-xs" onClick={() => openRoadmap(selectedSlug)}>
+            <button type="button" className="cv-secondary-btn mt-4 !px-4 !py-2 text-sm" onClick={() => openRoadmap(selectedSlug)}>
               Retry
             </button>
           </div>
@@ -389,7 +389,7 @@ export default function Roadmap() {
       <div className="cv-panel mt-6">
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_180px_180px]">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-bold text-[var(--cv-muted)]">Search</span>
+            <span className="mb-1.5 block text-sm font-bold text-[var(--cv-muted)]">Search</span>
             <input
               className="cv-input w-full"
               value={search}
@@ -398,7 +398,7 @@ export default function Roadmap() {
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-bold text-[var(--cv-muted)]">Category</span>
+            <span className="mb-1.5 block text-sm font-bold text-[var(--cv-muted)]">Category</span>
             <CustomSelect
               label="Roadmap category"
               value={category}
@@ -414,7 +414,7 @@ export default function Roadmap() {
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-bold text-[var(--cv-muted)]">Difficulty</span>
+            <span className="mb-1.5 block text-sm font-bold text-[var(--cv-muted)]">Difficulty</span>
             <CustomSelect
               label="Roadmap difficulty"
               value={difficulty}
@@ -445,7 +445,7 @@ export default function Roadmap() {
           <p className="mt-2 text-sm text-[var(--cv-muted)]">Try a different search term or clear the filters.</p>
           <button
             type="button"
-            className="cv-secondary-btn mt-5 !px-4 !py-2 text-xs"
+            className="cv-secondary-btn mt-5 !px-4 !py-2 text-sm"
             onClick={() => { setSearch(""); setCategory("ALL"); setDifficulty("ALL") }}
           >
             Clear filters

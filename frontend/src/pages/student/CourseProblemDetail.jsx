@@ -113,10 +113,10 @@ export default function CourseProblemDetail() {
         {/* Problem description */}
         <section className="cv-section-panel rounded-2xl p-6 min-w-0">
           <div className="flex justify-between gap-3">
-            <span className="text-xs font-black text-violet-500">
+            <span className="text-sm font-black text-violet-500">
               {problem.topic || 'Practice'}
             </span>
-            <span className="text-xs font-bold">
+            <span className="text-sm font-bold">
               {problem.difficulty || 'UNRATED'}
             </span>
           </div>
@@ -170,7 +170,7 @@ export default function CourseProblemDetail() {
         <section className="cv-section-panel rounded-2xl p-5 min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-black">Coding Workspace</h2>
-            <span className="text-xs font-bold text-violet-500">
+            <span className="text-sm font-bold text-violet-500">
               Java
             </span>
           </div>
@@ -183,7 +183,7 @@ export default function CourseProblemDetail() {
                 setOutput('')
                 setResult(null)
               }}
-              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-xs font-bold hover:border-violet-500"
+              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-violet-500"
             >
               Reset code
             </button>
@@ -193,7 +193,7 @@ export default function CourseProblemDetail() {
               onClick={() => {
                 navigator.clipboard?.writeText(code)
               }}
-              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-xs font-bold hover:border-violet-500"
+              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-violet-500"
             >
               Copy code
             </button>

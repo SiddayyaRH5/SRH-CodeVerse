@@ -123,21 +123,21 @@ export default function Playground() {
       {/* Helpful reminders */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-[var(--cv-border)] bg-[var(--color-bg-secondary)] p-4">
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-sm text-[var(--color-text-secondary)]">
             LANGUAGE
           </p>
           <p className="mt-2 text-sm font-semibold">☕ Java</p>
         </div>
 
         <div className="rounded-xl border border-[var(--cv-border)] bg-[var(--color-bg-secondary)] p-4">
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-sm text-[var(--color-text-secondary)]">
             LINES OF CODE
           </p>
           <p className="mt-2 text-sm font-semibold">{lineCount}</p>
         </div>
 
         <div className="rounded-xl border border-[var(--cv-border)] bg-[var(--color-bg-secondary)] p-4">
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-sm text-[var(--color-text-secondary)]">
             CHARACTERS
           </p>
           <p className="mt-2 text-sm font-semibold">
@@ -157,7 +157,7 @@ export default function Playground() {
             </div>
 
             <span className="text-sm font-semibold">Main.java</span>
-            <span className="rounded-md bg-violet-500/10 px-2 py-1 text-[10px] font-bold tracking-wider text-violet-500">
+            <span className="rounded-md bg-violet-500/10 px-2 py-1 text-sm font-bold tracking-wider text-violet-500">
               JAVA
             </span>
           </div>
@@ -165,7 +165,7 @@ export default function Playground() {
           <button
             type="button"
             onClick={copyCode}
-            className="rounded-lg border border-[var(--cv-border)] px-3 py-1.5 text-xs font-medium transition hover:opacity-75"
+            className="rounded-lg border border-[var(--cv-border)] px-3 py-1.5 text-sm font-medium transition hover:opacity-75"
           >
             Copy code
           </button>
@@ -190,7 +190,7 @@ export default function Playground() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cv-border)] px-4 py-3 text-xs text-[var(--cv-muted)] sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cv-border)] px-4 py-3 text-sm text-[var(--cv-muted)] sm:px-5">
           <span>Java source · Main.java</span>
           <span>{lineCount} lines · {characterCount} characters</span>
         </div>

@@ -190,7 +190,7 @@ function ActivityHeatmap({ fetchFn }) {
         </h3>
 
         <span
-          className="text-xs"
+          className="text-sm"
           style={{
             color:
               "var(--color-text-secondary)",
@@ -476,7 +476,7 @@ function ActivityHeatmap({ fetchFn }) {
 
       {hovered && (
         <div
-          className="fixed z-50 px-2 py-1 rounded shadow-lg pointer-events-none text-xs"
+          className="fixed z-50 px-2 py-1 rounded shadow-lg pointer-events-none text-sm"
           style={{
             backgroundColor:
               "var(--color-bg-tertiary)",

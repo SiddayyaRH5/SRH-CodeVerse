@@ -77,7 +77,7 @@ function Leaderboard() {
     <main className="cv-leaderboard-home cv-premium-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Page header */}
       <header className="cv-leaderboard-hero mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet-400">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-violet-400">
           CODEVERSE COMMUNITY
         </p>
 
@@ -93,7 +93,7 @@ function Leaderboard() {
           </div>
 
           <div className="w-fit rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-4 py-3">
-            <p className="text-xs text-[var(--color-text-secondary)]">
+            <p className="text-sm text-[var(--color-text-secondary)]">
               Participants
             </p>
             <p className="mt-1 text-xl font-black">{entries.length}</p>
@@ -157,7 +157,7 @@ function Leaderboard() {
                       className={`relative overflow-hidden rounded-2xl border bg-gradient-to-br ${accent} to-[var(--color-bg-secondary)] p-5`}
                     >
                       {rank === 1 && (
-                        <span className="absolute right-4 top-4 rounded-full bg-amber-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                        <span className="absolute right-4 top-4 rounded-full bg-amber-400/10 px-3 py-1 text-sm font-bold uppercase tracking-wider text-amber-400">
                           Top rank
                         </span>
                       )}
@@ -168,7 +168,7 @@ function Leaderboard() {
                         </div>
 
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                          <p className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
                             Rank #{entry.rank}
                           </p>
                           <h3 className="mt-1 truncate text-lg font-black">
@@ -179,7 +179,7 @@ function Leaderboard() {
 
                       <div className="mt-6 grid grid-cols-2 gap-3">
                         <div className="rounded-xl bg-black/10 p-3">
-                          <p className="text-xs text-[var(--color-text-secondary)]">
+                          <p className="text-sm text-[var(--color-text-secondary)]">
                             Problems solved
                           </p>
                           <p className="mt-1 text-xl font-black">
@@ -188,7 +188,7 @@ function Leaderboard() {
                         </div>
 
                         <div className="rounded-xl bg-black/10 p-3">
-                          <p className="text-xs text-[var(--color-text-secondary)]">
+                          <p className="text-sm text-[var(--color-text-secondary)]">
                             Current streak
                           </p>
                           <p className="mt-1 text-xl font-black">
@@ -212,7 +212,7 @@ function Leaderboard() {
                   {entries.length} {entries.length === 1 ? "participant" : "participants"}
                 </p>
               </div>
-              <span className="w-fit rounded-full bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-400">
+              <span className="w-fit rounded-full bg-violet-500/10 px-3 py-1.5 text-sm font-semibold text-violet-400">
                 Live standings
               </span>
             </div>
@@ -244,7 +244,7 @@ function Leaderboard() {
                           <h3 className="truncate font-bold">
                             {entry.username}
                           </h3>
-                          <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                             Rank #{entry.rank}
                           </p>
                         </div>
@@ -255,7 +255,7 @@ function Leaderboard() {
                           <p className="font-bold">
                             {entry.problemsSolved ?? 0}
                           </p>
-                          <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                             Solved
                           </p>
                         </div>
@@ -266,7 +266,7 @@ function Leaderboard() {
                           <p className="font-bold">
                             {entry.forgeStreakCurrent ?? 0} 🔥
                           </p>
-                          <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                             Streak
                           </p>
                         </div>

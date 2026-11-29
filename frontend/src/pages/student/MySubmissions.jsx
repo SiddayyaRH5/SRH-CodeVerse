@@ -28,7 +28,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${
+      className={`inline-flex rounded-full border px-3 py-1 text-sm font-semibold ${
         styles[normalized] || "border-gray-500/30 bg-gray-500/10 text-gray-500"
       }`}
     >
@@ -115,7 +115,7 @@ function MySubmissions() {
       <section className="mb-8 overflow-hidden rounded-3xl border border-[var(--cv-border,rgba(128,128,128,0.2))] bg-[var(--cv-surface,#ffffff)] p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-violet-500">
+            <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-violet-500">
               Your coding journey
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -222,7 +222,7 @@ function MySubmissions() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
-                <thead className="bg-black/[0.025] text-xs uppercase tracking-wider text-[var(--cv-muted,#6b7280)]">
+                <thead className="bg-black/[0.025] text-sm uppercase tracking-wider text-[var(--cv-muted,#6b7280)]">
                   <tr>
                     <th className="px-5 py-4 font-semibold">Problem</th>
                     <th className="px-5 py-4 font-semibold">Result</th>
@@ -244,7 +244,7 @@ function MySubmissions() {
                         >
                           {item.problemTitle || `Problem #${item.problemId}`}
                         </Link>
-                        <p className="mt-1 text-xs text-[var(--cv-muted,#6b7280)]">
+                        <p className="mt-1 text-sm text-[var(--cv-muted,#6b7280)]">
                           Submission #{item.id}
                         </p>
                       </td>
@@ -280,7 +280,7 @@ function MySubmissions() {
                       >
                         {item.problemTitle || `Problem #${item.problemId}`}
                       </Link>
-                      <p className="mt-1 text-xs text-[var(--cv-muted,#6b7280)]">
+                      <p className="mt-1 text-sm text-[var(--cv-muted,#6b7280)]">
                         Submission #{item.id}
                       </p>
                     </div>
@@ -288,19 +288,19 @@ function MySubmissions() {
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-xs text-[var(--cv-muted,#6b7280)]">Test cases</p>
+                      <p className="text-sm text-[var(--cv-muted,#6b7280)]">Test cases</p>
                       <p className="mt-1 font-semibold">
                         {item.passedTestCount ?? 0} / {item.totalTestCount ?? 0}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-[var(--cv-muted,#6b7280)]">Runtime</p>
+                      <p className="text-sm text-[var(--cv-muted,#6b7280)]">Runtime</p>
                       <p className="mt-1 font-semibold">
                         {item.runtimeMs == null ? "—" : `${item.runtimeMs} ms`}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-3 text-xs text-[var(--cv-muted,#6b7280)]">
+                  <p className="mt-3 text-sm text-[var(--cv-muted,#6b7280)]">
                     {formatDate(item.submittedAt)}
                   </p>
                 </article>
@@ -310,7 +310,7 @@ function MySubmissions() {
         )}
 
         {!loading && !error && filteredSubmissions.length > 0 && (
-          <div className="border-t border-[var(--cv-border,rgba(128,128,128,0.15))] px-5 py-3 text-xs text-[var(--cv-muted,#6b7280)]">
+          <div className="border-t border-[var(--cv-border,rgba(128,128,128,0.15))] px-5 py-3 text-sm text-[var(--cv-muted,#6b7280)]">
             Showing {filteredSubmissions.length} of {submissions.length} submissions
           </div>
         )}

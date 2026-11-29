@@ -20,14 +20,14 @@ function formatTime(seconds) {
 function RequirementRow({ item }) {
   return (
     <li className="flex items-start gap-3 text-sm">
-      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border text-[11px] font-black ${
+      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border text-sm font-black ${
         item.met ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--cv-border)] text-[var(--cv-muted)]"
       }`}>
         {item.met ? "✓" : ""}
       </span>
       <div>
         <p className={item.met ? "font-bold text-[var(--cv-text)]" : "font-bold"}>{item.label}</p>
-        <p className="text-xs text-[var(--cv-muted)]">{item.detail}</p>
+        <p className="text-sm text-[var(--cv-muted)]">{item.detail}</p>
       </div>
     </li>
   )
@@ -47,7 +47,7 @@ function CertificatePreview({ certificate, onClose }) {
               <p className="mt-1 text-sm text-[var(--cv-muted)]">{certificate.certificateNumber}</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" className="cv-secondary-btn !px-3 !py-2 text-xs" onClick={() => window.print()}>
+              <button type="button" className="cv-secondary-btn !px-3 !py-2 text-sm" onClick={() => window.print()}>
                 Print / Save PDF
               </button>
               <button type="button" className="cv-icon-btn" onClick={onClose} aria-label="Close">✕</button>
@@ -58,34 +58,34 @@ function CertificatePreview({ certificate, onClose }) {
               <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
               <p className="text-sm font-black tracking-[.3em] text-violet-500">SRH CODEVERSE</p>
-              <p className="mt-2 text-xs tracking-[.25em] text-[var(--cv-muted)]">LEARN. PRACTICE. BUILD. GROW.</p>
+              <p className="mt-2 text-sm tracking-[.25em] text-[var(--cv-muted)]">LEARN. PRACTICE. BUILD. GROW.</p>
               <h2 className="mt-8 text-2xl font-black sm:text-4xl">Certificate of Achievement</h2>
               <p className="mt-5 text-sm text-[var(--cv-muted)]">This certifies that</p>
               <h3 className="cv-gradient-text mt-2 text-3xl font-black sm:text-4xl">{certificate.studentName}</h3>
               <p className="mt-4 text-sm text-[var(--cv-muted)]">has successfully completed the requirements for</p>
               <h4 className="mt-2 text-2xl font-black sm:text-3xl">{certificate.title}</h4>
-              <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-[var(--cv-muted)]">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-[var(--cv-muted)]">
                 Awarded after verified learning progress, coding practice and a backend-scored certificate assessment.
               </p>
               <div className="mx-auto mt-8 grid max-w-xl gap-4 text-left sm:grid-cols-2">
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[var(--cv-muted)]">Certificate ID</p>
+                  <p className="text-sm uppercase tracking-widest text-[var(--cv-muted)]">Certificate ID</p>
                   <p className="mt-1 font-bold">{certificate.certificateNumber}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[var(--cv-muted)]">Issued</p>
+                  <p className="text-sm uppercase tracking-widest text-[var(--cv-muted)]">Issued</p>
                   <p className="mt-1 font-bold">{date}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[var(--cv-muted)]">Assessment score</p>
+                  <p className="text-sm uppercase tracking-widest text-[var(--cv-muted)]">Assessment score</p>
                   <p className="mt-1 font-bold">{certificate.scorePercent ?? "—"}%</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[var(--cv-muted)]">Verification code</p>
-                  <p className="mt-1 break-all font-mono text-xs font-bold">{certificate.verificationCode}</p>
+                  <p className="text-sm uppercase tracking-widest text-[var(--cv-muted)]">Verification code</p>
+                  <p className="mt-1 break-all font-mono text-sm font-bold">{certificate.verificationCode}</p>
                 </div>
               </div>
-              <p className="mt-8 border-t border-[var(--color-border)] pt-4 text-[11px] text-[var(--cv-muted)]">
+              <p className="mt-8 border-t border-[var(--color-border)] pt-4 text-sm text-[var(--cv-muted)]">
                 Verify this certificate at /verify/{certificate.verificationCode}
               </p>
             </div>
@@ -107,16 +107,16 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
         <div>
           <p className="cv-kicker">CERTIFICATE ASSESSMENT</p>
           <h1 className="text-2xl font-black">{attempt.certificateTitle}</h1>
-          <p className="text-xs text-[var(--cv-muted)]">Attempt {attempt.attemptNumber} · {attempt.questions.length} questions</p>
+          <p className="text-sm text-[var(--cv-muted)]">Attempt {attempt.attemptNumber} · {attempt.questions.length} questions</p>
         </div>
         <div className="flex items-center gap-2">
           <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-violet-500/10 text-violet-400"}`}>
             ⏱ {formatTime(remaining)}
           </span>
-          <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" disabled={busy} onClick={onSubmit}>
+          <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={onSubmit}>
             {busy ? "Submitting…" : "Submit assessment"}
           </button>
-          <button type="button" className="cv-secondary-btn !px-3 !py-2.5 text-xs" onClick={onExit}>Exit</button>
+          <button type="button" className="cv-secondary-btn !px-3 !py-2.5 text-sm" onClick={onExit}>Exit</button>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
         <div className="cv-panel">
           {question ? (
             <>
-              <p className="text-xs font-bold text-[var(--cv-muted)]">Question {activeIndex + 1} of {attempt.questions.length}</p>
+              <p className="text-sm font-bold text-[var(--cv-muted)]">Question {activeIndex + 1} of {attempt.questions.length}</p>
               <h2 className="mt-3 text-lg font-bold leading-7">{question.prompt}</h2>
               <div className="mt-5 grid gap-2">
                 {question.options.map((option, index) => (
@@ -140,21 +140,21 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
                         : "border-[var(--color-border)] hover:border-violet-500/40"
                     }`}
                   >
-                    <span className="mr-2 font-mono text-xs font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
+                    <span className="mr-2 font-mono text-sm font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
                     {option}
                   </button>
                 ))}
               </div>
               <div className="mt-6 flex justify-between gap-2">
-                <button type="button" disabled={activeIndex === 0} onClick={() => setActiveIndex((i) => i - 1)} className="cv-secondary-btn inline-flex items-center gap-1.5 !px-4 !py-2 text-xs disabled:opacity-40"><ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />Previous</button>
-                <button type="button" disabled={activeIndex >= attempt.questions.length - 1} onClick={() => setActiveIndex((i) => i + 1)} className="cv-primary-btn !px-4 !py-2 text-xs disabled:opacity-40">Next →</button>
+                <button type="button" disabled={activeIndex === 0} onClick={() => setActiveIndex((i) => i - 1)} className="cv-secondary-btn inline-flex items-center gap-1.5 !px-4 !py-2 text-sm disabled:opacity-40"><ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />Previous</button>
+                <button type="button" disabled={activeIndex >= attempt.questions.length - 1} onClick={() => setActiveIndex((i) => i + 1)} className="cv-primary-btn !px-4 !py-2 text-sm disabled:opacity-40">Next →</button>
               </div>
             </>
           ) : <p className="text-sm text-[var(--cv-muted)]">No questions configured.</p>}
         </div>
 
         <aside className="cv-panel h-fit">
-          <p className="text-xs font-black uppercase text-[var(--cv-muted)]">Progress</p>
+          <p className="text-sm font-black uppercase text-[var(--cv-muted)]">Progress</p>
           <p className="mt-1 text-sm font-bold">{answered} / {attempt.questions.length} answered</p>
           <div className="mt-3 grid grid-cols-5 gap-2">
             {attempt.questions.map((item, index) => (
@@ -162,7 +162,7 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
                 key={item.questionId}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`grid h-9 place-items-center rounded-lg text-xs font-black ${
+                className={`grid h-9 place-items-center rounded-lg text-sm font-black ${
                   index === activeIndex
                     ? "bg-violet-500 text-white"
                     : item.selectedOption !== null && item.selectedOption !== undefined
@@ -174,7 +174,7 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
               </button>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-5 text-[var(--cv-muted)]">
+          <p className="mt-4 text-sm leading-5 text-[var(--cv-muted)]">
             The assessment is scored on the backend when you submit. Answers cannot be changed afterwards.
           </p>
         </aside>
@@ -203,12 +203,12 @@ function AttemptResult({ result, onBack, onClaim, onDownload, claiming, issued }
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {result.passed && !issued && (
-            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" disabled={claiming} onClick={onClaim}>
+            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={claiming} onClick={onClaim}>
               {claiming ? "Issuing…" : "Claim certificate"}
             </button>
           )}
           {issued && (
-            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" onClick={onDownload}>
+            <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" onClick={onDownload}>
               Download PDF
             </button>
           )}
@@ -220,8 +220,8 @@ function AttemptResult({ result, onBack, onClaim, onDownload, claiming, issued }
         {result.questions.map((question, index) => (
           <div key={question.questionId} className="cv-panel">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-bold text-[var(--cv-muted)]">Question {index + 1}</p>
-              <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${question.correct ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-400"}`}>
+              <p className="text-sm font-bold text-[var(--cv-muted)]">Question {index + 1}</p>
+              <span className={`rounded-full px-2.5 py-1 text-sm font-black uppercase ${question.correct ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-400"}`}>
                 {question.correct ? "Correct" : "Incorrect"}
               </span>
             </div>
@@ -241,7 +241,7 @@ function AttemptResult({ result, onBack, onClaim, onDownload, claiming, issued }
                 </li>
               ))}
             </ul>
-            {question.explanation && <p className="mt-2 text-xs leading-5 text-[var(--cv-muted)]">{question.explanation}</p>}
+            {question.explanation && <p className="mt-2 text-sm leading-5 text-[var(--cv-muted)]">{question.explanation}</p>}
           </div>
         ))}
       </div>
@@ -452,10 +452,10 @@ export default function Certificates() {
       )}
 
       <div className="mt-5 flex gap-2">
-        <button type="button" onClick={() => setTab("catalog")} className={tab === "catalog" ? "cv-primary-btn !px-4 !py-2 text-xs" : "cv-secondary-btn !px-4 !py-2 text-xs"}>
+        <button type="button" onClick={() => setTab("catalog")} className={tab === "catalog" ? "cv-primary-btn !px-4 !py-2 text-sm" : "cv-secondary-btn !px-4 !py-2 text-sm"}>
           Certificate tracks
         </button>
-        <button type="button" onClick={() => setTab("earned")} className={tab === "earned" ? "cv-primary-btn !px-4 !py-2 text-xs" : "cv-secondary-btn !px-4 !py-2 text-xs"}>
+        <button type="button" onClick={() => setTab("earned")} className={tab === "earned" ? "cv-primary-btn !px-4 !py-2 text-sm" : "cv-secondary-btn !px-4 !py-2 text-sm"}>
           My certificates ({earned.length})
         </button>
       </div>
@@ -478,19 +478,19 @@ export default function Certificates() {
                 <div key={certificate.certificateNumber} className="cv-panel">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-wide text-emerald-500">Earned · {certificate.status}</p>
+                      <p className="text-sm font-black uppercase tracking-wide text-emerald-500">Earned · {certificate.status}</p>
                       <h2 className="mt-1 text-xl font-black">{certificate.title}</h2>
-                      <p className="mt-1 text-xs text-[var(--cv-muted)]">{certificate.certificateNumber}</p>
+                      <p className="mt-1 text-sm text-[var(--cv-muted)]">{certificate.certificateNumber}</p>
                     </div>
                     <span className="text-2xl">🏅</span>
                   </div>
-                  <p className="mt-3 text-xs text-[var(--cv-muted)]">
+                  <p className="mt-3 text-sm text-[var(--cv-muted)]">
                     Issued {new Date(certificate.issuedAt).toLocaleDateString()} · Score {certificate.scorePercent ?? "—"}%
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button type="button" className="cv-secondary-btn !px-3 !py-2 text-xs" onClick={() => setPreview(certificate)}>View</button>
-                    <button type="button" className="cv-primary-btn !px-3 !py-2 text-xs" onClick={() => download(certificate.certificateNumber)}>Download PDF</button>
-                    <Link to={`/verify/${certificate.verificationCode}`} className="cv-secondary-btn !px-3 !py-2 text-xs">Verify page</Link>
+                    <button type="button" className="cv-secondary-btn !px-3 !py-2 text-sm" onClick={() => setPreview(certificate)}>View</button>
+                    <button type="button" className="cv-primary-btn !px-3 !py-2 text-sm" onClick={() => download(certificate.certificateNumber)}>Download PDF</button>
+                    <Link to={`/verify/${certificate.verificationCode}`} className="cv-secondary-btn !px-3 !py-2 text-sm">Verify page</Link>
                   </div>
                 </div>
               ))}
@@ -521,14 +521,14 @@ export default function Certificates() {
                     </span>
                     <div>
                       <h2 className="text-xl font-black">{item.title}</h2>
-                      <p className="text-xs text-[var(--cv-muted)]">{item.category}</p>
+                      <p className="text-sm text-[var(--cv-muted)]">{item.category}</p>
                     </div>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${tone}`}>{status}</span>
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-black uppercase ${tone}`}>{status}</span>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[var(--cv-muted)]">{item.description}</p>
                 <div className="mt-4 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--cv-surface-2)]/30 p-4">
-                  <p className="text-[10px] font-black uppercase tracking-wide text-[var(--cv-muted)]">Requirements</p>
+                  <p className="text-sm font-black uppercase tracking-wide text-[var(--cv-muted)]">Requirements</p>
                   <ul className="mt-3 space-y-3">
                     {item.requirements.map((requirement) => <RequirementRow key={requirement.key} item={requirement} />)}
                   </ul>
@@ -536,23 +536,23 @@ export default function Certificates() {
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {item.issued ? (
                     <>
-                      <button type="button" className="cv-secondary-btn !px-3 !py-2 text-xs" onClick={() => setPreview(item.certificate)}>View</button>
-                      <button type="button" className="cv-primary-btn !px-3 !py-2 text-xs" onClick={() => download(item.certificate.certificateNumber)}>Download PDF</button>
+                      <button type="button" className="cv-secondary-btn !px-3 !py-2 text-sm" onClick={() => setPreview(item.certificate)}>View</button>
+                      <button type="button" className="cv-primary-btn !px-3 !py-2 text-sm" onClick={() => download(item.certificate.certificateNumber)}>Download PDF</button>
                     </>
                   ) : item.eligible ? (
-                    <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" disabled={busy} onClick={() => claim(item.slug)}>
+                    <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={() => claim(item.slug)}>
                       {busy ? "Issuing…" : "Claim certificate"}
                     </button>
                   ) : item.preparationMet ? (
-                    <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-xs" disabled={busy} onClick={() => start(item.slug)}>
+                    <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={() => start(item.slug)}>
                       {busy ? "Starting…" : item.usedAttempts > 0 ? "Retake assessment" : "Start assessment"}
                     </button>
                   ) : (
-                    <span className="rounded-lg bg-[var(--cv-surface-2)] px-3 py-2 text-xs text-[var(--cv-muted)]">
+                    <span className="rounded-lg bg-[var(--cv-surface-2)] px-3 py-2 text-sm text-[var(--cv-muted)]">
                       Complete the requirements above to unlock the assessment
                     </span>
                   )}
-                  <span className="text-[11px] text-[var(--cv-muted)]">
+                  <span className="text-sm text-[var(--cv-muted)]">
                     {item.usedAttempts}/{item.attemptLimit} attempts · pass {item.assessmentPassScore}%
                   </span>
                 </div>

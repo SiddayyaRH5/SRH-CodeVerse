@@ -101,7 +101,7 @@ function TrainerProblems() {
 
       {/* Results count */}
       {searchQuery && problems.length > 0 && (
-        <p className="text-xs text-[var(--color-text-secondary)] mb-3">
+        <p className="text-sm text-[var(--color-text-secondary)] mb-3">
           {filteredProblems.length} {filteredProblems.length === 1 ? "problem" : "problems"} found
         </p>
       )}
@@ -113,12 +113,12 @@ function TrainerProblems() {
         <div className="py-10 text-center">
           <div className="text-3xl mb-3">🔍</div>
           <p className="text-sm font-medium">No problems found</p>
-          <p className="text-xs text-[var(--color-text-secondary)] mt-1">
+          <p className="text-sm text-[var(--color-text-secondary)] mt-1">
             Try searching with a different problem name, topic, or difficulty.
           </p>
           <button
             onClick={() => setSearchQuery("")}
-            className="mt-4 text-xs font-medium text-[var(--color-forge-500)] hover:underline"
+            className="mt-4 text-sm font-medium text-[var(--color-forge-500)] hover:underline"
           >
             Clear search
           </button>
@@ -148,7 +148,7 @@ function TrainerProblems() {
                   </Link>
                   <button
                     onClick={() => requestDelete(p.id, p.title)}
-                    className="text-xs text-[var(--color-danger)] hover:underline"
+                    className="text-sm text-[var(--color-danger)] hover:underline"
                   >
                     Delete
                   </button>

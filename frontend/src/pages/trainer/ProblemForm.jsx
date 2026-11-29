@@ -215,7 +215,7 @@ function ProblemForm() {
                       <button
                         type="button"
                         onClick={() => removeTestCase(index)}
-                        className="text-xs text-[var(--color-danger)] hover:underline"
+                        className="text-sm text-[var(--color-danger)] hover:underline"
                       >
                         Remove
                       </button>

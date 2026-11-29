@@ -40,7 +40,7 @@ function NotFound() {
         </div>
 
         <nav aria-label="Suggested pages" className="mt-10 w-full">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--cv-subtle)]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--cv-subtle)]">
             Popular destinations
           </p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">

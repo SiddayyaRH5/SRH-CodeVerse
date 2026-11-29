@@ -42,7 +42,7 @@ export default function Announcements() {
                 <p className="text-sm text-[var(--cv-muted)] mt-1">
                   {announcement.audience} · {announcement.author}
                 </p>
-                <p className="text-xs text-[var(--cv-muted)] mt-1">{announcement.date}</p>
+                <p className="text-sm text-[var(--cv-muted)] mt-1">{announcement.date}</p>
               </div>
             </div>
           </div>

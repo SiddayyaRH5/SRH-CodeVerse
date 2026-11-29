@@ -4,6 +4,8 @@ import com.srhcodeverse.backend.config.GeminiMentorConfig;
 import com.srhcodeverse.backend.dto.GeminiMentorRequest;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
+
 import java.util.List;
 import java.util.Map;
 
@@ -21,6 +23,25 @@ class GeminiApiClientTest {
         when(config.model()).thenReturn("gemini-3.8-flash");
         when(config.maxOutputTokens()).thenReturn(700);
         return config;
+    }
+
+    @Test
+    void placeholderKeyAndInvalidModelAreNotTreatedAsConfigured() throws Exception {
+        GeminiMentorConfig config = new GeminiMentorConfig();
+        Field key = GeminiMentorConfig.class.getDeclaredField("apiKey");
+        Field enabled = GeminiMentorConfig.class.getDeclaredField("enabled");
+        Field model = GeminiMentorConfig.class.getDeclaredField("model");
+        key.setAccessible(true); enabled.setAccessible(true); model.setAccessible(true);
+        enabled.set(config, true);
+        key.set(config, "REPLACE_WITH_FREE_TIER_API_KEY_NEVER_COMMIT");
+        model.set(config, "gemini-3.8-flash");
+        assertFalse(config.isConfigured());
+        assertEquals("api_key_missing", config.statusReason());
+
+        key.set(config, "a-real-looking-test-key");
+        model.set(config, "INVALID MODEL!");
+        assertFalse(config.isConfigured());
+        assertEquals("invalid_configuration", config.statusReason());
     }
 
     @Test

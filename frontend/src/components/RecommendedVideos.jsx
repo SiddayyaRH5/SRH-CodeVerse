@@ -149,10 +149,10 @@ export default function RecommendedVideos({ courseTitle, lessonTitle }) {
                 <h3 className="font-bold text-sm leading-6 line-clamp-2">
                   {video.title}
                 </h3>
-                <p className="text-xs text-[var(--cv-muted)] mt-2">
+                <p className="text-sm text-[var(--cv-muted)] mt-2">
                   {video.channel}
                 </p>
-                <span className="text-xs font-bold text-violet-600 mt-3 inline-block">
+                <span className="text-sm font-bold text-violet-600 mt-3 inline-block">
                   Watch video →
                 </span>
               </div>

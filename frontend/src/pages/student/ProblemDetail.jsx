@@ -221,7 +221,7 @@ function ProblemDetail() {
               >{bookmarked ? "★" : "☆"}</button>
               <button
                 onClick={() => setNoteOpen((v) => !v)}
-                className="text-xs px-2 py-1 rounded bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]"
+                className="text-sm px-2 py-1 rounded bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]"
               >📝 Notes</button>
             </div>
             <p className="text-sm text-[var(--color-text-secondary)] mb-4">
@@ -232,12 +232,12 @@ function ProblemDetail() {
 
             {noteOpen && (
               <div className="mb-5 p-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]">
-                <p className="text-xs font-semibold mb-2">Your private study note</p>
+                <p className="text-sm font-semibold mb-2">Your private study note</p>
                 <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4}
                   placeholder="Record your approach, edge cases, or what you learned..."
-                  className="w-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded p-2 text-xs focus:outline-none focus:border-[var(--color-forge-500)]" />
+                  className="w-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded p-2 text-sm focus:outline-none focus:border-[var(--color-forge-500)]" />
                 <button onClick={() => { saveNote(id, note); setNoteOpen(false) }}
-                  className="mt-2 text-xs bg-[var(--color-forge-500)] text-white px-3 py-1.5 rounded">
+                  className="mt-2 text-sm bg-[var(--color-forge-500)] text-white px-3 py-1.5 rounded">
                   Save Note
                 </button>
               </div>
@@ -273,7 +273,7 @@ function ProblemDetail() {
                   {h.hint}
                 </div>
               ))}
-              {hintError && <p className="text-xs text-[var(--color-danger)] mb-2">{hintError}</p>}
+              {hintError && <p className="text-sm text-[var(--color-danger)] mb-2">{hintError}</p>}
               {nextHintNumber <= 3 && (
                 <button
                   onClick={() => handleRevealHint(nextHintNumber)}
@@ -345,7 +345,7 @@ function ProblemDetail() {
           </div>
 
           {showPasteWarning && (
-            <div className="bg-[var(--color-forge-500)]/10 border-b border-[var(--color-forge-500)] text-[var(--color-forge-500)] text-xs sm:text-sm px-4 py-2">
+            <div className="bg-[var(--color-forge-500)]/10 border-b border-[var(--color-forge-500)] text-[var(--color-forge-500)] text-sm sm:text-sm px-4 py-2">
               Pasting is disabled in SRH CodeVerse. Write every line yourself. Keep forging. 🔥
             </div>
           )}
@@ -421,7 +421,7 @@ function ProblemDetail() {
               {result.compileError ? (
                 <div>
                   <p className="text-[var(--color-danger)] font-semibold mb-2 text-sm">⚠ Compile Error</p>
-                  <pre className="cv-terminal text-xs text-[var(--color-danger)] whitespace-pre-wrap">{result.compileError}</pre>
+                  <pre className="cv-terminal text-sm text-[var(--color-danger)] whitespace-pre-wrap">{result.compileError}</pre>
                 </div>
               ) : (
                 <>
@@ -432,16 +432,16 @@ function ProblemDetail() {
                   >
                     {result.status === "PASSED" ? "🔥 Solution Forged Successfully" : "⚠ Still Forging..."}
                   </p>
-                  <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] mb-3">
+                  <p className="text-sm sm:text-sm text-[var(--color-text-secondary)] mb-3">
                     {result.passedTestCount}/{result.totalTestCount} test cases passed . {result.runtimeMs}ms
                   </p>
                   {result.testResults?.map((tr) => (
-                    <div key={tr.testNumber} className="mb-2 text-xs sm:text-sm p-2 rounded bg-[var(--color-bg-tertiary)]">
+                    <div key={tr.testNumber} className="mb-2 text-sm sm:text-sm p-2 rounded bg-[var(--color-bg-tertiary)]">
                       <span className={tr.passed ? "text-[var(--color-success)]" : "text-[var(--color-danger)]"}>
                         {tr.passed ? "✓" : "✗"} Test {tr.testNumber} {tr.hidden ? "🔒" : ""}
                       </span>
                       {!tr.hidden && !tr.passed && (
-                        <div className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                        <div className="mt-1 text-sm text-[var(--color-text-secondary)]">
                           <p>Expected: {tr.expectedOutput}</p>
                           <p>Got: {tr.actualOutput || "(no output)"}</p>
                           {tr.errorMessage && <p className="text-[var(--color-danger)]">{tr.errorMessage}</p>}

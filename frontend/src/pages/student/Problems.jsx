@@ -166,7 +166,7 @@ function Problems() {
   }
 
   const filterButton = (active) =>
-    `shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+    `shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition ${
       active
         ? "border-violet-500 bg-violet-500 text-white shadow-sm shadow-violet-500/20"
         : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:border-violet-500/50 hover:text-[var(--color-text-primary)]"
@@ -218,7 +218,7 @@ function Problems() {
     <main className="cv-premium-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Page heading */}
       <header className="cv-workspace-hero mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet-400">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-violet-400">
           PRACTICE • IMPROVE • MASTER
         </p>
 
@@ -235,13 +235,13 @@ function Problems() {
 
           <div className="grid grid-cols-2 gap-3 sm:min-w-[230px]">
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4">
-              <p className="text-xs text-[var(--color-text-secondary)]">
+              <p className="text-sm text-[var(--color-text-secondary)]">
                 Total problems
               </p>
               <p className="mt-1 text-2xl font-black">{problems.length}</p>
             </div>
             <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-              <p className="text-xs text-[var(--color-text-secondary)]">
+              <p className="text-sm text-[var(--color-text-secondary)]">
                 Solved
               </p>
               <p className="mt-1 text-2xl font-black text-emerald-400">
@@ -279,7 +279,7 @@ function Problems() {
                   {difficulty.charAt(0) + difficulty.slice(1).toLowerCase()}
                 </span>
                 {active && (
-                  <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--color-text-primary)]">
+                  <span className="rounded-full bg-white/10 px-2 py-1 text-sm font-bold uppercase tracking-wide text-[var(--color-text-primary)]">
                     Selected
                   </span>
                 )}
@@ -287,7 +287,7 @@ function Problems() {
               <p className="mt-2 text-2xl font-black text-[var(--color-text-primary)]">
                 {count}
               </p>
-              <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+              <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                 {count === 1 ? "problem" : "problems"}
                 {active ? " shown — click to show all" : " available"}
               </p>
@@ -300,7 +300,7 @@ function Problems() {
       <section className="cv-workspace-filter cv-compact-filters mb-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 sm:p-5">
         <label
           htmlFor="problem-search"
-          className="mb-2 block text-xs font-semibold text-[var(--color-text-secondary)]"
+          className="mb-2 block text-sm font-semibold text-[var(--color-text-secondary)]"
         >
           SEARCH PROBLEMS
         </label>
@@ -320,7 +320,7 @@ function Problems() {
         </div>
 
         <div className="mt-5">
-          <p className="mb-2.5 text-xs font-semibold text-[var(--color-text-secondary)]">
+          <p className="mb-2.5 text-sm font-semibold text-[var(--color-text-secondary)]">
             DIFFICULTY
           </p>
           <div className="flex flex-wrap gap-2">
@@ -340,7 +340,7 @@ function Problems() {
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>
-            <p className="mb-2.5 text-xs font-semibold text-[var(--color-text-secondary)]">
+            <p className="mb-2.5 text-sm font-semibold text-[var(--color-text-secondary)]">
               STATUS
             </p>
             <div className="flex flex-wrap gap-2">
@@ -365,7 +365,7 @@ function Problems() {
           <div>
             <label
               htmlFor="problem-topic"
-              className="mb-2.5 block text-xs font-semibold text-[var(--color-text-secondary)]"
+              className="mb-2.5 block text-sm font-semibold text-[var(--color-text-secondary)]"
             >
               TOPIC
             </label>
@@ -383,7 +383,7 @@ function Problems() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
-          <p className="text-xs text-[var(--color-text-secondary)]">
+          <p className="text-sm text-[var(--color-text-secondary)]">
             Showing <strong>{filtered.length}</strong> of {problems.length} problems
           </p>
 
@@ -394,7 +394,7 @@ function Problems() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-semibold text-violet-400 hover:text-violet-300"
+              className="text-sm font-semibold text-violet-400 hover:text-violet-300"
             >
               Clear all filters ✕
             </button>
@@ -422,7 +422,7 @@ function Problems() {
         </section>
       ) : (
         <section className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
-          <div className="hidden grid-cols-[minmax(0,1fr)_100px_100px_44px] items-center gap-4 border-b border-[var(--color-border)] px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)] md:grid">
+          <div className="hidden grid-cols-[minmax(0,1fr)_100px_100px_44px] items-center gap-4 border-b border-[var(--color-border)] px-5 py-3 text-sm font-bold uppercase tracking-wider text-[var(--color-text-secondary)] md:grid">
             <span>Problem</span>
             <span>Difficulty</span>
             <span>Time</span>
@@ -456,7 +456,7 @@ function Problems() {
                       <h2 className="break-words text-sm font-semibold text-[var(--color-text-primary)] transition hover:text-violet-400 sm:text-base">
                         {problem.title}
                       </h2>
-                      <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                      <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                         {problem.topic || "General"}
                         {problem.solved ? " · Solved" : ""}
                       </p>
@@ -468,7 +468,7 @@ function Problems() {
                       <DifficultyBadge difficulty={problem.difficulty} />
                     </div>
 
-                    <span className="whitespace-nowrap text-xs text-[var(--color-text-secondary)] md:justify-self-start">
+                    <span className="whitespace-nowrap text-sm text-[var(--color-text-secondary)] md:justify-self-start">
                       {problem.estimatedTimeMinutes
                         ? `${problem.estimatedTimeMinutes} min`
                         : "—"}

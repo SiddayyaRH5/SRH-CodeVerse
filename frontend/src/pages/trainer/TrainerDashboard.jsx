@@ -16,7 +16,7 @@ function Panel({ title, children, className = "" }) {
 function StatBox({ label, value }) {
   return (
     <div className="border border-[var(--cv-border)] rounded-lg p-4 font-mono flex-1">
-      <p className="text-violet-500 text-xs mb-1">{label}</p>
+      <p className="text-violet-500 text-sm mb-1">{label}</p>
       <p className="text-[var(--cv-text)] text-2xl">{value}</p>
     </div>
   )
