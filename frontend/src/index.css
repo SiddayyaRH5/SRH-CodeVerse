@@ -2,6 +2,7 @@
 @import "./styles/premium.css";
 @import "./styles/phase32.css";
 @import "./styles/phase49.css";
+@import "./styles/otp.css";
 @import "./styles/analytics-dashboard.css";
 
 @theme {

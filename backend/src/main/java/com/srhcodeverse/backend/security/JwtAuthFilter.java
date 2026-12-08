@@ -51,6 +51,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 if (SecurityContextHolder.getContext().getAuthentication() == null) {
                     UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
+                    // A password recovery increments the user's token version. Old tokens
+                    // carry the previous version and are rejected without changing normal login.
+                    if (userDetails instanceof CustomUserDetails details
+                            && jwtUtil.extractTokenVersion(token) != details.getUser().getTokenVersion()) {
+                        SecurityContextHolder.clearContext();
+                        filterChain.doFilter(request, response);
+                        return;
+                    }
+
                     UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                             userDetails,
                             null,

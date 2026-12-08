@@ -44,6 +44,11 @@ public class User {
     @Builder.Default
     private Integer forgeStreakLongest = 0;
 
+    /** Incremented after password recovery so previously issued JWTs stop working. */
+    @Column(name = "token_version", nullable = false)
+    @Builder.Default
+    private int tokenVersion = 0;
+
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();

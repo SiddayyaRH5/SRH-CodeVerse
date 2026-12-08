@@ -3,6 +3,7 @@ package com.srhcodeverse.backend.controller;
 import com.srhcodeverse.backend.dto.AuthResponse;
 import com.srhcodeverse.backend.dto.LoginRequest;
 import com.srhcodeverse.backend.dto.OAuthCodeExchangeRequest;
+import com.srhcodeverse.backend.dto.OtpRequestResponse;
 import com.srhcodeverse.backend.dto.RegisterRequest;
 import com.srhcodeverse.backend.exception.ApiError;
 import com.srhcodeverse.backend.service.AuthService;
@@ -33,8 +34,8 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-        return ResponseEntity.ok(authService.register(request));
+    public ResponseEntity<OtpRequestResponse> register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.accepted().body(authService.register(request));
     }
 
     @PostMapping("/login")

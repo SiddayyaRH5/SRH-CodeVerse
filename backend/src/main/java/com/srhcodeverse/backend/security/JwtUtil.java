@@ -22,12 +22,18 @@ public class JwtUtil {
     }
 
     public String generateToken(String username, String role) {
+        return generateToken(username, role, 0);
+    }
+
+    /** Existing callers keep version 0; callers loading a User pass its current version. */
+    public String generateToken(String username, String role, int tokenVersion) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + expirationMs);
 
         return Jwts.builder()
                 .subject(username)
                 .claim("role", role)
+                .claim("ver", tokenVersion)
                 .issuedAt(now)
                 .expiration(expiry)
                 .signWith(getSigningKey())
@@ -40,6 +46,11 @@ public class JwtUtil {
 
     public String extractRole(String token) {
         return parseClaims(token).get("role", String.class);
+    }
+
+    public int extractTokenVersion(String token) {
+        Integer version = parseClaims(token).get("ver", Integer.class);
+        return version == null ? 0 : version;
     }
 
     public boolean isTokenValid(String token) {

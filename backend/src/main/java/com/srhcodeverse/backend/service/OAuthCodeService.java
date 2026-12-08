@@ -57,7 +57,7 @@ public class OAuthCodeService {
         User user = oauthCode.getUser();
         String role = user.getRole().getName();
         return Optional.of(new AuthResponse(
-                jwtUtil.generateToken(user.getUsername(), role),
+                jwtUtil.generateToken(user.getUsername(), role, user.getTokenVersion()),
                 user.getUsername(),
                 role));
     }

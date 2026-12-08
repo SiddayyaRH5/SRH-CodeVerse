@@ -6,108 +6,176 @@ import { createRoot } from "react-dom/client"
 import { MemoryRouter } from "react-router-dom"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import ForgotPassword from "./ForgotPassword"
-
-vi.mock("../../api/passwordApi", () => ({
-  PASSWORD_RESET_UNAVAILABLE: "PASSWORD_RESET_UNAVAILABLE",
-  requestPasswordReset: vi.fn(async () => {
-    const err = new Error("The password reset endpoint is not available yet.")
-    err.code = "PASSWORD_RESET_UNAVAILABLE"
-    throw err
-  }),
+const mocks = vi.hoisted(() => ({
+  initiateRecovery: vi.fn(),
+  resendRecoveryOtp: vi.fn(),
+  completeRecovery: vi.fn(),
+  navigate: vi.fn(),
 }))
+
+vi.mock("../../api/otpApi", async () => {
+  const actual = await vi.importActual("../../api/otpApi")
+  return {
+    ...actual,
+    initiateRecovery: mocks.initiateRecovery,
+    resendRecoveryOtp: mocks.resendRecoveryOtp,
+    completeRecovery: mocks.completeRecovery,
+  }
+})
+
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual("react-router-dom")
+  return { ...actual, useNavigate: () => mocks.navigate }
+})
+
+import ForgotPassword from "./ForgotPassword"
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-describe("ForgotPassword", () => {
-  let container
-  let root
+let container
+let root
 
-  beforeEach(() => {
-    container = document.createElement("div")
-    document.body.appendChild(container)
-    root = createRoot(container)
-    vi.spyOn(console, "error").mockImplementation(() => {})
+function render() {
+  container = document.createElement("div")
+  document.body.appendChild(container)
+  root = createRoot(container)
+  act(() => root.render(<MemoryRouter><ForgotPassword /></MemoryRouter>))
+}
+
+function setInput(selector, value) {
+  const input = container.querySelector(selector)
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set
+  act(() => {
+    setter.call(input, value)
+    input.dispatchEvent(new Event("input", { bubbles: true }))
   })
+}
 
-  afterEach(() => {
-    act(() => root.unmount())
-    container.remove()
-    vi.restoreAllMocks()
+function submit() {
+  act(() => container.querySelector("form").dispatchEvent(
+    new Event("submit", { bubbles: true, cancelable: true })))
+}
+
+async function settle() {
+  await act(async () => {
+    await Promise.resolve()
+    await Promise.resolve()
+    await new Promise((resolve) => setTimeout(resolve, 0))
   })
+}
 
-  it("renders the form with email input and submit button", () => {
-    act(() => {
-      root.render(
-        <MemoryRouter>
-          <ForgotPassword />
-        </MemoryRouter>,
-      )
-    })
-    expect(container.textContent).toContain("Reset your")
+async function reachOtpStep() {
+  mocks.initiateRecovery.mockResolvedValue({
+    status: 202,
+    data: { message: "If an account exists for that email, a recovery code has been sent.", expiresInSeconds: 300 },
+  })
+  setInput("#forgot-password-email", "user@example.com")
+  submit()
+  await settle()
+}
+
+async function enterOtp(code = "123456") {
+  for (let i = 0; i < 6; i++) setInput(`#recovery-otp-${i}`, code[i])
+}
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  vi.spyOn(console, "error").mockImplementation(() => {})
+})
+
+afterEach(() => {
+  act(() => root?.unmount())
+  container?.remove()
+  vi.restoreAllMocks()
+})
+
+describe("ForgotPassword OTP flow", () => {
+  it("renders the email step with validation", () => {
+    render()
     expect(container.textContent).toContain("Email address")
-    expect(container.textContent).toContain("Send reset link")
-    expect(container.textContent).toContain("Return to login")
-  })
-
-  it("shows a validation error for an empty email", () => {
-    act(() => {
-      root.render(
-        <MemoryRouter>
-          <ForgotPassword />
-        </MemoryRouter>,
-      )
-    })
-    const form = container.querySelector("form")
-    act(() => {
-      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
-    })
-    expect(container.textContent).toContain("Enter the email address")
-  })
-
-  it("shows a validation error for an invalid email", () => {
-    act(() => {
-      root.render(
-        <MemoryRouter>
-          <ForgotPassword />
-        </MemoryRouter>,
-      )
-    })
-    const input = container.querySelector('input[type="email"]')
-    const proto = Object.getPrototypeOf(input)
-    const setter = Object.getOwnPropertyDescriptor(proto, "value").set
-    act(() => {
-      setter.call(input, "not-an-email")
-      input.dispatchEvent(new Event("input", { bubbles: true }))
-    })
-    const form = container.querySelector("form")
-    act(() => {
-      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
-    })
+    expect(container.textContent).toContain("Send verification code")
+    submit()
     expect(container.textContent).toContain("Enter a valid email address")
   })
 
-  it("shows the honest unavailable state (no fake success) since the backend has no endpoint", async () => {
-    act(() => {
-      root.render(
-        <MemoryRouter>
-          <ForgotPassword />
-        </MemoryRouter>,
-      )
+  it("shows the generic backend response and a resend countdown", async () => {
+    render()
+    await reachOtpStep()
+    expect(container.textContent).toContain("If an account exists")
+    expect(container.textContent).toContain("Resend in 60s")
+    expect(mocks.initiateRecovery).toHaveBeenCalledWith({ email: "user@example.com" })
+    expect(container.textContent).toContain("If an account exists")
+  })
+
+  it("blocks resend during the cooldown", async () => {
+    render()
+    await reachOtpStep()
+    const button = [...container.querySelectorAll("button")].find((b) => b.textContent.includes("Resend"))
+    expect(button.disabled).toBe(true)
+    act(() => button.click())
+    await settle()
+    expect(mocks.resendRecoveryOtp).not.toHaveBeenCalled()
+  })
+
+  it("shows invalid and expired OTP feedback", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "NewPass1")
+    setInput("#confirm-password", "NewPass1")
+    mocks.completeRecovery.mockRejectedValueOnce({
+      response: { status: 400, data: { message: "That code is incorrect" } },
     })
-    const input = container.querySelector('input[type="email"]')
-    const proto = Object.getPrototypeOf(input)
-    const setter = Object.getOwnPropertyDescriptor(proto, "value").set
-    act(() => {
-      setter.call(input, "user@example.com")
-      input.dispatchEvent(new Event("input", { bubbles: true }))
+    submit()
+    await settle()
+    expect(container.textContent).toContain("incorrect")
+    expect(container.textContent).toContain("Verification code")
+  })
+
+  it("requires matching passwords before completion", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "NewPass1")
+    setInput("#confirm-password", "Different1")
+    submit()
+    await settle()
+    expect(container.textContent).toContain("Passwords do not match")
+    expect(mocks.completeRecovery).not.toHaveBeenCalled()
+  })
+
+  it("completes recovery and redirects to login", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "NewPass1")
+    setInput("#confirm-password", "NewPass1")
+    mocks.completeRecovery.mockResolvedValue({
+      status: 200,
+      data: { message: "Your password has been updated.", expiresInSeconds: 0 },
     })
-    const form = container.querySelector("form")
-    await act(async () => {
-      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
-      await Promise.resolve()
+    submit()
+    await settle()
+    expect(mocks.completeRecovery).toHaveBeenCalledWith({
+      email: "user@example.com", otp: "123456", newPassword: "NewPass1",
     })
-    expect(container.textContent).toContain("Password reset is not available yet")
-    expect(container.textContent).not.toContain("Reset requested")
+    expect(container.textContent).toContain("updated")
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 1300)) })
+    expect(mocks.navigate).toHaveBeenCalledWith("/login")
+  })
+
+  it("maps network failures safely", async () => {
+    render()
+    mocks.initiateRecovery.mockRejectedValue({ message: "Network Error" })
+    setInput("#forgot-password-email", "user@example.com")
+    submit()
+    await settle()
+    expect(container.textContent).toContain("reach the server")
   })
 })

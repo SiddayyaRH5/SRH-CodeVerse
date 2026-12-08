@@ -105,7 +105,7 @@ describe("core routes (Phase 1E)", () => {
     signOut()
     const c = await renderApp("/forgot-password")
     expect(c.textContent).toContain("Reset your")
-    expect(c.textContent).toContain("Send reset link")
+    expect(c.textContent).toContain("Send verification code")
   })
 
   it("renders the NotFound page at the root catch-all for a deeply unknown path", async () => {
