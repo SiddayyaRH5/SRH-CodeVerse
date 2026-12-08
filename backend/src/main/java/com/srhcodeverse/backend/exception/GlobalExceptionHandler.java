@@ -27,6 +27,12 @@ public class GlobalExceptionHandler {
                 .body(new ApiError("You are not allowed to perform this action"));
     }
 
+    @ExceptionHandler(OtpException.class)
+    public ResponseEntity<ApiError> handleOtp(OtpException ex) {
+        // Public message is sanitized by OtpException; no code, email or hash is logged.
+        return ResponseEntity.status(ex.getStatus()).body(new ApiError(ex.getPublicMessage()));
+    }
+
     @ExceptionHandler(GeminiMentorException.class)
     public ResponseEntity<ApiError> handleGeminiMentor(GeminiMentorException ex) {
         // Public message is already sanitized; no provider details are logged.

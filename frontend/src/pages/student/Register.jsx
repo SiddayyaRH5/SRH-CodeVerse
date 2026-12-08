@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
-import { OAUTH_INITIATION_URLS, registerUser, getOAuthProviders } from "../../api/authApi"
+import { OAUTH_INITIATION_URLS, getOAuthProviders } from "../../api/authApi"
+import { requestRegistrationOtp, verifyRegistrationOtp, resendRegistrationOtp, mapOtpError } from "../../api/otpApi"
+import OtpInput from "../../components/common/OtpInput"
 import { useAuth } from "../../context/AuthContext"
 
 const ACCOUNT_TYPES = [
@@ -99,9 +101,19 @@ function StudentForm() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [stage, setStage] = useState("details")
+  const [otp, setOtp] = useState("")
+  const [notice, setNotice] = useState("")
+  const [resendSeconds, setResendSeconds] = useState(0)
   const submittingRef = useRef(false)
   const navigate = useNavigate()
   const { login } = useAuth()
+
+  useEffect(() => {
+    if (resendSeconds <= 0) return undefined
+    const timer = setInterval(() => setResendSeconds((value) => Math.max(0, value - 1)), 1000)
+    return () => clearInterval(timer)
+  }, [resendSeconds])
   const strength =
     form.password.length >= 10
       ? "Strong"
@@ -114,24 +126,102 @@ function StudentForm() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (submittingRef.current) return
+    if (!form.username.trim() || !form.email.trim() || form.password.length < 6) {
+      setError("Enter a username, a valid email and a password of at least 6 characters.")
+      return
+    }
     submittingRef.current = true
     setError("")
     setLoading(true)
     try {
-      const response = await registerUser(form)
-      login(response.data)
-      navigate(response.data.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard")
+      const response = await requestRegistrationOtp(form)
+      setNotice(response.data?.message || "We sent a verification code to your email address.")
+      setStage("otp")
+      setResendSeconds(60)
+      setOtp("")
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          (err.code === "ECONNABORTED"
-            ? "The server is taking longer than expected. Check your account status before trying signup again."
-            : "Registration failed"),
-      )
+      setError(mapOtpError(err))
     } finally {
       submittingRef.current = false
       setLoading(false)
     }
+  }
+
+  const handleVerify = async (e) => {
+    e.preventDefault()
+    if (submittingRef.current || otp.length !== 6) return
+    submittingRef.current = true
+    setError("")
+    setLoading(true)
+    try {
+      const response = await verifyRegistrationOtp({ email: form.email.trim(), otp })
+      login(response.data)
+      navigate(response.data.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard")
+    } catch (err) {
+      setError(mapOtpError(err))
+      setOtp("")
+    } finally {
+      submittingRef.current = false
+      setLoading(false)
+    }
+  }
+
+  const handleResend = async () => {
+    if (submittingRef.current || resendSeconds > 0) return
+    submittingRef.current = true
+    setError("")
+    setLoading(true)
+    try {
+      const response = await resendRegistrationOtp({ email: form.email.trim() })
+      setNotice(response.data?.message || "A new code has been sent.")
+      setResendSeconds(60)
+      setOtp("")
+    } catch (err) {
+      setError(mapOtpError(err))
+    } finally {
+      submittingRef.current = false
+      setLoading(false)
+    }
+  }
+
+  if (stage === "otp") {
+    return (
+      <>
+        <p className="cv-kicker">VERIFY YOUR EMAIL</p>
+        <h2 className="mt-2 text-[26px] font-black tracking-tight">Enter your verification code</h2>
+        <p className="mt-1 text-[13px] leading-5 text-[var(--cv-muted)]">
+          We sent a six-digit code to <span className="cv-otp-destination">{form.email}</span>.
+          The code expires in 5 minutes.
+        </p>
+        <p className="cv-otp-notice">{notice}</p>
+        <div className="cv-otp-steps" aria-hidden="true">
+          <span className="cv-otp-step is-active" />
+          <span className="cv-otp-step is-active" />
+        </div>
+        <form onSubmit={handleVerify} className="mt-4" noValidate>
+          <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="otp-0">
+            Verification code
+          </label>
+          <OtpInput value={otp} onChange={setOtp} disabled={false} loading={loading} error={Boolean(error)} />
+          {error && (
+            <div role="alert" className="mt-3 rounded-xl border border-red-500/20 bg-red-500/10 p-2.5 text-[13px] text-red-400">
+              {error}
+            </div>
+          )}
+          <div className="cv-otp-meta">
+            <span>Didn&apos;t receive it? Check your spam folder.</span>
+            <button type="button" className="cv-otp-resend" onClick={handleResend}
+              disabled={loading || resendSeconds > 0 || submittingRef.current}>
+              {resendSeconds > 0 ? `Resend in ${resendSeconds}s` : "Resend OTP"}
+            </button>
+          </div>
+          <button type="submit" disabled={loading || otp.length !== 6}
+            className="cv-primary-btn mt-4 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">
+            {loading ? "Verifying..." : "Verify & create account"}
+          </button>
+        </form>
+      </>
+    )
   }
 
   return (
