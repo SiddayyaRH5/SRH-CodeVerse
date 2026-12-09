@@ -184,6 +184,15 @@ function StudentForm() {
     }
   }
 
+  const handleBackToDetails = () => {
+    if (loading) return
+    setStage("details")
+    setOtp("")
+    setError("")
+    setNotice("")
+    setResendSeconds(0)
+  }
+
   if (stage === "otp") {
     return (
       <>
@@ -217,9 +226,17 @@ function StudentForm() {
           </div>
           <button type="submit" disabled={loading || otp.length !== 6}
             className="cv-primary-btn mt-4 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">
-            {loading ? "Verifying..." : "Verify & create account"}
+            {loading ? "Verifying..." : "Verify Email"}
           </button>
         </form>
+        <button
+          type="button"
+          onClick={handleBackToDetails}
+          disabled={loading}
+          className="cv-secondary-btn mt-3 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Back to registration
+        </button>
       </>
     )
   }

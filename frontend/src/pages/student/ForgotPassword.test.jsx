@@ -170,6 +170,75 @@ describe("ForgotPassword OTP flow", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/login")
   })
 
+  it("returns to the email step from OTP", async () => {
+    render()
+    await reachOtpStep()
+    const back = [...container.querySelectorAll("button")].find((b) => b.textContent.includes("Back to email"))
+    expect(back).toBeTruthy()
+    act(() => back.click())
+    await settle()
+    expect(container.querySelector("#forgot-password-email")).toBeTruthy()
+    expect(container.textContent).not.toContain("Verification code")
+  })
+
+  it("toggles password visibility", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    const input = container.querySelector("#new-password")
+    expect(input.type).toBe("password")
+    const toggle = container.querySelector('[aria-label="Show passwords"]')
+    act(() => toggle.click())
+    expect(container.querySelector("#new-password").type).toBe("text")
+  })
+
+  it("rejects a weak password before calling the backend", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "short")
+    setInput("#confirm-password", "short")
+    submit()
+    await settle()
+    expect(container.textContent).toContain("at least 6 characters")
+    expect(mocks.completeRecovery).not.toHaveBeenCalled()
+  })
+
+  it("shows expired OTP feedback from the backend", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "NewPass1")
+    setInput("#confirm-password", "NewPass1")
+    mocks.completeRecovery.mockRejectedValueOnce({
+      response: { status: 400, data: { message: "This code has expired" } },
+    })
+    submit()
+    await settle()
+    expect(container.textContent).toContain("expired")
+    expect(container.textContent).toContain("Verification code")
+  })
+
+  it("does not authenticate the user after recovery", async () => {
+    render()
+    await reachOtpStep()
+    await enterOtp()
+    submit()
+    await settle()
+    setInput("#new-password", "NewPass1")
+    setInput("#confirm-password", "NewPass1")
+    mocks.completeRecovery.mockResolvedValue({ status: 200, data: { message: "Password updated." } })
+    submit()
+    await settle()
+    expect(localStorage.getItem("srhcodeverse_token")).toBeNull()
+  })
+
   it("maps network failures safely", async () => {
     render()
     mocks.initiateRecovery.mockRejectedValue({ message: "Network Error" })

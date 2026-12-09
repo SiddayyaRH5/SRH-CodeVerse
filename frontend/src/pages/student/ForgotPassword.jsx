@@ -7,7 +7,7 @@ import {
   mapOtpError,
 } from "../../api/otpApi"
 import OtpInput from "../../components/common/OtpInput"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Eye, EyeOff } from "lucide-react"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -17,6 +17,7 @@ function ForgotPassword() {
   const [otp, setOtp] = useState("")
   const [newPassword, setNewPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
   const [loading, setLoading] = useState(false)
@@ -71,6 +72,15 @@ function ForgotPassword() {
       submittingRef.current = false
       setLoading(false)
     }
+  }
+
+  const handleBackToEmail = () => {
+    if (loading) return
+    setStage("email")
+    setOtp("")
+    setError("")
+    setNotice("")
+    setResendSeconds(0)
   }
 
   const handleOtpSubmit = (event) => {
@@ -207,6 +217,10 @@ function ForgotPassword() {
                   className="cv-primary-btn mt-4 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">
                   Continue
                 </button>
+                <button type="button" onClick={handleBackToEmail} disabled={loading}
+                  className="cv-secondary-btn mt-3 w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60">
+                  Back to email
+                </button>
               </form>
             )}
 
@@ -215,13 +229,20 @@ function ForgotPassword() {
                 <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="new-password">
                   New password
                 </label>
-                <input id="new-password" type="password" value={newPassword}
-                  onChange={(event) => setNewPassword(event.target.value)}
-                  autoComplete="new-password" className="cv-input" minLength={6} required />
+                <div className="relative">
+                  <input id="new-password" type={showPassword ? "text" : "password"} value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    autoComplete="new-password" className="cv-input pr-11" minLength={6} required />
+                  <button type="button" onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cv-subtle)] hover:text-violet-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40">
+                    {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                  </button>
+                </div>
                 <label className="mb-1.5 mt-3 block text-[13px] font-medium text-[var(--cv-muted)]" htmlFor="confirm-password">
                   Confirm password
                 </label>
-                <input id="confirm-password" type="password" value={confirmPassword}
+                <input id="confirm-password" type={showPassword ? "text" : "password"} value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
                   autoComplete="new-password" className="cv-input" minLength={6} required />
                 {error && <p role="alert" className="mt-2 text-[13px] text-red-400">{error}</p>}
