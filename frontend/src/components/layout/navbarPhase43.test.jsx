@@ -65,7 +65,7 @@ describe("Compact navigation and inline More expansion", () => {
     expect(c.textContent).not.toContain("Less")
   })
 
-  it("keeps More as the only toggle while expanding and collapsing inline links", async () => {
+  it("hides More while expanded and restores it after Escape collapses the links", async () => {
     const c = renderNav()
     await settle()
     const toggle = moreButton(c)
@@ -74,19 +74,31 @@ describe("Compact navigation and inline More expansion", () => {
     act(() => toggle.click())
     await settle()
     expect(c.querySelector(".cv-nav-inline-links").className).toContain("is-open")
-    expect(toggle.textContent.trim()).toBe("More")
-    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(moreButton(c)).toBeNull()
+    expect(c.querySelector(".cv-nav-primary").getAttribute("aria-expanded")).toBe("true")
     expect(inlineLinks(c).map((a) => a.textContent.trim())).toEqual([
       "Interview Arena", "Learning Path", "Analytics", "Roadmap", "Certificates", "Leaderboard",
     ])
     expect(c.textContent).not.toContain("Less")
 
-    act(() => toggle.click())
+    act(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })))
     await settle()
     expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
-    expect(toggle.textContent.trim()).toBe("More")
-    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(moreButton(c).textContent.trim()).toBe("More")
+    expect(c.querySelector(".cv-nav-primary").getAttribute("aria-expanded")).toBe("false")
     expect(c.textContent).not.toContain("Less")
+  })
+
+  it("collapses expanded links when the navigation area is clicked away from a link", async () => {
+    const c = renderNav()
+    await settle()
+    act(() => moreButton(c).click())
+    await settle()
+    expect(c.querySelector(".cv-nav-inline-links").className).toContain("is-open")
+    act(() => c.querySelector(".cv-nav-primary").click())
+    await settle()
+    expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
+    expect(moreButton(c).textContent.trim()).toBe("More")
   })
 
   it("never renders a separate Less control", async () => {
@@ -147,6 +159,36 @@ describe("Compact navigation and inline More expansion", () => {
     expect(c.querySelector(".cv-profile-trigger")).toBeTruthy()
     act(() => c.querySelector(".cv-profile-trigger").click())
     expect(c.textContent).toContain("Workspaces")
+  })
+
+  it("shows the complete profile name without truncation and compact menu items", async () => {
+    const c = renderNav()
+    await settle()
+    const name = c.querySelector(".cv-profile-name")
+    expect(name.textContent).toBe("demo")
+    expect(name.className).not.toContain("truncate")
+    act(() => c.querySelector(".cv-profile-trigger").click())
+    await settle()
+    const items = [...c.querySelectorAll(".cv-user-menu-item")]
+    expect(items.map((item) => item.textContent.trim())).toEqual([
+      "Dashboard", "Profile", "My Submissions", "Notifications",
+      "Workspaces", "Developer Analytics", "Settings", "Logout",
+    ])
+    for (const item of items) expect(item.querySelector("svg")).toBeTruthy()
+  })
+
+  it("uses compact Login and Sign Up buttons for anonymous visitors", async () => {
+    localStorage.removeItem("srhcodeverse_token")
+    localStorage.removeItem("srhcodeverse_username")
+    localStorage.removeItem("srhcodeverse_role")
+    const c = renderNav()
+    await settle()
+    const login = [...c.querySelectorAll("a")].find((a) => a.textContent.trim() === "Login")
+    const signup = [...c.querySelectorAll("a")].find((a) => a.textContent.trim() === "Sign Up")
+    expect(login?.getAttribute("href")).toBe("/login")
+    expect(signup?.getAttribute("href")).toBe("/register")
+    expect(login.className).toContain("cv-nav-auth-btn")
+    expect(signup.className).toContain("cv-nav-auth-btn")
   })
 
   it("keeps theme and notifications reachable in the mobile drawer", async () => {

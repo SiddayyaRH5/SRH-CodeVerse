@@ -1,0 +1,94 @@
+/* Phase 3 — email OTP authentication screens (additive). */
+
+.cv-otp-inputs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cv-otp-digit {
+  width: 44px;
+  height: 50px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  border: 1px solid var(--cv-border);
+  border-radius: 12px;
+  background: var(--cv-surface);
+  color: var(--cv-text);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cv-otp-digit:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+}
+
+.cv-otp-digit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.cv-otp-digit--error { border-color: #f87171; }
+
+.cv-otp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--cv-muted);
+}
+
+.cv-otp-resend {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: #a855f7;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cv-otp-resend:disabled { color: var(--cv-subtle); cursor: not-allowed; }
+
+.cv-otp-steps {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cv-otp-step {
+  height: 3px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--cv-border);
+}
+
+.cv-otp-step.is-active { background: linear-gradient(90deg, #7c3aed, #06b6d4); }
+
+.cv-otp-notice {
+  margin-top: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 10px;
+  background: rgba(34, 211, 238, 0.08);
+  padding: 8px 10px;
+  color: var(--cv-text);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cv-otp-destination { font-weight: 700; color: #22d3ee; }
+
+:root[data-theme="light"] .cv-otp-destination { color: #6d28d9; }
+
+@media (max-width: 420px) {
+  .cv-otp-inputs { gap: 5px; }
+  .cv-otp-digit { height: 46px; font-size: 18px; }
+}

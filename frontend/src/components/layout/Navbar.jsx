@@ -11,15 +11,18 @@ import {
   ClipboardList,
   Code2,
   House,
+  LogOut,
   Map,
   Menu,
   Mic2,
   Moon,
   Route,
   Search,
+  Settings,
   Sun,
   Terminal,
   Trophy,
+  UserRound,
   X,
 } from "lucide-react"
 
@@ -57,6 +60,8 @@ function Navbar() {
 
   const menuRef = useRef(null)
   const moreRef = useRef(null)
+  const moreButtonRef = useRef(null)
+  const wasMoreOpen = useRef(false)
 
   useEffect(() => {
     const close = (event) => {
@@ -82,6 +87,15 @@ function Navbar() {
     setMobileNavOpen(false)
     setMoreOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    if (moreOpen) {
+      document.getElementById("cv-nav-inline-links")?.querySelector("a")?.focus()
+    } else if (wasMoreOpen.current) {
+      moreButtonRef.current?.focus()
+    }
+    wasMoreOpen.current = moreOpen
+  }, [moreOpen])
 
   // Prevent the page behind the drawer from scrolling while it is open.
   useEffect(() => {
@@ -162,47 +176,49 @@ function Navbar() {
         onClick={() => setMenuOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className="cv-profile-trigger flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/50 transition"
+        className="cv-profile-trigger flex items-center gap-2 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/50 transition"
       >
-        <span className="w-8 h-8 rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white font-medium">
+        <span className="cv-profile-avatar rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white">
           {user.username?.slice(0, 1)?.toUpperCase() || "S"}
         </span>
-        <span className="max-w-20 truncate font-medium">{user.username}</span>
+        <span className="cv-profile-name">{user.username}</span>
         <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
       </button>
 
       {menuOpen && (
-        <div className="cv-user-menu absolute right-0 mt-2 w-52 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-2 shadow-2xl z-50" role="menu">
+        <div className="cv-user-menu absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-1.5 shadow-2xl z-50" role="menu">
           {[
-            [user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard", "Dashboard"],
-            ["/profile", "Profile"],
-            ["/my-submissions", "My Submissions"],
-            ["/notifications", "Notifications"],
-            ["/workspace/select", "Workspaces"],
-            ["/analytics", "Developer Analytics"],
-            ["/settings", "Settings"],
-          ].map(([to, label]) => (
-            <Link key={to} to={to} role="menuitem" className="block px-3 py-2 rounded-xl hover:bg-[var(--cv-surface-2)]" onClick={() => setMenuOpen(false)}>
-              {label}
+            [user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard", "Dashboard", House],
+            ["/profile", "Profile", UserRound],
+            ["/my-submissions", "My Submissions", ClipboardList],
+            ["/notifications", "Notifications", Bell],
+            ["/workspace/select", "Workspaces", BookOpen],
+            ["/analytics", "Developer Analytics", BarChart3],
+            ["/settings", "Settings", Settings],
+          ].map(([to, label, Icon]) => (
+            <Link key={to} to={to} role="menuitem" className="cv-user-menu-item" onClick={() => setMenuOpen(false)}>
+              <Icon size={15} strokeWidth={1.9} aria-hidden="true" />
+              <span>{label}</span>
             </Link>
           ))}
-          <button onClick={handleLogout} role="menuitem" className="w-full text-left px-3 py-2 rounded-xl text-red-500 hover:bg-red-500/10">
-            Logout
+          <button onClick={handleLogout} role="menuitem" className="cv-user-menu-item cv-user-menu-logout">
+            <LogOut size={15} strokeWidth={1.9} aria-hidden="true" />
+            <span>Logout</span>
           </button>
         </div>
       )}
     </div>
   ) : (
     <>
-      <Link to="/login" className="cv-secondary-btn !px-4 !py-2 !rounded-full">Login</Link>
-      <Link to="/register" className="cv-primary-btn !px-5 !py-2 !rounded-full">Sign Up</Link>
+      <Link to="/login" className="cv-nav-auth-btn cv-secondary-btn">Login</Link>
+      <Link to="/register" className="cv-nav-auth-btn cv-primary-btn">Sign Up</Link>
     </>
   )
 
   return (
     <nav className="cv-nav-premium cv-navbar sticky top-0 z-50 border-b">
       <div className="max-w-[1600px] mx-auto h-[68px] px-3 sm:px-5 flex items-center cv-navbar-row">
-        <Link to="/" className="shrink-0 flex items-center" aria-label="SRH CodeVerse home">
+        <Link to="/" className="shrink-0 flex items-center" aria-label="SRH CodeVerse home" onClick={() => setMoreOpen(false)}>
           <img
             src="/srh-codeverse-logo.png"
             alt="SRH CodeVerse"
@@ -211,28 +227,33 @@ function Navbar() {
         </Link>
 
         {/* Desktop: compact links + inline expansion */}
-        <div className="hidden lg:flex items-center flex-1 min-w-0 cv-nav-primary">
+        <div
+          className="hidden lg:flex items-center flex-1 min-w-0 cv-nav-primary"
+          aria-expanded={moreOpen}
+          aria-controls="cv-nav-inline-links"
+          onClick={(event) => {
+            if (moreOpen && !event.target.closest(".cv-nav-inline-link")) setMoreOpen(false)
+          }}
+        >
           {PRIMARY_LINKS.map(({ label, to }) => (
             <Link key={to} to={to} className={navLinkClass(to)}>{label}</Link>
           ))}
 
           <div className="cv-nav-more-wrap" ref={moreRef}>
-            <button
-              type="button"
-              className={`cv-nav-more-trigger ${moreActive ? "active" : ""}`}
-              aria-haspopup="true"
-              aria-expanded={moreOpen}
-              aria-controls="cv-nav-inline-links"
-              onClick={() => setMoreOpen((value) => !value)}
-            >
-              More
-              <ChevronDown
-                size={14}
-                strokeWidth={2}
-                aria-hidden="true"
-                className={moreOpen ? "rotate-180 transition-transform" : "transition-transform"}
-              />
-            </button>
+            {!moreOpen && (
+              <button
+                ref={moreButtonRef}
+                type="button"
+                className={`cv-nav-more-trigger ${moreActive ? "active" : ""}`}
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="cv-nav-inline-links"
+                onClick={() => setMoreOpen(true)}
+              >
+                More
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className="transition-transform" />
+              </button>
+            )}
 
             <div
               id="cv-nav-inline-links"
