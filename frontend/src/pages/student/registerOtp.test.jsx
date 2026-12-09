@@ -110,13 +110,51 @@ describe("Registration email OTP", () => {
     expect(localStorage.getItem("srhcodeverse_token")).toBeNull()
   })
 
-  it("shows resend countdown and calls the resend endpoint", async () => {
+  it("shows Verify Email action and blocks resend during the cooldown", async () => {
     render()
     await reachOtpStep()
+    expect(container.textContent).toContain("Verify Email")
     expect(container.textContent).toContain("Resend in 60s")
-    mocks.resendRegistrationOtp.mockResolvedValue({ status: 202, data: { message: "New code sent." } })
     const button = [...container.querySelectorAll("button")].find((b) => b.textContent.includes("Resend"))
     expect(button.disabled).toBe(true)
+    act(() => button.click())
+    await settle()
+    expect(mocks.resendRegistrationOtp).not.toHaveBeenCalled()
+  })
+
+  it("returns to the registration form from the OTP screen", async () => {
+    render()
+    await reachOtpStep()
+    const back = [...container.querySelectorAll("button")].find((b) => b.textContent.includes("Back to registration"))
+    expect(back).toBeTruthy()
+    act(() => back.click())
+    await settle()
+    expect(container.querySelector("#register-username")).toBeTruthy()
+    expect(container.textContent).not.toContain("Enter your verification code")
+  })
+
+  it("prevents duplicate registration submissions while a request is pending", async () => {
+    render()
+    mocks.requestRegistrationOtp.mockReturnValue(new Promise(() => {}))
+    setInput("#register-username", "newuser")
+    setInput("#register-email", "newuser@example.com")
+    setInput("#register-password", "StrongPass1")
+    submit()
+    submit()
+    await settle()
+    expect(mocks.requestRegistrationOtp).toHaveBeenCalledTimes(1)
+  })
+
+  it("shows a safe network error when the backend is unavailable", async () => {
+    render()
+    mocks.requestRegistrationOtp.mockRejectedValue({ message: "Network Error" })
+    setInput("#register-username", "newuser")
+    setInput("#register-email", "newuser@example.com")
+    setInput("#register-password", "StrongPass1")
+    submit()
+    await settle()
+    expect(container.textContent).toContain("reach the server")
+    expect(container.textContent).not.toContain("Enter your verification code")
   })
 
   it("stores AuthResponse and redirects after correct OTP", async () => {
