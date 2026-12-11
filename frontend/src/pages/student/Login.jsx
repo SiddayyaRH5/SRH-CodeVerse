@@ -78,7 +78,7 @@ function Login() {
   const sessionExpired = searchParams.get("reason") === "session-expired"
 
   const [form, setForm] = useState({
-    username: "",
+    identifier: "",
     password: "",
   })
 
@@ -102,12 +102,21 @@ function Login() {
   const handleSubmit = async (event) => {
     event.preventDefault()
     if (submittingRef.current) return
+    const identifier = form.identifier.trim()
+    if (!identifier) {
+      setError("Please enter your username or email address.")
+      return
+    }
+    if (!form.password) {
+      setError("Please enter your password.")
+      return
+    }
     submittingRef.current = true
     setError("")
     setLoading(true)
 
     try {
-      const response = await loginUser(form)
+      const response = await loginUser({ identifier, password: form.password })
       login(response.data)
 
       navigate(
@@ -191,36 +200,29 @@ function Login() {
 
             {/* Login form */}
             <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-              {/* Username */}
+              {/* Identifier (username or email) */}
               <div>
                 <label
-                  htmlFor="login-username"
+                  htmlFor="login-identifier"
                   className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]"
                 >
-                  Username
+                  Username or Email Address
                 </label>
 
                 <div className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 select-none text-base font-semibold text-[var(--cv-muted)]"
-                  >
-                    @
-                  </span>
-
                   <input
-                    id="login-username"
-                    name="username"
+                    id="login-identifier"
+                    name="identifier"
                     type="text"
-                    value={form.username}
+                    value={form.identifier}
                     onChange={handleChange}
-                    placeholder="Enter your username"
+                    placeholder="Enter your username or email address"
                     autoComplete="username"
                     autoCapitalize="none"
                     spellCheck={false}
                     required
                     disabled={loading}
-                    className="cv-input block w-full min-w-0 !py-2.5 !pl-12 !pr-4"
+                    className="cv-input block w-full min-w-0 !py-2.5 !pl-4 !pr-4"
                   />
                 </div>
               </div>
