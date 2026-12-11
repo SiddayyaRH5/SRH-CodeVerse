@@ -4,6 +4,7 @@
 @import "./styles/phase49.css";
 @import "./styles/otp.css";
 @import "./styles/analytics-dashboard.css";
+@import "./styles/practice-workspace.css"; /* SRH Practice page + integrated Mentor redesign — scoped */
 
 @theme {
   --color-bg-primary: var(--cv-bg);
