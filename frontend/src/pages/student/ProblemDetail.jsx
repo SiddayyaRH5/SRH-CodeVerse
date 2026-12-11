@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useParams } from "react-router-dom"
 import CodeEditor from "../../components/editor/CodeEditor"
 import confetti from "canvas-confetti"
@@ -73,18 +73,38 @@ function ProblemDetail() {
   const [noteOpen, setNoteOpen] = useState(false)
   const [note, setNote] = useState("")
   const { setContext: setMentorContext } = useMentorContext()
+  const currentProblemIdRef = useRef(id)
+  currentProblemIdRef.current = id
 
   useEffect(() => {
-    setMentorContext({ problem, code, result })
-  }, [problem, code, result, setMentorContext])
+    setMentorContext({ problem, code, result, problemKey: id, language })
+  }, [problem, code, result, id, language, setMentorContext])
 
   useEffect(() => {
+    let cancelled = false
+
+    // Never render or share another problem's stale title/code/result/history.
+    setLoading(true)
+    setError("")
+    setProblem(null)
+    setCode("")
+    setResult(null)
+    setRunning(false)
+    setSubmitting(false)
+    setRevealedHints([])
+    setHintError("")
+    setLanguageCodes({})
+    setImportedStarterCodes({})
+    setImportedExamples([])
+    setEvaluationInfo(null)
+
     Promise.all([
       getProblemDetail(id),
       getMyLastCode(id).catch(() => ({ data: {} })),
       getImportedProblemData(id).catch(() => ({ data: {} })),
     ])
       .then(([problemRes, codeRes, importedRes]) => {
+        if (cancelled) return
         setProblem(problemRes.data)
         const imported = importedRes.data || {}
         const starters = imported.starterCodes || {}
@@ -97,16 +117,21 @@ function ProblemDetail() {
         setCode(initialCode)
         setLanguageCodes({ java: initialCode })
       })
-      .catch((err) => setError(err.response?.data?.message || "Failed to load problem"))
-      .finally(() => setLoading(false))
+      .catch((err) => { if (!cancelled) setError(err.response?.data?.message || "Failed to load problem") })
+      .finally(() => { if (!cancelled) setLoading(false) })
+
+    return () => { cancelled = true }
   }, [id])
 
   const handleRevealHint = async (hintNumber) => {
+    const requestProblemId = id
     setHintError("")
     try {
-      const res = await getHint(id, hintNumber)
+      const res = await getHint(requestProblemId, hintNumber)
+      if (requestProblemId !== currentProblemIdRef.current) return
       setRevealedHints((prev) => [...prev, res.data])
     } catch (err) {
+      if (requestProblemId !== currentProblemIdRef.current) return
       setHintError(err.response?.data?.message || "Hint not available")
     }
   }
@@ -145,32 +170,42 @@ function ProblemDetail() {
   }
 
   const handleRun = async () => {
+    const requestProblemId = id
+    const requestCode = code
+    const requestLanguage = language
     setRunning(true)
     setResult(null)
     try {
-      const res = await runCode(id, code, language)
+      const res = await runCode(requestProblemId, requestCode, requestLanguage)
+      if (requestProblemId !== currentProblemIdRef.current) return
       setResult(res.data)
     } catch (err) {
+      if (requestProblemId !== currentProblemIdRef.current) return
       setResult({ status: "ERROR", compileError: err.response?.data?.message || "Failed to run code" })
     } finally {
-      setRunning(false)
+      if (requestProblemId === currentProblemIdRef.current) setRunning(false)
     }
   }
 
   const handleSubmit = async () => {
+    const requestProblemId = id
+    const requestCode = code
+    const requestLanguage = language
     setSubmitting(true)
     setResult(null)
     try {
-      const res = await submitCode(id, code, language)
+      const res = await submitCode(requestProblemId, requestCode, requestLanguage)
+      if (requestProblemId !== currentProblemIdRef.current) return
       setResult(res.data)
       if (res.data.status === "PASSED") {
         fireConfetti()
         invalidate(`problems:${user?.username}`)
       }
     } catch (err) {
+      if (requestProblemId !== currentProblemIdRef.current) return
       setResult({ status: "ERROR", compileError: err.response?.data?.message || "Failed to submit code" })
     } finally {
-      setSubmitting(false)
+      if (requestProblemId === currentProblemIdRef.current) setSubmitting(false)
     }
   }
 
@@ -180,10 +215,10 @@ function ProblemDetail() {
   const nextHintNumber = revealedHints.length + 1
 
   return (
-    <div className="cv-premium-page">
+    <div className="cv-premium-page cv-practice-page">
       {/* Mobile tab switcher - hidden on lg+ */}
       <div className="cv-mobile-tabs flex lg:hidden gap-2 mb-3">
-        <button
+        <button type="button"
           onClick={() => setMobileTab("description")}
           className={`flex-1 text-sm py-2 rounded ${
             mobileTab === "description"
@@ -193,7 +228,7 @@ function ProblemDetail() {
         >
           Description
         </button>
-        <button
+        <button type="button"
           onClick={() => setMobileTab("editor")}
           className={`flex-1 text-sm py-2 rounded ${
             mobileTab === "editor"
@@ -205,23 +240,29 @@ function ProblemDetail() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:h-[calc(100vh-120px)]">
+      <div className="cv-practice-workspace">
         {/* Left: description panel */}
         <div
-          className={`cv-workspace-description ${mobileTab === "description" ? "block" : "hidden"} lg:block overflow-y-auto bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-lg p-4 sm:p-5 h-[calc(100vh-220px)] lg:h-auto`}
+          className={`cv-practice-description cv-workspace-description ${mobileTab === "description" ? "block" : "hidden"} lg:block`}
         >
           <ProtectedContent>
             <div className="flex items-center gap-3 mb-3 flex-wrap">
               <h1 className="text-lg sm:text-xl font-bold">{problem.title}</h1>
               <DifficultyBadge difficulty={problem.difficulty} />
               <button
+                type="button"
                 onClick={() => { const next = toggleBookmark(problem); setBookmarked(next) }}
-                className="text-lg"
+                className="cv-practice-favorite text-lg"
                 title={bookmarked ? "Remove bookmark" : "Save problem"}
+                aria-label={bookmarked ? "Remove bookmark" : "Save problem"}
+                aria-pressed={bookmarked}
               >{bookmarked ? "★" : "☆"}</button>
               <button
+                type="button"
                 onClick={() => setNoteOpen((v) => !v)}
-                className="text-sm px-2 py-1 rounded bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]"
+                className="cv-practice-notes text-sm px-2 py-1 rounded bg-[var(--color-bg-tertiary)] border border-[var(--color-border)]"
+                aria-label="Toggle problem notes"
+                aria-expanded={noteOpen}
               >📝 Notes</button>
             </div>
             <p className="text-sm text-[var(--color-text-secondary)] mb-4">
@@ -236,14 +277,20 @@ function ProblemDetail() {
                 <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4}
                   placeholder="Record your approach, edge cases, or what you learned..."
                   className="w-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded p-2 text-sm focus:outline-none focus:border-[var(--color-forge-500)]" />
-                <button onClick={() => { saveNote(id, note); setNoteOpen(false) }}
+                <button type="button" onClick={() => { saveNote(id, note); setNoteOpen(false) }}
                   className="mt-2 text-sm bg-[var(--color-forge-500)] text-white px-3 py-1.5 rounded">
                   Save Note
                 </button>
               </div>
             )}
 
-            <AICodeMentor code={code} problem={problem} result={result} />
+            <AICodeMentor
+              code={code}
+              problem={problem}
+              result={result}
+              language={language}
+              problemKey={id}
+            />
 
             {problem.constraints && (
               <>
@@ -275,7 +322,7 @@ function ProblemDetail() {
               ))}
               {hintError && <p className="text-sm text-[var(--color-danger)] mb-2">{hintError}</p>}
               {nextHintNumber <= 3 && (
-                <button
+                <button type="button"
                   onClick={() => handleRevealHint(nextHintNumber)}
                   className="text-sm text-[var(--color-forge-500)] hover:underline"
                 >
@@ -288,7 +335,7 @@ function ProblemDetail() {
 
         {/* Right: editor panel */}
         <div
-          className={`cv-editor-shell ${mobileTab === "editor" ? "flex" : "hidden"} lg:flex flex-col bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-lg overflow-hidden h-[calc(100vh-220px)] lg:h-auto`}
+          className={`cv-practice-editor cv-editor-shell ${mobileTab === "editor" ? "flex" : "hidden"} lg:flex flex-col overflow-hidden`}
         >
           <div className="cv-editor-toolbar flex items-center justify-between gap-2 flex-wrap border-b border-[var(--color-border)]">
             <div className="flex items-center gap-2 sm:gap-3">
@@ -319,25 +366,28 @@ function ProblemDetail() {
               </span>
             </div>
             <div className="flex gap-2">
-              <button
+              <button type="button"
                 onClick={handleReset}
                 disabled={running || submitting}
                 className="cv-toolbar-button"
                 title="Reset to starter code"
+                aria-label="Reset to starter code"
               >
                 Reset
               </button>
-              <button
+              <button type="button"
                 onClick={handleRun}
                 disabled={running || submitting}
                 className="cv-toolbar-button"
+                aria-label={running ? "Running code" : "Run code"}
               >
                 {running ? "Running..." : "Run"}
               </button>
-              <button
+              <button type="button"
                 onClick={handleSubmit}
                 disabled={running || submitting}
                 className="cv-toolbar-button cv-toolbar-button--primary"
+                aria-label={submitting ? "Submitting solution" : "Submit solution"}
               >
                 {submitting ? "Submitting..." : "Submit"}
               </button>
@@ -345,7 +395,7 @@ function ProblemDetail() {
           </div>
 
           {showPasteWarning && (
-            <div className="bg-[var(--color-forge-500)]/10 border-b border-[var(--color-forge-500)] text-[var(--color-forge-500)] text-sm sm:text-sm px-4 py-2">
+            <div className="cv-practice-paste-warning">
               Pasting is disabled in SRH CodeVerse. Write every line yourself. Keep forging. 🔥
             </div>
           )}
@@ -417,7 +467,7 @@ function ProblemDetail() {
           </div>
 
           {result && (
-            <div className="border-t border-[var(--color-border)] p-3 sm:p-4 max-h-48 sm:max-h-64 overflow-y-auto">
+            <div className="cv-practice-output">
               {result.compileError ? (
                 <div>
                   <p className="text-[var(--color-danger)] font-semibold mb-2 text-sm">⚠ Compile Error</p>
