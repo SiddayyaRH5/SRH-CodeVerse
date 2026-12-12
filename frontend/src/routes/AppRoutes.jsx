@@ -40,6 +40,11 @@ import Notifications from "../pages/student/Notifications"
 import ForgotPassword from "../pages/student/ForgotPassword"
 import NotFound from "../pages/student/NotFound"
 import TrainerProfile from "../pages/trainer/Profile"
+import TrainerCourses from "../pages/trainer/TrainerCourses"
+import TrainerCourseForm from "../pages/trainer/TrainerCourseForm"
+import CurriculumBuilder from "../pages/trainer/CurriculumBuilder"
+import TrainerApplicationStatus from "../pages/trainer/TrainerApplicationStatus"
+import TrainerApplicationsAdmin from "../pages/trainer/TrainerApplicationsAdmin"
 
 // Enterprise routes removed.
 function AppRoutes() {
@@ -52,6 +57,15 @@ function AppRoutes() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/oauth/callback" element={<OAuthCallback />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/trainer/application" element={<TrainerApplicationStatus />} />
+        <Route
+          path="/admin/trainer-applications"
+          element={
+            <ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}>
+              <TrainerApplicationsAdmin />
+            </ProtectedRoute>
+          }
+        />
         {/* Workspace portal routes removed. */}
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:slug" element={<CourseDetail />} />
@@ -85,6 +99,38 @@ function AppRoutes() {
           element={
             <ProtectedRoute allowedRoles={["TRAINER"]}>
               <TrainerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses"
+          element={
+            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+              <TrainerCourses />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses/new"
+          element={
+            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+              <TrainerCourseForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses/:slug/edit"
+          element={
+            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+              <TrainerCourseForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses/:slug/curriculum"
+          element={
+            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+              <CurriculumBuilder />
             </ProtectedRoute>
           }
         />

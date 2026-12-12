@@ -64,4 +64,13 @@ public class CourseLesson {
     private String resources;
 
     private Integer estimatedMinutes;
+
+    /**
+     * Stable module link for the trainer curriculum builder. Nullable so existing
+     * lesson rows stay valid; moduleName/moduleOrder remain the student-facing
+     * representation and are kept in sync with this module.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "module_id")
+    private CourseModule module;
 }

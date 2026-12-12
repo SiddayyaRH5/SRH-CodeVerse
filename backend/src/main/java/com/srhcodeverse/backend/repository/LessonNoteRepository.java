@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface LessonNoteRepository extends JpaRepository<LessonNote, Long> {
     Optional<LessonNote> findByUserAndLesson(User user, CourseLesson lesson);
     List<LessonNote> findByUserOrderByUpdatedAtDesc(User user);
+    long countByLesson(CourseLesson lesson);
 }

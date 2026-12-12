@@ -12,6 +12,36 @@ const GoogleIcon = () => (
   </svg>
 )
 
+const StudentIcon = () => (
+  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+    <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+  </svg>
+)
+
+const TrainerIcon = () => (
+  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="13" rx="2" />
+    <path d="M12 16v5" />
+    <path d="M8 21h8" />
+    <path d="M7 8h10" />
+    <path d="M7 12h6" />
+  </svg>
+)
+
+// The selection is a UX hint only: the backend derives the real role from the account.
+const ACCOUNT_TYPES = [
+  { id: "student", title: "Student", description: "Learn, practice and track progress.", icon: StudentIcon },
+  { id: "trainer", title: "Trainer", description: "Manage courses and students.", icon: TrainerIcon },
+]
+
+// Maps the verified role to its landing page. The selected account type never grants access.
+function landingPathForRole(role) {
+  if (role === "TRAINER") return "/trainer/dashboard"
+  if (role === "STUDENT") return "/dashboard"
+  return "/workspace/select"
+}
+
 const GitHubIcon = () => (
   <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path fill="currentColor" d="M12 .297a12 12 0 0 0-3.79 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.008 0c2.292-1.552 3.299-1.23 3.299-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.623-5.479 5.921.43.372.814 1.102.814 2.222v3.293c0 .319.216.694.825.576A12 12 0 0 0 12 .297z" />
@@ -85,6 +115,7 @@ function Login() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [accountType, setAccountType] = useState("student")
   const submittingRef = useRef(false)
 
   const navigate = useNavigate()
@@ -117,13 +148,21 @@ function Login() {
 
     try {
       const response = await loginUser({ identifier, password: form.password })
-      login(response.data)
+      const role = response.data.role
+      const isTrainer = role === "TRAINER"
 
-      navigate(
-        response.data.role === "TRAINER"
-          ? "/trainer/dashboard"
-          : "/dashboard"
-      )
+      // The selected account type must match the verified role; it never grants access.
+      if (accountType === "trainer" && !isTrainer) {
+        setError("This account is not registered as a Trainer. Switch to Student or use a trainer account.")
+        return
+      }
+      if (accountType === "student" && isTrainer) {
+        setError("This is a Trainer account. Select Trainer to continue.")
+        return
+      }
+
+      login(response.data)
+      navigate(landingPathForRole(role))
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -179,6 +218,59 @@ function Login() {
             <p className="mt-2 leading-5 text-[var(--cv-muted)]">
               Login to continue your coding journey with SRH CodeVerse.
             </p>
+
+            {/* Account type selection (visual only; the backend decides the real role) */}
+            <div
+              className="mt-4 grid grid-cols-2 gap-2.5"
+              role="radiogroup"
+              aria-label="Account type"
+            >
+              {ACCOUNT_TYPES.map((type) => {
+                const selected = accountType === type.id
+                const Icon = type.icon
+                return (
+                  <button
+                    key={type.id}
+                    id={`account-type-${type.id}`}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    disabled={loading}
+                    onClick={() => {
+                      setAccountType(type.id)
+                      setError("")
+                    }}
+                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 disabled:cursor-not-allowed disabled:opacity-60 ${
+                      selected
+                        ? "-translate-y-0.5 border-violet-500/70 bg-violet-500/15 shadow-lg shadow-violet-500/20"
+                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-violet-400/50 hover:shadow-md hover:shadow-violet-500/10"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-all duration-300 ${
+                          selected
+                            ? "scale-105 bg-gradient-to-br from-violet-600 to-cyan-400 text-white"
+                            : "bg-[var(--cv-surface-2)] text-[var(--cv-muted)] group-hover:scale-105"
+                        }`}
+                      >
+                        <Icon />
+                      </span>
+                      <span className="text-[13px] font-bold">{type.title}</span>
+                    </span>
+                    <span className="mt-1.5 block text-[11px] leading-4 text-[var(--cv-muted)]">
+                      {type.description}
+                    </span>
+                    {selected && (
+                      <span
+                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
 
             {sessionExpired && !error && (
               <div
