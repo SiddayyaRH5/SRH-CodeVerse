@@ -1,0 +1,48 @@
+package com.srhcodeverse.backend.jobs.repository;
+
+import com.srhcodeverse.backend.jobs.entity.EmploymentType;
+import com.srhcodeverse.backend.jobs.entity.JobPosting;
+import com.srhcodeverse.backend.jobs.entity.JobStatus;
+import com.srhcodeverse.backend.jobs.entity.WorkArrangement;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.math.BigDecimal;
+import java.util.Optional;
+
+public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
+
+    Optional<JobPosting> findByIdAndStatus(Long id, JobStatus status);
+
+    Page<JobPosting> findByStatus(JobStatus status, Pageable pageable);
+
+    long countByStatus(JobStatus status);
+
+    @Query("""
+            select j from JobPosting j
+            where j.status = :status
+              and (:q = '' or lower(j.title) like lower(concat('%', :q, '%'))
+                              or lower(j.companyName) like lower(concat('%', :q, '%'))
+                              or lower(coalesce(j.requiredSkills, '')) like lower(concat('%', :q, '%')))
+              and (:location = '' or lower(coalesce(j.location, '')) like lower(concat('%', :location, '%')))
+              and (:employmentType is null or j.employmentType = :employmentType)
+              and (:workArrangement is null or j.workArrangement = :workArrangement)
+              and (:minExperience is null or j.requiredExperienceYears is null
+                   or j.requiredExperienceYears <= :minExperience)
+              and (:minSalary is null or j.salaryMax is null or j.salaryMax >= :minSalary)
+              and (:gradYear = '' or coalesce(j.eligibleGraduationYears, '') = ''
+                   or lower(j.eligibleGraduationYears) like lower(concat('%', :gradYear, '%')))
+            """)
+    Page<JobPosting> search(@Param("status") JobStatus status,
+                            @Param("q") String q,
+                            @Param("location") String location,
+                            @Param("employmentType") EmploymentType employmentType,
+                            @Param("workArrangement") WorkArrangement workArrangement,
+                            @Param("minExperience") Integer minExperience,
+                            @Param("minSalary") BigDecimal minSalary,
+                            @Param("gradYear") String gradYear,
+                            Pageable pageable);
+}

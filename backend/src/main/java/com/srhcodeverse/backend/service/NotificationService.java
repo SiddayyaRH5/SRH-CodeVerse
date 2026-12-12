@@ -53,6 +53,31 @@ public class NotificationService {
         if (!unread.isEmpty()) notificationRepository.saveAll(unread);
     }
 
+    /**
+     * Creates an in-app notification. Idempotent for identical (recipient, category,
+     * title, link) entries so retried requests do not duplicate notifications.
+     */
+    @Transactional
+    public void notify(User recipient, String category, String title, String body, String link) {
+        if (recipient == null) {
+            return;
+        }
+        String safeLink = link == null ? "" : link;
+        if (notificationRepository.existsByRecipientAndCategoryAndTitleAndLink(
+                recipient, category, title, safeLink)) {
+            return;
+        }
+        notificationRepository.save(Notification.builder()
+                .recipient(recipient)
+                .category(category)
+                .title(title)
+                .body(body == null ? "" : body)
+                .createdAt(java.time.LocalDateTime.now())
+                .read(false)
+                .link(safeLink)
+                .build());
+    }
+
     private User user(String username) {
         return userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
