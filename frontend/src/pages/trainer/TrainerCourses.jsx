@@ -197,6 +197,15 @@ function TrainerCourses() {
                       <Link to={`/trainer/courses/${course.slug}/curriculum`} className="font-bold text-cyan-400 hover:text-violet-300">
                         Curriculum
                       </Link>
+                      <Link to={`/trainer/courses/${course.slug}/students`} className="font-bold text-emerald-400 hover:text-emerald-300">
+                        Students
+                      </Link>
+                      <Link to={`/trainer/courses/${course.slug}/assignments`} className="font-bold text-amber-400 hover:text-amber-300">
+                        Assignments
+                      </Link>
+                      <Link to={`/trainer/courses/${course.slug}/assessments`} className="font-bold text-fuchsia-400 hover:text-fuchsia-300">
+                        Assessments
+                      </Link>
                       {course.status === "PUBLISHED" ? (
                         <button type="button" onClick={() => setPending({ action: "unpublish", course })} className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">
                           Unpublish

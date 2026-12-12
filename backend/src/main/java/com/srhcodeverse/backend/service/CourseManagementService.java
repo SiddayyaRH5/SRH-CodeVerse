@@ -183,6 +183,12 @@ public class CourseManagementService {
         return course;
     }
 
+    /** Read-only ownership check for course-scoped trainer views. */
+    @Transactional(readOnly = true)
+    public Course requireManageableCourse(String slug, String actorUsername) {
+        return ownedCourse(slug, actor(actorUsername));
+    }
+
     private Course ownedCourse(String slug, User actor) {
         Course course = courseRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
