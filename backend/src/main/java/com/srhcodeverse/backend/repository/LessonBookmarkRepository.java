@@ -13,4 +13,5 @@ public interface LessonBookmarkRepository extends JpaRepository<LessonBookmark, 
     boolean existsByUserAndLesson(User user, CourseLesson lesson);
     void deleteByUserAndLesson(User user, CourseLesson lesson);
     long countByUser(User user);
+    long countByLesson(CourseLesson lesson);
 }

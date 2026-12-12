@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom"
 import { OAUTH_INITIATION_URLS, getOAuthProviders } from "../../api/authApi"
 import { requestRegistrationOtp, verifyRegistrationOtp, resendRegistrationOtp, mapOtpError } from "../../api/otpApi"
 import OtpInput from "../../components/common/OtpInput"
+import TrainerApplicationForm from "../../components/common/TrainerApplicationForm"
 import { useAuth } from "../../context/AuthContext"
 
 const ACCOUNT_TYPES = [
@@ -10,19 +11,11 @@ const ACCOUNT_TYPES = [
     id: "student",
     title: "Student",
     description: "Learn, practice, track progress and earn certificates.",
-    real: true,
-  },
-  {
-    id: "professional",
-    title: "Professional",
-    description: "Company employees, freelancers, independent developers and project teams.",
-    real: false,
   },
   {
     id: "trainer",
     title: "Trainer",
-    description: "Independent trainers and organization-linked instructors.",
-    real: false,
+    description: "Apply to teach courses and manage students. Requires admin approval.",
   },
 ]
 
@@ -344,92 +337,9 @@ function StudentForm() {
   )
 }
 
-function PrototypeForm({ title, fields, onBack }) {
-  const [values, setValues] = useState(() => Object.fromEntries(fields.map((f) => [f.name, ""])))
-  const [error, setError] = useState("")
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setError("")
-    // Basic required-field validation only. No backend call is made.
-    for (const field of fields) {
-      if (field.required && !String(values[field.name] || "").trim()) {
-        setError(`${field.label} is required.`)
-        return
-      }
-    }
-    if (values.password && values.confirmPassword && values.password !== values.confirmPassword) {
-      setError("Passwords do not match.")
-      return
-    }
-    setSubmitted(true)
-  }
-
-  return (
-    <>
-      <PrototypeNotice title={title} />
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-        {fields.map((field) => (
-          <div key={field.name}>
-            <label className="mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]">
-              {field.label}
-              {field.required ? " *" : ""}
-            </label>
-            {field.type === "select" ? (
-              <select
-                value={values[field.name]}
-                onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-                className="cv-input"
-                required={field.required}
-              >
-                <option value="">Select…</option>
-                {field.options.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                type={field.type || "text"}
-                placeholder={field.placeholder || field.label}
-                value={values[field.name]}
-                onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-                className="cv-input"
-                required={field.required}
-                minLength={field.minLength}
-              />
-            )}
-          </div>
-        ))}
-        {error && (
-          <div
-            role="alert"
-            className="rounded-xl border border-red-500/20 bg-red-500/10 p-3.5 text-sm text-red-400"
-          >
-            {error}
-          </div>
-        )}
-        {submitted && (
-          <div
-            role="status"
-            className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-sm text-amber-300"
-          >
-            Form validated. No account was created because the backend does not yet support this
-            account type. See the API contract document for the required endpoint.
-          </div>
-        )}
-        <button type="submit" className="cv-primary-btn w-full !py-2.5">
-          {submitted ? "Validated (prototype)" : `Create ${title} Account`} →
-        </button>
-      </form>
-
-    </>
-  )
-}
-
 function Register() {
+  const [accountType, setAccountType] = useState("student")
+
   return (
     <main className="cv-auth-register cv-premium-page cv-auth-page relative overflow-hidden">
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
@@ -504,10 +414,43 @@ function Register() {
               Build your <span className="cv-gradient-text">future.</span>
             </h2>
             <p className="mt-3 text-[var(--cv-muted)]">
-              Create your Student account to start learning and practicing.
+              Choose how you want to join SRH CodeVerse.
             </p>
 
-            <StudentForm />
+            {/* Account type selection */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Account type">
+              {ACCOUNT_TYPES.map((type) => {
+                const selected = accountType === type.id
+                return (
+                  <button
+                    key={type.id}
+                    id={`register-account-type-${type.id}`}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setAccountType(type.id)}
+                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 ${
+                      selected
+                        ? "-translate-y-0.5 border-violet-500/70 bg-violet-500/15 shadow-lg shadow-violet-500/20"
+                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-violet-400/50 hover:shadow-md hover:shadow-violet-500/10"
+                    }`}
+                  >
+                    <span className="text-[13px] font-bold">{type.title}</span>
+                    <span className="mt-1 block text-[11px] leading-4 text-[var(--cv-muted)]">
+                      {type.description}
+                    </span>
+                    {selected && (
+                      <span
+                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+
+            {accountType === "trainer" ? <TrainerApplicationForm /> : <StudentForm />}
           </div>
         </section>
       </div>

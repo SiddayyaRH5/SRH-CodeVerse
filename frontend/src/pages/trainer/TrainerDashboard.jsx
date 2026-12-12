@@ -146,6 +146,12 @@ function TrainerDashboard() {
 
         <Panel title="Quick Actions">
           <div className="flex flex-col gap-2 text-sm">
+            <Link to="/trainer/courses/new" className="text-violet-500 hover:underline">
+              + Create Course
+            </Link>
+            <Link to="/trainer/courses" className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">
+              Manage Courses
+            </Link>
             <Link to="/trainer/problems/new" className="text-violet-500 hover:underline">
               + Create Problem
             </Link>

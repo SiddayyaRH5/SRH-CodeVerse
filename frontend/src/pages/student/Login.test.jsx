@@ -225,3 +225,64 @@ describe("Login identifier (username or email)", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/dashboard")
   })
 })
+
+describe("Login account type selection", () => {
+  function selectAccountType(type) {
+    act(() => container.querySelector(`#account-type-${type}`)
+      .dispatchEvent(new MouseEvent("click", { bubbles: true })))
+  }
+
+  it("defaults to Student and exposes both account types", () => {
+    render()
+    expect(container.querySelector("#account-type-student").getAttribute("aria-checked")).toBe("true")
+    expect(container.querySelector("#account-type-trainer").getAttribute("aria-checked")).toBe("false")
+    expect(container.textContent).toContain("Student")
+    expect(container.textContent).toContain("Trainer")
+  })
+
+  it("rejects a non-trainer account when Trainer is selected", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "alice", role: "STUDENT" } })
+    render()
+    selectAccountType("trainer")
+    setInput("#login-identifier", "alice")
+    setInput("#login-password", "SecretPass1")
+    submit()
+    await settle()
+    expect(mocks.login).not.toHaveBeenCalled()
+    expect(mocks.navigate).not.toHaveBeenCalled()
+    expect(container.textContent).toContain("not registered as a Trainer")
+  })
+
+  it("rejects a trainer account when Student is selected", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "tina", role: "TRAINER" } })
+    render()
+    setInput("#login-identifier", "tina")
+    setInput("#login-password", "SecretPass1")
+    submit()
+    await settle()
+    expect(mocks.login).not.toHaveBeenCalled()
+    expect(container.textContent).toContain("This is a Trainer account")
+  })
+
+  it("routes a trainer to the trainer dashboard when Trainer is selected", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "tina", role: "TRAINER" } })
+    render()
+    selectAccountType("trainer")
+    setInput("#login-identifier", "tina")
+    setInput("#login-password", "SecretPass1")
+    submit()
+    await settle()
+    expect(mocks.login).toHaveBeenCalled()
+    expect(mocks.navigate).toHaveBeenCalledWith("/trainer/dashboard")
+  })
+
+  it("routes workspace roles to the workspace selector", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "org", role: "ORG_ADMIN" } })
+    render()
+    setInput("#login-identifier", "org")
+    setInput("#login-password", "SecretPass1")
+    submit()
+    await settle()
+    expect(mocks.navigate).toHaveBeenCalledWith("/workspace/select")
+  })
+})

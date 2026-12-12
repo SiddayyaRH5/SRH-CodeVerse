@@ -47,4 +47,17 @@ public class Course {
     @Builder.Default
     @Column(columnDefinition="boolean default true")
     private Boolean enrollmentEnabled = Boolean.TRUE;
+
+    /**
+     * The trainer who owns this course. Null for legacy/platform courses, which only
+     * administrators may manage. Never populated from client input.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private User owner;
+
+    /** Archived courses are hidden from management by default and cannot be published. */
+    @Builder.Default
+    @Column(columnDefinition="boolean default false")
+    private Boolean archived = Boolean.FALSE;
 }
