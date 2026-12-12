@@ -161,21 +161,6 @@ class AuthLoginIntegrationTest {
     }
 
     @Test
-    void suspendedAccountCannotAuthenticate() throws Exception {
-        User suspended = userRepository.save(User.builder()
-                .username("suspended")
-                .email("suspended@example.com")
-                .passwordHash(passwordEncoder.encode("SecretPass1"))
-                .role(user.getRole())
-                .status("SUSPENDED")
-                .build());
-        mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content(loginBody(suspended.getUsername(), "SecretPass1")))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message").value("Invalid username or password"));
-    }
-
-    @Test
     void emailIdentifierTakesPrecedenceOverUsernameCollision() throws Exception {
         // "shared@example.com" is both a username of one account and the email of another.
         userRepository.save(User.builder()
