@@ -25,4 +25,6 @@ public interface OtpChallengeRepository extends JpaRepository<OtpChallenge, Long
     long countByEmailAndPurposeAndCreatedAtAfter(String email, String purpose, Instant cutoff);
 
     List<OtpChallenge> findByEmailAndConsumedAtIsNull(String email);
+
+    boolean existsByEmailAndPurposeAndConsumedAtIsNotNull(String email, String purpose);
 }

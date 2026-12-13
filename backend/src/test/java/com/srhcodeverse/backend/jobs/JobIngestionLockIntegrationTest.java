@@ -40,6 +40,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class JobIngestionLockIntegrationTest {
 
     private static final String LOCK = JobIngestionLockService.INGESTION_LOCK;
+    private String uniqueLock;
 
     @Autowired private JobIngestionLockService lockService;
     @Autowired private JobIngestionLockRepository lockRepository;
@@ -48,38 +49,39 @@ class JobIngestionLockIntegrationTest {
     @BeforeEach
     void clean() {
         lockRepository.deleteAll();
+        uniqueLock = "test-lock-" + java.util.UUID.randomUUID();
     }
 
     @Test
     void lockIsExclusiveAndReleased() {
-        Optional<String> first = lockService.acquire(LOCK);
+        Optional<String> first = lockService.acquire(uniqueLock);
         assertTrue(first.isPresent());
-        assertTrue(lockService.acquire(LOCK).isEmpty());
+        assertTrue(lockService.acquire(uniqueLock).isEmpty());
 
-        lockService.release(LOCK, first.get());
-        Optional<String> second = lockService.acquire(LOCK);
+        lockService.release(uniqueLock, first.get());
+        Optional<String> second = lockService.acquire(uniqueLock);
         assertTrue(second.isPresent());
         assertNotEquals(first.get(), second.get());
-        lockService.release(LOCK, second.get());
+        lockService.release(uniqueLock, second.get());
     }
 
     @Test
     void onlyTheOwnerCanRelease() {
-        String owner = lockService.acquire(LOCK).orElseThrow();
-        lockService.release(LOCK, "someone-else");
-        assertTrue(lockService.acquire(LOCK).isEmpty());
-        lockService.release(LOCK, owner);
-        assertTrue(lockService.acquire(LOCK).isPresent());
+        String owner = lockService.acquire(uniqueLock).orElseThrow();
+        lockService.release(uniqueLock, "someone-else");
+        assertTrue(lockService.acquire(uniqueLock).isEmpty());
+        lockService.release(uniqueLock, owner);
+        assertTrue(lockService.acquire(uniqueLock).isPresent());
     }
 
     @Test
     void expiredLeaseIsRecoveredAfterACrash() {
-        String crashedOwner = lockService.acquire(LOCK).orElseThrow();
-        JobIngestionLock lock = lockRepository.findById(LOCK).orElseThrow();
+        String crashedOwner = lockService.acquire(uniqueLock).orElseThrow();
+        JobIngestionLock lock = lockRepository.findById(uniqueLock).orElseThrow();
         lock.setExpiresAt(LocalDateTime.now().minusMinutes(1));
         lockRepository.save(lock);
 
-        Optional<String> recovered = lockService.acquire(LOCK);
+        Optional<String> recovered = lockService.acquire(uniqueLock);
         assertTrue(recovered.isPresent());
         assertNotEquals(crashedOwner, recovered.get());
     }
@@ -89,9 +91,9 @@ class JobIngestionLockIntegrationTest {
         ExecutorService executor = Executors.newFixedThreadPool(4);
         try {
             List<Callable<Boolean>> tasks = List.of(
-                    () -> lockService.acquire(LOCK).isPresent(),
-                    () -> lockService.acquire(LOCK).isPresent(),
-                    () -> lockService.acquire(LOCK).isPresent());
+                    () -> lockService.acquire(uniqueLock).isPresent(),
+                    () -> lockService.acquire(uniqueLock).isPresent(),
+                    () -> lockService.acquire(uniqueLock).isPresent());
             List<Future<Boolean>> futures = executor.invokeAll(tasks);
             int winners = 0;
             for (Future<Boolean> future : futures) {
