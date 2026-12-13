@@ -74,7 +74,7 @@ public class AshbyJobSource implements JobSource {
                     Boolean.TRUE.equals(node.path("isRemote").asBoolean(false)) ? "REMOTE" : null,
                     null, null, description, url, url, text(node, "id"),
                     null, null, null,
-                    published == null ? null : LocalDateTime.parse(published.replace("Z", "")),
+                    published == null ? null : parseDate(published),
                     null, null));
         }
         return jobs;
@@ -94,6 +94,18 @@ public class AshbyJobSource implements JobSource {
         return out;
     }
 
+    /** Ashby sends ISO offsets (e.g. +00:00) or Z; tolerate both without failing the record. */
+    static LocalDateTime parseDate(String value) {
+        try {
+            return LocalDateTime.parse(value);
+        } catch (Exception ignored) {
+            try {
+                return java.time.OffsetDateTime.parse(value).toLocalDateTime();
+            } catch (Exception invalid) {
+                return null;
+            }
+        }
+    }
     private static String text(JsonNode node, String field) {
         JsonNode value = node.get(field);
         return value == null || value.isNull() ? null : value.asText();

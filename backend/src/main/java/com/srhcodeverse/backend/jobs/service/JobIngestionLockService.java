@@ -43,23 +43,20 @@ public class JobIngestionLockService {
         try {
             Boolean acquired = transactionTemplate.execute(status -> {
                 LocalDateTime now = LocalDateTime.now();
-                JobIngestionLock lock = repository.findForUpdate(lockName).orElse(null);
-                if (lock == null) {
-                    repository.saveAndFlush(JobIngestionLock.builder()
-                            .lockName(lockName).ownerId(owner)
-                            .acquiredAt(now).expiresAt(now.plus(LEASE))
-                            .build());
+                LocalDateTime expiresAt = now.plus(LEASE);
+                // Atomic conditional update: exactly one instance can take an expired or
+                // missing lease, even when several instances race at the same moment.
+                if (repository.takeover(lockName, owner, now, expiresAt) == 1) {
                     return true;
                 }
-                if (lock.getExpiresAt().isBefore(now)) {
-                    // Previous owner crashed: take over the expired lease.
-                    lock.setOwnerId(owner);
-                    lock.setAcquiredAt(now);
-                    lock.setExpiresAt(now.plus(LEASE));
-                    repository.saveAndFlush(lock);
-                    return true;
+                if (repository.existsById(lockName)) {
+                    return false;
                 }
-                return false;
+                repository.saveAndFlush(JobIngestionLock.builder()
+                        .lockName(lockName).ownerId(owner)
+                        .acquiredAt(now).expiresAt(expiresAt)
+                        .build());
+                return true;
             });
             return Boolean.TRUE.equals(acquired) ? Optional.of(owner) : Optional.empty();
         } catch (DataIntegrityViolationException ex) {
@@ -67,7 +64,6 @@ public class JobIngestionLockService {
             return Optional.empty();
         }
     }
-
     public void release(String lockName, String owner) {
         if (owner == null) return;
         transactionTemplate.executeWithoutResult(status ->

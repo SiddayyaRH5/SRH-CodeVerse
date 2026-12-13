@@ -1,0 +1,48 @@
+{
+  "jobs": [
+    {
+      "id": "3763c791-a387-4078-9ca4-00cbfbf9b1a6",
+      "title": "Software Engineer I (Bangalore, India)",
+      "department": "Engineering",
+      "team": "Engineering",
+      "employmentType": "FullTime",
+      "location": "Bengaluru",
+      "secondaryLocations": [],
+      "publishedAt": "2026-08-24T19:35:25.230+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "jobUrl": "https://jobs.ashbyhq.com/aiprise/3763c791-a387-4078-9ca4-00cbfbf9b1a6",
+      "applyUrl": "https://jobs.ashbyhq.com/aiprise/3763c791-a387-4078-9ca4-00cbfbf9b1a6/application",
+      "descriptionHtml": "<p>Sanitized description. 0-2 years of experience.</p>",
+      "descriptionPlain": "Sanitized description. 0-2 years of experience."
+    },
+    {
+      "id": "sanitized-senior-1",
+      "title": "Senior Software Engineer",
+      "employmentType": "FullTime",
+      "location": "San Jose",
+      "isListed": true,
+      "isRemote": false,
+      "jobUrl": "https://jobs.ashbyhq.com/aiprise/sanitized-senior-1",
+      "applyUrl": "https://jobs.ashbyhq.com/aiprise/sanitized-senior-1/application",
+      "descriptionPlain": "Sanitized senior description."
+    },
+    {
+      "id": "sanitized-unlisted-1",
+      "title": "Software Engineer II",
+      "employmentType": "FullTime",
+      "location": "Bengaluru",
+      "isListed": false,
+      "jobUrl": "https://jobs.ashbyhq.com/aiprise/sanitized-unlisted-1",
+      "applyUrl": "https://jobs.ashbyhq.com/aiprise/sanitized-unlisted-1/application",
+      "descriptionPlain": "Sanitized hidden description."
+    },
+    {
+      "id": "sanitized-minimal-1",
+      "title": "React Developer",
+      "isListed": true,
+      "applyUrl": "https://jobs.ashbyhq.com/aiprise/sanitized-minimal-1"
+    }
+  ]
+}

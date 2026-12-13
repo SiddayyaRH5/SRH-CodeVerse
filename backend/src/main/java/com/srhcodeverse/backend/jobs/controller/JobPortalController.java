@@ -55,11 +55,12 @@ public class JobPortalController {
             @RequestParam(required = false) Integer minExperience,
             @RequestParam(required = false) BigDecimal minSalary,
             @RequestParam(required = false) Integer graduationYear,
+            @RequestParam(required = false) String experienceCategory,
             @RequestParam(required = false) String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "12") int size) {
         return jobPostingService.search(q, location, employmentType, workArrangement, minExperience,
-                minSalary, graduationYear, sort, page, size);
+                minSalary, graduationYear, experienceCategory, sort, page, size);
     }
 
     @GetMapping("/jobs/{jobId}")

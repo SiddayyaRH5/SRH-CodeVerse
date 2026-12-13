@@ -68,6 +68,19 @@ function Jobs() {
         aria-label="Job filters"
         className="mb-6 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-4"
       >
+            <select
+              aria-label="Experience category"
+              value={filters.experienceCategory || ""}
+              onChange={(event) => {
+                setPage(0)
+                setFilters((previous) => ({ ...previous, experienceCategory: event.target.value }))
+              }}
+              className="cv-input"
+            >
+              <option value="">All experience levels</option>
+              <option value="FRESHER">Fresher (0-1 years)</option>
+              <option value="JUNIOR">Junior (1-2 years)</option>
+            </select>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1 text-xs font-medium text-[var(--cv-muted)]">
             Search

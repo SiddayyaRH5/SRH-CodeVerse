@@ -67,3 +67,7 @@ CREATE TABLE job_ingestion_locks (
 --   DROP TABLE job_ingestion_locks;
 --   ALTER TABLE job_postings DROP INDEX idx_job_verified;
 --   ALTER TABLE job_postings DROP COLUMN last_verification_result;
+-- Experience category for Fresher/Junior filtering (derived from employer-provided data).
+ALTER TABLE job_postings ADD COLUMN experience_category VARCHAR(32) NULL;
+CREATE INDEX idx_job_experience_category ON job_postings (experience_category);
+-- Rollback: ALTER TABLE job_postings DROP INDEX idx_job_experience_category; ALTER TABLE job_postings DROP COLUMN experience_category;

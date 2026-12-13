@@ -158,6 +158,10 @@ public class JobPosting {
     @Column(name = "experience_level", length = 50)
     private String experienceLevel;
 
+    /** Derived: FRESHER, JUNIOR, EXPERIENCED or EXPERIENCE_NOT_SPECIFIED. */
+    @Column(name = "experience_category", length = 32)
+    private String experienceCategory;
+
     @PrePersist
     void onCreate() {
         if (createdAt == null) createdAt = LocalDateTime.now();

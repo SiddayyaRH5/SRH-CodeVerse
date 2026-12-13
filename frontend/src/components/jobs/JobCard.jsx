@@ -16,6 +16,22 @@ export function humanize(value) {
   return String(value).replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
+/**
+ * Returns the original URL only when it is a well-formed HTTP(S) URL.
+ * Rejects javascript:, data:, file: and malformed values.
+ */
+export function safeHttpUrl(value) {
+  if (typeof value !== "string") return null
+  const trimmed = value.trim()
+  if (!trimmed) return null
+  try {
+    const url = new URL(trimmed)
+    return url.protocol === "http:" || url.protocol === "https:" ? trimmed : null
+  } catch {
+    return null
+  }
+}
+
 function JobCard({ job }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 transition hover:border-violet-400/50 hover:shadow-lg hover:shadow-violet-500/10">
@@ -37,6 +53,9 @@ function JobCard({ job }) {
               {job.title}
             </Link>
           </h3>
+              <span className="mt-1 inline-block rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-300">
+                {categoryLabel(job.experienceCategory)}
+              </span>
           <p className="truncate text-sm text-[var(--cv-muted)]">
             {job.companyName}
             {job.location ? ` · ${job.location}` : ""}
@@ -70,12 +89,31 @@ function JobCard({ job }) {
             ? `Apply by ${new Date(job.applicationDeadline).toLocaleDateString()}`
             : "Open until filled"}
         </span>
-        <Link to={`/jobs/${job.id}`} className="font-semibold text-violet-400 transition hover:text-cyan-400">
-          View job →
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link to={`/jobs/${job.id}`} className="font-semibold text-violet-400 transition hover:text-cyan-400">
+            View job →
+          </Link>
+          {safeHttpUrl(job.applyUrl) && (
+            <a
+              href={safeHttpUrl(job.applyUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white transition hover:bg-violet-500"
+            >
+              Apply ↗
+            </a>
+          )}
+        </div>
       </div>
     </article>
   )
+}
+
+function categoryLabel(value) {
+  if (value === "FRESHER") return "Fresher (0-1 years)"
+  if (value === "JUNIOR") return "Junior (1-2 years)"
+  if (value === "EXPERIENCED") return "Experienced"
+  return "Experience not specified"
 }
 
 export default JobCard

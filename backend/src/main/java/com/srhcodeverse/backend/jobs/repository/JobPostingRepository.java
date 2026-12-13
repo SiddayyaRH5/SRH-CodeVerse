@@ -39,6 +39,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
     @Query("""
             select j from JobPosting j
             where j.status = :status
+              and (:experienceCategory is null or j.experienceCategory = :experienceCategory)
               and (:q = '' or lower(j.title) like lower(concat('%', :q, '%'))
                               or lower(j.companyName) like lower(concat('%', :q, '%'))
                               or lower(coalesce(j.requiredSkills, '')) like lower(concat('%', :q, '%')))
@@ -59,5 +60,6 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
                             @Param("minExperience") Integer minExperience,
                             @Param("minSalary") BigDecimal minSalary,
                             @Param("gradYear") String gradYear,
+                            @Param("experienceCategory") String experienceCategory,
                             Pageable pageable);
 }
