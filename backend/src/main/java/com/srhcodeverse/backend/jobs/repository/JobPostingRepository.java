@@ -11,6 +11,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
@@ -20,6 +22,19 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
     Page<JobPosting> findByStatus(JobStatus status, Pageable pageable);
 
     long countByStatus(JobStatus status);
+
+    boolean existsByDedupeKey(String dedupeKey);
+
+    Optional<JobPosting> findByDedupeKey(String dedupeKey);
+
+    List<JobPosting> findByStatusAndExpiresAtBefore(JobStatus status, LocalDateTime moment);
+
+    long countByDiscoveredAtBetween(LocalDateTime from, LocalDateTime to);
+
+    @Query("select j.sourceName, count(j) from JobPosting j where j.sourceName is not null group by j.sourceName")
+    List<Object[]> countGroupedBySource();
+
+    long countByStatusAndDiscoveredAtBetween(JobStatus status, LocalDateTime from, LocalDateTime to);
 
     @Query("""
             select j from JobPosting j
