@@ -55,6 +55,8 @@ public final class JobDtos {
             String employmentType,
             String workArrangement,
             String experienceRequirement,
+            String experienceCategory,
+            String applyUrl,
             BigDecimal salaryMin,
             BigDecimal salaryMax,
             String currency,

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+    "text": "Associate SDE",
+    "hostedUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+    "applyUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe/apply",
+    "createdAt": 1781107135316,
+    "categories": {
+      "commitment": "Full time",
+      "department": "Engineering",
+      "location": "Bangalore, India",
+      "team": "Engineering",
+      "allLocations": ["Bangalore, India"]
+    },
+    "descriptionPlain": "Sanitized fresher description for the Associate SDE role.",
+    "description": "<div>Sanitized fresher description for the Associate SDE role.</div>"
+  },
+  {
+    "id": "sanitized-senior-2",
+    "text": "Engineering Manager",
+    "hostedUrl": "https://jobs.lever.co/hevodata/sanitized-senior-2",
+    "categories": { "commitment": "Full time", "location": "Bengaluru" },
+    "descriptionPlain": "Sanitized manager description."
+  },
+  {
+    "id": "sanitized-minimal-2",
+    "text": "Web Developer",
+    "hostedUrl": "https://jobs.lever.co/hevodata/sanitized-minimal-2"
+  },
+  {
+    "id": "4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+    "text": "Associate SDE",
+    "hostedUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+    "createdAt": 1781107135316,
+    "categories": { "commitment": "Full time", "location": "Bangalore, India" },
+    "descriptionPlain": "Duplicate record of the same posting."
+  }
+]

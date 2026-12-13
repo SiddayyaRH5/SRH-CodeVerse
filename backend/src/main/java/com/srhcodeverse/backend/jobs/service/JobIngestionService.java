@@ -50,15 +50,20 @@ public class JobIngestionService {
     private final JobIngestionRunRepository runRepository;
     private final ObjectMapper objectMapper;
     private final JobIngestionLockService lockService;
+    private final JobExperienceClassifier experienceClassifier;
+    private final JobLocationEligibility locationEligibility;
 
     public JobIngestionService(List<JobSource> sources, JobPostingRepository jobPostingRepository,
                                JobIngestionRunRepository runRepository, ObjectMapper objectMapper,
-                               JobIngestionLockService lockService) {
+                               JobIngestionLockService lockService, JobExperienceClassifier experienceClassifier,
+                               JobLocationEligibility locationEligibility) {
         this.sources = sources;
         this.jobPostingRepository = jobPostingRepository;
         this.runRepository = runRepository;
         this.objectMapper = objectMapper;
         this.lockService = lockService;
+        this.experienceClassifier = experienceClassifier;
+        this.locationEligibility = locationEligibility;
     }
 
     @Scheduled(cron = "${job.ingestion.cron:0 0 6 * * *}", zone = "Asia/Kolkata")
@@ -95,6 +100,7 @@ public class JobIngestionService {
                 stat.put("source", source.name());
                 int sourcePublished = 0;
                 int sourceDuplicates = 0;
+                int sourceUpdated = 0;
                 int sourceRejected = 0;
                 int sourceDiscovered = 0;
                 try {
@@ -113,7 +119,17 @@ public class JobIngestionService {
                             sourceRejected++;
                             continue;
                         }
-                        if (jobPostingRepository.existsByDedupeKey(dedupeKey)) {
+                        JobLocationEligibility.Result location = locationEligibility.classify(
+                                raw.location(), raw.workArrangement(),
+                                "REMOTE".equalsIgnoreCase(raw.workArrangement()), raw.description());
+                        if (location.outcome() != JobLocationEligibility.Outcome.INDIA_ELIGIBLE) {
+                            sourceRejected++;
+                            log.info("Rejected job from {}: {} ({})", source.name(), location.reason(), location.outcome());
+                            continue;
+                        }
+                        var existingJob = jobPostingRepository.findByDedupeKey(dedupeKey);
+                        if (existingJob.isPresent()) {
+                            if (applyUpdate(existingJob.get(), raw)) sourceUpdated++;
                             sourceDuplicates++;
                             continue;
                         }
@@ -128,6 +144,7 @@ public class JobIngestionService {
                 stat.put("discovered", sourceDiscovered);
                 stat.put("published", sourcePublished);
                 stat.put("duplicates", sourceDuplicates);
+                stat.put("updated", sourceUpdated);
                 stat.put("rejected", sourceRejected);
                 sourceStats.add(stat);
                 discovered += sourceDiscovered;
@@ -216,6 +233,8 @@ public class JobIngestionService {
         job.setLocation(location);
         job.setExperienceRequirement(trimToNull(raw.experienceRequirement()));
         job.setExperienceLevel(trimToNull(raw.experienceRequirement()));
+        job.setExperienceCategory(experienceClassifier.classify(raw.requiredExperienceYears(),
+                raw.experienceRequirement(), raw.description(), raw.employmentType()));
         job.setRequiredExperienceYears(raw.requiredExperienceYears());
         job.setSalaryMin(raw.salaryMin());
         job.setSalaryMax(raw.salaryMax());
@@ -235,6 +254,63 @@ public class JobIngestionService {
         return job;
     }
 
+    /**
+     * Repeated ingestion updates an existing posting in place: the database id and
+     * application relationships survive, null optional fields never erase useful
+     * values, the original employer URL is kept when a new response omits it, and
+     * closed/expired postings are never revived. Returns true when a field changed.
+     */
+    private boolean applyUpdate(JobPosting job, JobSource.DiscoveredJob raw) {
+        if (job.getStatus() != JobStatus.PUBLISHED && job.getStatus() != JobStatus.DRAFT) {
+            return false;
+        }
+        boolean changed = false;
+        if (!blank(raw.title()) && !raw.title().trim().equals(job.getTitle())) {
+            job.setTitle(raw.title().trim()); changed = true;
+        }
+        if (!blank(raw.company()) && !raw.company().trim().equals(job.getCompanyName())) {
+            job.setCompanyName(raw.company().trim()); changed = true;
+        }
+        if (!blank(raw.location()) && !raw.location().trim().equals(job.getLocation())) {
+            job.setLocation(raw.location().trim()); changed = true;
+        }
+        if (!blank(raw.description()) && !raw.description().trim().equals(job.getDescription())) {
+            job.setDescription(raw.description().trim()); changed = true;
+        }
+        EmploymentType employmentType = parseEmploymentType(raw.employmentType());
+        if (employmentType != null && employmentType != job.getEmploymentType()) {
+            job.setEmploymentType(employmentType); changed = true;
+        }
+        WorkArrangement arrangement = resolveWorkArrangement(raw);
+        if (arrangement != null && arrangement != job.getWorkArrangement()) {
+            job.setWorkArrangement(arrangement); changed = true;
+        }
+        if (raw.requiredExperienceYears() != null
+                && !raw.requiredExperienceYears().equals(job.getRequiredExperienceYears())) {
+            job.setRequiredExperienceYears(raw.requiredExperienceYears()); changed = true;
+        }
+        if (!blank(raw.experienceRequirement())
+                && !raw.experienceRequirement().trim().equals(job.getExperienceRequirement())) {
+            job.setExperienceRequirement(raw.experienceRequirement().trim());
+            job.setExperienceLevel(raw.experienceRequirement().trim()); changed = true;
+        }
+        if (raw.salaryMin() != null) job.setSalaryMin(raw.salaryMin());
+        if (raw.salaryMax() != null) job.setSalaryMax(raw.salaryMax());
+        if (!blank(raw.currency())) job.setCurrency(raw.currency().trim().toUpperCase(Locale.ROOT));
+        if (raw.applicationDeadline() != null) job.setApplicationDeadline(raw.applicationDeadline());
+        if (!blank(raw.skills()) && !raw.skills().trim().equals(job.getRequiredSkills())) {
+            job.setRequiredSkills(raw.skills().trim()); changed = true;
+        }
+        if (!blank(raw.sourceUrl()) && !raw.sourceUrl().trim().equals(job.getSourceUrl())) {
+            job.setSourceUrl(raw.sourceUrl().trim()); changed = true;
+        }
+        if (!blank(raw.applyUrl())) job.setCanonicalUrl(canonicalUrl(raw.applyUrl()));
+        job.setExperienceCategory(experienceClassifier.classify(raw.requiredExperienceYears(),
+                raw.experienceRequirement(), raw.description(), raw.employmentType()));
+        job.setLastVerifiedAt(LocalDateTime.now(IST));
+        jobPostingRepository.save(job);
+        return changed;
+    }
     // ---------------------------------------------------------------- dedupe
 
     String dedupeKey(JobSource.DiscoveredJob job) {

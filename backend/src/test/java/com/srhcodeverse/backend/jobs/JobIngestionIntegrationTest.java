@@ -143,7 +143,7 @@ class JobIngestionIntegrationTest {
         stub.jobs.addAll(List.of(
                 job("Java Developer", "Acme", "Bengaluru", "https://jobs.acme.test/1"),
                 job("Spring Boot Developer", "Beta", "Hyderabad", "https://jobs.beta.test/2"),
-                job("React Developer", "Gamma", "Remote", "https://jobs.gamma.test/3")));
+                job("React Developer", "Gamma", "Remote, India", "https://jobs.gamma.test/3")));
         Map<String, Object> summary = ingestionService.runIngestion("MANUAL");
         assertEquals(3, summary.get("published"));
         assertEquals(3, jobPostingRepository.countByStatus(JobStatus.PUBLISHED));
@@ -152,6 +152,8 @@ class JobIngestionIntegrationTest {
         assertNotNull(saved.getExpiresAt());
         assertNotNull(saved.getDiscoveredAt());
         assertEquals("stub", saved.getSourceName());
+        assertEquals("FRESHER", saved.getExperienceCategory(),
+                "A 1-year source requirement must classify as FRESHER");
     }
 
     @Test
@@ -294,6 +296,45 @@ class JobIngestionIntegrationTest {
         assertFalse(body.contains("Hidden Expired Role"));
     }
 
+    @Test
+    void publicSearchFiltersByExperienceCategory() throws Exception {
+        JobPosting fresher = publishedJob("Fresher Java Role", "https://jobs.acme.test/fresher");
+        fresher.setExperienceCategory("FRESHER");
+        jobPostingRepository.save(fresher);
+        JobPosting junior = publishedJob("Junior Java Role", "https://jobs.acme.test/junior");
+        junior.setExperienceCategory("JUNIOR");
+        jobPostingRepository.save(junior);
+
+        String body = mockMvc.perform(get("/api/jobs").param("experienceCategory", "FRESHER")
+                        .header("Authorization", studentToken))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertTrue(body.contains("Fresher Java Role"));
+        assertFalse(body.contains("Junior Java Role"));
+    }
+    @Test
+    void repeatedIngestionUpdatesTheExistingRecordInPlace() {
+        stub.jobs.add(job("Java Developer", "Acme", "Bengaluru", "https://jobs.acme.test/update"));
+        ingestionService.runIngestion("MANUAL");
+        Long id = jobPostingRepository.findAll().get(0).getId();
+        String originalUrl = jobPostingRepository.findById(id).orElseThrow().getSourceUrl();
+
+        stub.jobs.clear();
+        stub.jobs.add(new JobSource.DiscoveredJob("Java Developer", "Acme", "Bengaluru", "FULL_TIME", "REMOTE",
+                "3 years", 3, "Updated description", "https://jobs.acme.test/update", null, "ext-1",
+                null, null, "INR", null, null, "Java,Spring"));
+        Map<String, Object> second = ingestionService.runIngestion("MANUAL");
+
+        assertEquals(0, second.get("published"));
+        assertEquals(1, second.get("duplicates"));
+        assertEquals(1, jobPostingRepository.count());
+        JobPosting updated = jobPostingRepository.findById(id).orElseThrow();
+        assertEquals("Updated description", updated.getDescription());
+        assertEquals(3, updated.getRequiredExperienceYears());
+        assertEquals("EXPERIENCED", updated.getExperienceCategory());
+        assertEquals(WorkArrangement.REMOTE, updated.getWorkArrangement());
+        assertEquals(originalUrl, updated.getSourceUrl(), "A null source URL must not erase the original");
+    }
     private JobPosting publishedJob(String title, String url) {
         return JobPosting.builder()
                 .title(title).companyName("Acme").description("Description")

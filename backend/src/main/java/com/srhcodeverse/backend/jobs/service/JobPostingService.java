@@ -79,6 +79,7 @@ public class JobPostingService {
     public JobDtos.PageResponse<JobDtos.JobSummary> search(String q, String location, String employmentType,
                                                           String workArrangement, Integer minExperience,
                                                           BigDecimal minSalary, Integer graduationYear,
+                                                          String experienceCategory,
                                                           String sort, int page, int size) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 50);
@@ -96,6 +97,7 @@ public class JobPostingService {
                 minExperience,
                 minSalary,
                 graduationYear == null ? "" : String.valueOf(graduationYear),
+                categoryFilter(experienceCategory),
                 pageable);
 
         return JobDtos.PageResponse.of(result.map(this::toSummary));
@@ -130,7 +132,9 @@ public class JobPostingService {
                 job.getId(), job.getTitle(), job.getCompanyName(), job.getCompanyLogoUrl(), job.getLocation(),
                 job.getEmploymentType() == null ? null : job.getEmploymentType().name(),
                 job.getWorkArrangement() == null ? null : job.getWorkArrangement().name(),
-                job.getExperienceRequirement(), job.getSalaryMin(), job.getSalaryMax(), job.getCurrency(),
+                job.getExperienceRequirement(), job.getExperienceCategory(),
+                job.getSourceUrl(),
+                job.getSalaryMin(), job.getSalaryMax(), job.getCurrency(),
                 splitCsv(job.getRequiredSkills()), job.getApplicationDeadline(),
                 job.getPublishedAt() != null ? job.getPublishedAt() : job.getCreatedAt(),
                 job.getStatus() == null ? null : job.getStatus().name());
@@ -223,6 +227,13 @@ public class JobPostingService {
 
     private static String normalize(String value) {
         return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static String categoryFilter(String value) {
+        if (value == null || value.isBlank()) return null;
+        String normalized = value.trim().toUpperCase(Locale.ROOT);
+        return java.util.Set.of("FRESHER", "JUNIOR", "EXPERIENCED", "EXPERIENCE_NOT_SPECIFIED")
+                .contains(normalized) ? normalized : null;
     }
 
     private static <E extends Enum<E>> E parseEnum(Class<E> type, String value) {
