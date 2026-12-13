@@ -62,6 +62,7 @@ import CareerProfile from "../pages/jobs/CareerProfile"
 import AdminJobs from "../pages/admin/jobs/AdminJobs"
 import AdminJobForm from "../pages/admin/jobs/AdminJobForm"
 import AdminApplications from "../pages/admin/jobs/AdminApplications"
+import AdminJobIngestion from "../pages/admin/jobs/AdminJobIngestion"
 
 // Enterprise routes removed.
 function AppRoutes() {
@@ -95,6 +96,7 @@ function AppRoutes() {
         <Route path="/admin/jobs/new" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobForm /></ProtectedRoute>} />
         <Route path="/admin/jobs/:jobId/edit" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobForm /></ProtectedRoute>} />
         <Route path="/admin/jobs/:jobId/applications" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminApplications /></ProtectedRoute>} />
+        <Route path="/admin/jobs/ingestion" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobIngestion /></ProtectedRoute>} />
         {/* Workspace portal routes removed. */}
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:slug" element={<CourseDetail />} />

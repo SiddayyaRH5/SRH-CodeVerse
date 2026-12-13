@@ -124,6 +124,40 @@ public class JobPosting {
     @Column(name = "published_at")
     private LocalDateTime publishedAt;
 
+    // ---- Automated discovery metadata (additive; see schema/job-ingestion.sql) ----
+
+    @Column(name = "source_name", length = 120)
+    private String sourceName;
+
+    @Column(name = "source_url", length = 1000)
+    private String sourceUrl;
+
+    @Column(name = "external_id", length = 200)
+    private String externalId;
+
+    @Column(name = "canonical_url", length = 1000)
+    private String canonicalUrl;
+
+    /** SHA-256 of the normalized company, title, location and canonical URL. */
+    @Column(name = "dedupe_key", length = 64, unique = true)
+    private String dedupeKey;
+
+    @Column(name = "discovered_at")
+    private LocalDateTime discoveredAt;
+
+    @Column(name = "last_verified_at")
+    private LocalDateTime lastVerifiedAt;
+
+    /** OPEN, CLOSED, UNKNOWN or UNAVAILABLE from the last source check. */
+    @Column(name = "last_verification_result", length = 20)
+    private String lastVerificationResult;
+
+    @Column(name = "expires_at")
+    private LocalDateTime expiresAt;
+
+    @Column(name = "experience_level", length = 50)
+    private String experienceLevel;
+
     @PrePersist
     void onCreate() {
         if (createdAt == null) createdAt = LocalDateTime.now();
