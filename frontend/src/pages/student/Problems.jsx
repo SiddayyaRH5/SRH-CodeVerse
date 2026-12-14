@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { getProblems } from "../../api/problemApi"
 import DifficultyBadge from "../../components/common/DifficultyBadge"
@@ -7,6 +7,7 @@ import CustomSelect from "../../components/common/CustomSelect"
 import { Search } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { isBookmarked, toggleBookmark } from "../../utils/srhStudy"
+import { useToast } from "../../context/ToastContext"
 
 const difficulties = ["EASY", "MEDIUM", "HARD"]
 
@@ -40,6 +41,8 @@ function Problems() {
   const [statusFilter, setStatusFilter] = useState("ALL")
   const [topicFilter, setTopicFilter] = useState("ALL")
   const [searchQuery, setSearchQuery] = useState("")
+  const [searchSuggestions, setSearchSuggestions] = useState([])
+  const [isSearching, setIsSearching] = useState(false)
   const { user } = useAuth()
 
   useEffect(() => {
@@ -71,6 +74,43 @@ function Problems() {
   useEffect(() => {
     setDifficultyFilter(difficultyFromUrl)
   }, [difficultyFromUrl])
+
+  useEffect(() => {
+    // Debounced search for suggestions
+    const timeoutId = setTimeout(async () => {
+      if (searchQuery.trim().length < 2) {
+        setSearchSuggestions([])
+        setIsSearching(false)
+        return
+      }
+      setIsSearching(true)
+      try {
+        const res = await getProblems()
+        const data = res.data
+        const problems = Array.isArray(data) ? data : []
+        const query = searchQuery.trim().toLowerCase()
+        const suggestions = problems
+          .filter(
+            (p) =>
+              String(p.title || "").toLowerCase().includes(query) ||
+              String(p.topic || "").toLowerCase().includes(query) ||
+              String(p.problemNumber).includes(searchQuery)
+          )
+          .slice(0, 5)
+          .map((p) => ({
+            label: p.title || `Problem #${p.problemNumber}`,
+            value: p.id,
+            difficulty: p.difficulty,
+          }))
+        setSearchSuggestions(suggestions)
+      } catch (err) {
+        setSearchSuggestions([])
+      } finally {
+        setIsSearching(false)
+      }
+    }, 300)
+    return () => clearTimeout(timeoutId)
+  }, [searchQuery, problems])
 
   const topics = useMemo(
     () => [
@@ -318,6 +358,29 @@ function Problems() {
             className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] py-3 pl-11 pr-4 text-sm text-[var(--color-text-primary)] outline-none transition placeholder:text-[var(--color-text-secondary)] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
           />
         </div>
+
+        {isSearching && searchSuggestions.length > 0 && (
+          <div
+            className="mt-2 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3 max-h-40 overflow-y-auto text-sm"
+          >
+            {searchSuggestions.map((s) => (
+              <div
+                key={s.value}
+                onClick={() => {
+                  setSearchQuery(s.label)
+                  setSearchSuggestions([])
+                  setIsSearching(false)
+                }}
+                className="cursor-pointer px-3 py-2 rounded hover:bg-violet-500/20 transition"
+              >
+                <span className="font-medium">{s.label}</span>
+                {s.difficulty && (
+                  <DifficultyBadge difficulty={s.difficulty} />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="mt-5">
           <p className="mb-2.5 text-sm font-semibold text-[var(--color-text-secondary)]">

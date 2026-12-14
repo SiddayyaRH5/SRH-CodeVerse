@@ -57,11 +57,25 @@ function CareerProfile() {
 
   const set = (name, value) => setForm((previous) => ({ ...previous, [name]: value }))
 
-  const handleSubmit = async (event) => {
+  const isFormComplete = (form) => {
+  const nonEmptyFields = Object.entries(form).filter(
+    ([, value]) => value != null && value.toString().trim() !== ""
+  )
+  return nonEmptyFields.length > 0
+}
+
+const handleSubmit = async (event) => {
     event.preventDefault()
     setSaving(true)
     setError("")
     setMessage("")
+
+    if (!isFormComplete(form)) {
+      setError("Please fill in at least one field before saving.")
+      setSaving(false)
+      return
+    }
+
     try {
       const payload = {
         ...form,

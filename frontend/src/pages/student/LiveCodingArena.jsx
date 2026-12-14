@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import CodeEditor from "../../components/editor/CodeEditor"
 import { getProblemDetail, getProblems, runCode, submitCode } from "../../api/problemApi"
 import { getMySubmissions } from "../../api/submissionApi"
+import { useToast } from "../../context/ToastContext"
 
 const START_SECONDS = 45 * 60
 const LANGUAGES = [
@@ -39,6 +40,13 @@ const SUBMISSION_LANGUAGE_LABELS = {
   java: "Java 21",
   python: "Python 3.12",
   javascript: "JavaScript (Node.js 22)",
+  c: "C",
+  cpp: "C++",
+  csharp: "C#",
+  go: "Go",
+  kotlin: "Kotlin",
+  typescript: "TypeScript",
+  sql: "SQL",
 }
 
 function formatSubmissionDate(value) {
@@ -272,7 +280,17 @@ export default function LiveCodingArena() {
     [seconds]
   )
 
-  const run = async (isSubmit = false) => {
+const showSubmissionToast = (status) => {
+  const toastMap = {
+    PASSED: { message: "Submission successful! All test cases pass.", type: "success" },
+    FAILED: { message: "Some test cases failed. Keep trying!", type: "error" },
+    ERROR: { message: "Submission error. Check the details above.", type: "error" },
+  }
+  const toast = toastMap[status] || { message: "Submission received.", type: "info" }
+  useToast()?.showToast(toast.message, toast.type)
+}
+
+const run = async (isSubmit = false) => {
     if (!problem || busy) return
     if (!started) setStarted(true)
     setBusy(true)
@@ -282,10 +300,12 @@ export default function LiveCodingArena() {
       setResult(res.data)
       if (isSubmit) {
         setSubmitted(res.data.status === "PASSED")
+        showSubmissionToast(res.data.status)
         await loadSubmissions()
       }
     } catch (err) {
       setResult({ status: "ERROR", compileError: err.response?.data?.message || "Request failed" })
+      useToast()?.showToast("Submission failed. Please try again.", "error")
     } finally {
       setBusy(false)
     }
