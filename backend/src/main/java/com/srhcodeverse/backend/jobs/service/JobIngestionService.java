@@ -27,7 +27,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
+import java.util.Optional;
 
 /**
  * Daily job discovery and ingestion.
@@ -50,24 +50,43 @@ public class JobIngestionService {
     private final JobIngestionRunRepository runRepository;
     private final ObjectMapper objectMapper;
     private final JobIngestionLockService lockService;
+    private final JobIngestionWriteService writeService;
+    private final IngestionLeaseHeartbeat heartbeat;
+    private final DatabaseClock databaseClock;
     private final JobExperienceClassifier experienceClassifier;
     private final JobLocationEligibility locationEligibility;
+    private final JobIngestionSchemaGuard schemaGuard;
+    private final boolean ingestionEnabled;
 
     public JobIngestionService(List<JobSource> sources, JobPostingRepository jobPostingRepository,
                                JobIngestionRunRepository runRepository, ObjectMapper objectMapper,
-                               JobIngestionLockService lockService, JobExperienceClassifier experienceClassifier,
-                               JobLocationEligibility locationEligibility) {
+                               DatabaseClock databaseClock,
+                               JobIngestionLockService lockService, JobIngestionWriteService writeService,
+                               IngestionLeaseHeartbeat heartbeat,
+                               JobExperienceClassifier experienceClassifier,
+                               JobLocationEligibility locationEligibility,
+                               JobIngestionSchemaGuard schemaGuard,
+                               @org.springframework.beans.factory.annotation.Value("${job.ingestion.enabled:false}") boolean ingestionEnabled) {
         this.sources = sources;
         this.jobPostingRepository = jobPostingRepository;
         this.runRepository = runRepository;
         this.objectMapper = objectMapper;
         this.lockService = lockService;
+        this.writeService = writeService;
+        this.heartbeat = heartbeat;
+        this.databaseClock = databaseClock;
         this.experienceClassifier = experienceClassifier;
         this.locationEligibility = locationEligibility;
+        this.schemaGuard = schemaGuard;
+        this.ingestionEnabled = ingestionEnabled;
     }
 
     @Scheduled(cron = "${job.ingestion.cron:0 0 6 * * *}", zone = "Asia/Kolkata")
     public void scheduledRun() {
+        if (!ingestionEnabled) {
+            log.info("Scheduled job ingestion skipped: job.ingestion.enabled is false");
+            return;
+        }
         try {
             runIngestion("SCHEDULED");
         } catch (Exception ex) {
@@ -76,18 +95,28 @@ public class JobIngestionService {
     }
 
     public Map<String, Object> runIngestion(String triggerType) {
-        java.util.Optional<String> lockOwner = lockService.acquire(JobIngestionLockService.INGESTION_LOCK);
-        if (lockOwner.isEmpty()) {
+        if (!ingestionEnabled) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Job ingestion is disabled (job.ingestion.enabled=false)");
+        }
+        schemaGuard.assertDedupeKeyUniqueIndexPresent();
+        Optional<String> acquired = lockService.acquire(JobIngestionLockService.INGESTION_LOCK);
+        if (acquired.isEmpty()) {
             log.warn("Job ingestion skipped: the distributed ingestion lock is held by another instance");
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A job ingestion run is already in progress");
         }
-        JobIngestionRun run = runRepository.save(JobIngestionRun.builder()
-                .runId(UUID.randomUUID().toString())
-                .triggerType(triggerType)
-                .status("RUNNING")
-                .startedAt(LocalDateTime.now(IST))
-                .build());
+        String owner = acquired.get();
+
+        JobIngestionRun run = null;
+        Throwable primaryFailure = null;
         try {
+            // L3: renew the lease on its own thread for the whole run. The ingestion
+            // thread performs provider I/O and short guarded writes only.
+            heartbeat.start(owner);
+
+            // Protected write transaction #1: verify ownership + lease, insert RUNNING row.
+            run = writeService.startRun(owner, triggerType);
+
             int published = 0;
             int duplicates = 0;
             int rejected = 0;
@@ -96,6 +125,8 @@ public class JobIngestionService {
 
             for (JobSource source : sources) {
                 if (published >= MAX_NEW_JOBS) break;
+                // Abort before doing any more work if the lease was already lost.
+                heartbeat.assertOwner();
                 Map<String, Object> stat = new LinkedHashMap<>();
                 stat.put("source", source.name());
                 int sourcePublished = 0;
@@ -104,10 +135,12 @@ public class JobIngestionService {
                 int sourceRejected = 0;
                 int sourceDiscovered = 0;
                 try {
+                    // Provider HTTP happens outside every database transaction.
                     List<JobSource.DiscoveredJob> fetched = fetchWithRetry(source, MAX_NEW_JOBS - published);
                     sourceDiscovered = fetched.size();
                     for (JobSource.DiscoveredJob raw : fetched) {
                         if (published >= MAX_NEW_JOBS) break;
+                        heartbeat.assertOwner();
                         String invalidReason = validationError(raw);
                         if (invalidReason != null) {
                             sourceRejected++;
@@ -127,16 +160,26 @@ public class JobIngestionService {
                             log.info("Rejected job from {}: {} ({})", source.name(), location.reason(), location.outcome());
                             continue;
                         }
-                        var existingJob = jobPostingRepository.findByDedupeKey(dedupeKey);
-                        if (existingJob.isPresent()) {
-                            if (applyUpdate(existingJob.get(), raw)) sourceUpdated++;
-                            sourceDuplicates++;
-                            continue;
+                        // Protected write transaction: ownership + dedupe check + insert/update.
+                        JobIngestionWriteService.JobWriteResult result = writeService.persistJob(
+                                owner, dedupeKey,
+                                () -> toPosting(source, raw, dedupeKey),
+                                existing -> applyUpdateFields(existing, raw));
+                        switch (result.outcome()) {
+                            case INSERTED -> {
+                                sourcePublished++;
+                                published++;
+                            }
+                            case DUPLICATE -> {
+                                sourceDuplicates++;
+                                if (result.changed()) sourceUpdated++;
+                            }
                         }
-                        jobPostingRepository.save(toPosting(source, raw, dedupeKey));
-                        sourcePublished++;
-                        published++;
                     }
+                } catch (JobIngestionOwnershipException ownershipLost) {
+                    // Ownership loss is not a source failure: never swallow it and
+                    // never record it as a per-source error that lets the run continue.
+                    throw ownershipLost;
                 } catch (Exception ex) {
                     stat.put("error", ex.getMessage());
                     log.warn("Job source {} failed: {}", source.name(), ex.getMessage());
@@ -153,25 +196,58 @@ public class JobIngestionService {
             }
 
             boolean anyError = sourceStats.stream().anyMatch(stat -> stat.containsKey("error"));
-            run.setDiscovered(discovered);
-            run.setPublished(published);
-            run.setDuplicates(duplicates);
-            run.setRejected(rejected);
-            run.setStatus(anyError ? "PARTIAL" : "SUCCESS");
-            run.setFinishedAt(LocalDateTime.now(IST));
-            run.setSourceStatsJson(objectMapper.writeValueAsString(sourceStats));
-            runRepository.save(run);
+            String sourceStatsJson = objectMapper.writeValueAsString(sourceStats);
+            JobIngestionWriteService.RunCompletion completion = new JobIngestionWriteService.RunCompletion(
+                    anyError ? "PARTIAL" : "SUCCESS", discovered, published, duplicates, rejected, sourceStatsJson);
+            // Protected write transaction: ownership re-checked before finalization.
+            JobIngestionRun finished = writeService.completeRun(owner, run.getId(), completion);
             log.info("Job ingestion finished: trigger={}, status={}, discovered={}, published={}, duplicates={}, rejected={}",
-                    triggerType, run.getStatus(), discovered, published, duplicates, rejected);
-            return summary(run);
+                    triggerType, finished.getStatus(), discovered, published, duplicates, rejected);
+            return summary(finished);
         } catch (Exception ex) {
-            run.setStatus("FAILED");
-            run.setErrorMessage(ex.getMessage());
-            run.setFinishedAt(LocalDateTime.now(IST));
-            runRepository.save(run);
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Job ingestion failed");
+            primaryFailure = ex;
+            // Failure finalization is itself ownership-guarded. Skip it entirely if
+            // the lease is known to be lost, and never let a secondary write failure
+            // mask the primary failure.
+            if (run != null && run.getId() != null && !heartbeat.isOwnershipLost()
+                    && !(ex instanceof JobIngestionOwnershipException)) {
+                try {
+                    writeService.failRun(owner, run.getId(), ex.getMessage());
+                } catch (Exception failureWrite) {
+                    log.warn("Could not persist FAILED status for run {}: {}",
+                            run.getRunId(), failureWrite.getMessage());
+                }
+            }
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Job ingestion failed", ex);
         } finally {
-            lockService.release(JobIngestionLockService.INGESTION_LOCK, lockOwner.get());
+            // close() waits for an in-flight renewal, so a late renewal can never
+            // resurrect the lease after the run has released it. A failure while
+            // closing the heartbeat must NEVER prevent the owner-conditional release.
+            Throwable closeFailure = null;
+            try {
+                heartbeat.close();
+            } catch (RuntimeException failure) {
+                closeFailure = failure;
+                log.warn("Heartbeat shutdown failed for ingestion owner {}: {}", owner, failure.getMessage());
+            }
+
+            try {
+                lockService.release(JobIngestionLockService.INGESTION_LOCK, owner);
+            } catch (RuntimeException releaseFailure) {
+                if (primaryFailure != null) {
+                    // L1: a cleanup failure is suppressed and never masks the primary.
+                    primaryFailure.addSuppressed(releaseFailure);
+                } else {
+                    log.warn("Ingestion lock release failed after a successful run: {}",
+                            releaseFailure.getMessage());
+                }
+            }
+
+            // Only attach a close failure when there is a primary failure to protect;
+            // otherwise a successful run is not failed by cleanup.
+            if (primaryFailure != null && closeFailure != null) {
+                primaryFailure.addSuppressed(closeFailure);
+            }
         }
     }
 
@@ -259,8 +335,12 @@ public class JobIngestionService {
      * application relationships survive, null optional fields never erase useful
      * values, the original employer URL is kept when a new response omits it, and
      * closed/expired postings are never revived. Returns true when a field changed.
+     *
+     * <p>This method only mutates the entity. The caller ({@link JobIngestionWriteService})
+     * owns the transaction and performs the save, so ownership validation and the
+     * update commit atomically.</p>
      */
-    private boolean applyUpdate(JobPosting job, JobSource.DiscoveredJob raw) {
+    private boolean applyUpdateFields(JobPosting job, JobSource.DiscoveredJob raw) {
         if (job.getStatus() != JobStatus.PUBLISHED && job.getStatus() != JobStatus.DRAFT) {
             return false;
         }
@@ -308,7 +388,6 @@ public class JobIngestionService {
         job.setExperienceCategory(experienceClassifier.classify(raw.requiredExperienceYears(),
                 raw.experienceRequirement(), raw.description(), raw.employmentType()));
         job.setLastVerifiedAt(LocalDateTime.now(IST));
-        jobPostingRepository.save(job);
         return changed;
     }
     // ---------------------------------------------------------------- dedupe
