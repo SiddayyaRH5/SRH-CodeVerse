@@ -46,7 +46,14 @@ function Profile() {
           <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-border)] pt-5 text-sm sm:grid-cols-2">
             <div>
               <p className="text-[var(--color-text-secondary)]">Email</p>
-              <p>{profile.email}</p>
+              <a
+                href={`mailto:${profile.email}`}
+                className="text-[var(--color-forge-500)] hover underline text-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {profile.email}
+              </a>
             </div>
             <div>
               <p className="text-[var(--color-text-secondary)]">Joined</p>

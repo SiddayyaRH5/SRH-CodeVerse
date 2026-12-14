@@ -43,6 +43,7 @@ function MySubmissions() {
   const [error, setError] = useState("")
   const [search, setSearch] = useState("")
   const [statusFilter, setStatusFilter] = useState("ALL")
+  const { user } = useAuth()
 
   const loadSubmissions = useCallback(async () => {
     setLoading(true)
@@ -75,10 +76,15 @@ function MySubmissions() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [user?.username])
 
   useEffect(() => {
     loadSubmissions()
+    // Refresh submissions every 30 seconds to pick up new submissions
+    const interval = setInterval(() => {
+      loadSubmissions()
+    }, 30000)
+    return () => clearInterval(interval)
   }, [loadSubmissions])
 
   const filteredSubmissions = useMemo(() => {
