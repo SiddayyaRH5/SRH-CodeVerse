@@ -32,7 +32,6 @@ import java.util.Map;
 @Service
 public class SuperAdminBootstrapService {
 
-    public static final String TARGET_EMAIL = "siddusrh@gmail.com";
     private static final String REGISTRATION_PURPOSE = "REGISTRATION";
     private static final int MIN_SECRET_LENGTH = 16;
 
@@ -47,6 +46,9 @@ public class SuperAdminBootstrapService {
 
     @Value("${bootstrap.super-admin.secret:}")
     private String configuredSecret;
+
+    @Value("${bootstrap.super-admin.target-email:}")
+    private String configuredTargetEmail;
 
     public SuperAdminBootstrapService(UserRepository userRepository, RoleRepository roleRepository,
                                       OtpChallengeRepository otpChallengeRepository,
@@ -64,13 +66,14 @@ public class SuperAdminBootstrapService {
         if (!enabled) {
             throw new IllegalStateException("Super-admin bootstrap is disabled");
         }
+        String targetEmail = normalizeTargetEmail();
         if (!secretMatches(providedSecret)) {
             throw new IllegalArgumentException("Invalid bootstrap authorization");
         }
 
         Role superAdminRole = roleRepository.findByName("SUPER_ADMIN")
                 .orElseThrow(() -> new IllegalStateException("SUPER_ADMIN role is not seeded"));
-        User candidate = userRepository.findByEmailIgnoreCase(TARGET_EMAIL)
+        User candidate = userRepository.findByEmailIgnoreCase(targetEmail)
                 .orElseThrow(() -> new IllegalArgumentException("No account exists for the bootstrap email"));
 
         // Serialize concurrent bootstrap attempts on the candidate row.
@@ -118,5 +121,21 @@ public class SuperAdminBootstrapService {
         }
         return MessageDigest.isEqual(provided.getBytes(StandardCharsets.UTF_8),
                 configuredSecret.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private String normalizeTargetEmail() {
+        if (configuredTargetEmail == null || configuredTargetEmail.isBlank()) {
+            throw new IllegalStateException("Super-admin bootstrap target email is not configured");
+        }
+        String normalized = configuredTargetEmail.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!normalized.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new IllegalStateException("Super-admin bootstrap target email is invalid");
+        }
+        return normalized;
+    }
+
+    /** Exposed for tests and controlled configuration checks only; never logged. */
+    String configuredTargetEmailForTest() {
+        return normalizeTargetEmail();
     }
 }

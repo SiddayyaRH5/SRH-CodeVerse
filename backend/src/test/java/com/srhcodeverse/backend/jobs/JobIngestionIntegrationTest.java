@@ -58,6 +58,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.security.oauth2.client.registration.github.client-secret=test-github-secret",
         "otp.enabled=true",
         "otp.hmac-secret=jobs-ingestion-hmac-secret-at-least-32b",
+        "job.ingestion.enabled=true",
         "job.ingestion.feed-urls="
 })
 class JobIngestionIntegrationTest {
@@ -256,15 +257,29 @@ class JobIngestionIntegrationTest {
 
     @Test
     void adminEndpointsAreProtected() throws Exception {
+        String orgAdminToken = tokenFor("ORG_ADMIN");
+        String superAdminToken = tokenFor("SUPER_ADMIN");
+
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", studentToken))
                 .andExpect(status().isForbidden());
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", trainerToken))
                 .andExpect(status().isForbidden());
         mockMvc.perform(post("/api/admin/jobs/ingestion/run").header("Authorization", studentToken))
                 .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/admin/jobs/ingestion/expire").header("Authorization", studentToken))
+                .andExpect(status().isForbidden());
         mockMvc.perform(get("/api/admin/jobs/ingestion/status"))
                 .andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/api/admin/jobs/ingestion/run"))
+                .andExpect(status().isUnauthorized());
+
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", adminToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", orgAdminToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", superAdminToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/admin/jobs/ingestion/expire").header("Authorization", adminToken))
                 .andExpect(status().isOk());
     }
 

@@ -42,12 +42,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "otp.enabled=true",
         "otp.hmac-secret=super-admin-bootstrap-hmac-secret-32b",
         "bootstrap.super-admin.enabled=true",
+        "bootstrap.super-admin.target-email=owner-bootstrap@example.test",
         "bootstrap.super-admin.secret=test-bootstrap-secret-123456"
 })
 class SuperAdminBootstrapIntegrationTest {
 
     private static final String SECRET = "test-bootstrap-secret-123456";
     private static final String PASSWORD = "SecretPass1";
+    private static final String TARGET_EMAIL = "owner-bootstrap@example.test";
 
     @Autowired private SuperAdminBootstrapService service;
     @Autowired private UserRepository userRepository;
@@ -75,7 +77,7 @@ class SuperAdminBootstrapIntegrationTest {
         }
         target = userRepository.save(User.builder()
                 .username("owner_" + UUID.randomUUID().toString().substring(0, 8))
-                .email(SuperAdminBootstrapService.TARGET_EMAIL)
+                .email(TARGET_EMAIL)
                 .passwordHash(passwordEncoder.encode(PASSWORD))
                 .role(roleRepository.findByName("STUDENT").orElseThrow())
                 .build());
@@ -92,7 +94,7 @@ class SuperAdminBootstrapIntegrationTest {
         assertEquals("SUPER_ADMIN", promoted.getRole().getName());
         assertEquals(hashBefore, promoted.getPasswordHash());
         assertTrue(passwordEncoder.matches(PASSWORD, promoted.getPasswordHash()));
-        assertEquals(SuperAdminBootstrapService.TARGET_EMAIL, promoted.getEmail());
+        assertEquals(TARGET_EMAIL, promoted.getEmail());
         assertEquals(target.getUsername(), promoted.getUsername());
         assertEquals("SUPER_ADMIN", result.get("role"));
         assertEquals(1, auditRepository.findByActionOrderByCreatedAtDesc("SUPER_ADMIN_BOOTSTRAP_COMPLETED").size());
@@ -145,7 +147,7 @@ class SuperAdminBootstrapIntegrationTest {
         service.bootstrap(SECRET);
 
         String body = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"identifier\":\"" + SuperAdminBootstrapService.TARGET_EMAIL
+                        .content("{\"identifier\":\"" + TARGET_EMAIL
                                 + "\",\"password\":\"" + PASSWORD + "\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.role").value("SUPER_ADMIN"))
