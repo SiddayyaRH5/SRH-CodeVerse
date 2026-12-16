@@ -1644,3 +1644,86 @@
     height: 70px !important;
   }
 }
+
+
+/* Premium footer logo: rounded frame, soft neon edge and gentle motion. */
+.cv-footer-main .cv-footer-brand {
+  position: relative !important;
+  isolation: isolate;
+  padding: 6px !important;
+  margin: 0 0 14px !important;
+  border: 1px solid rgba(139, 92, 246, .34) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, .16),
+    rgba(6, 182, 212, .10) 55%,
+    rgba(15, 23, 42, .55)
+  ) !important;
+  box-shadow:
+    0 8px 24px rgba(2, 6, 23, .22),
+    0 0 0 1px rgba(255, 255, 255, .035) inset,
+    0 0 22px rgba(99, 102, 241, .12) !important;
+  animation: cv-footer-logo-float 5s ease-in-out infinite;
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    box-shadow .28s ease,
+    background .28s ease !important;
+}
+
+.cv-footer-main .cv-footer-brand::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, rgba(103, 232, 249, .22), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.cv-footer-main .cv-footer-brand:hover {
+  transform: translateY(-4px) scale(1.015) !important;
+  border-color: rgba(103, 232, 249, .62) !important;
+  box-shadow:
+    0 12px 30px rgba(2, 6, 23, .3),
+    0 0 24px rgba(34, 211, 238, .2),
+    0 0 28px rgba(139, 92, 246, .16) !important;
+  filter: none !important;
+}
+
+.cv-footer-main .cv-footer-brand:hover::after {
+  opacity: 1;
+}
+
+.cv-footer-main .cv-footer-logo {
+  position: relative;
+  border-radius: 12px !important;
+  overflow: hidden;
+  clip-path: inset(0 round 12px);
+  transition: filter .28s ease, transform .28s ease !important;
+}
+
+.cv-footer-main .cv-footer-brand:hover .cv-footer-logo {
+  filter: saturate(1.12) brightness(1.06) !important;
+  transform: scale(1.015);
+}
+
+@keyframes cv-footer-logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-footer-main .cv-footer-brand {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cv-footer-main .cv-footer-brand::after,
+  .cv-footer-main .cv-footer-logo {
+    transition: none !important;
+  }
+}
