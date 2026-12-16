@@ -1598,3 +1598,49 @@
     transition: none !important;
   }
 }
+
+
+/* Footer logo cleanup: remove the pale empty badge and let the logo breathe. */
+.cv-footer-main .cv-footer-brand {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  line-height: 0 !important;
+}
+
+.cv-footer-main .cv-footer-brand:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: none !important;
+}
+
+.cv-footer-main .cv-footer-logo {
+  display: block !important;
+  width: min(220px, 100%) !important;
+  max-width: 100% !important;
+  height: 82px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 560px) {
+  .cv-footer-main .cv-footer-logo {
+    width: min(190px, 100%) !important;
+    height: 70px !important;
+  }
+}
