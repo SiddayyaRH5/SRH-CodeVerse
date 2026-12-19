@@ -14,7 +14,7 @@ function NotFound() {
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
 
       <div className="relative z-10 w-full max-w-xl text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-emerald-600 to-lime-400 font-black text-white shadow-lg">
           {"</>"}
         </span>
 
@@ -51,7 +51,7 @@ function NotFound() {
                   className="flex items-center justify-between rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)] px-4 py-3 text-sm font-semibold transition hover:bg-[var(--cv-surface-2)]"
                 >
                   {label}
-                  <span aria-hidden="true" className="text-violet-500">
+                  <span aria-hidden="true" className="text-emerald-500">
                     →
                   </span>
                 </Link>

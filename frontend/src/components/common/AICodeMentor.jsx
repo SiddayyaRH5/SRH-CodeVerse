@@ -125,7 +125,7 @@ export default function AICodeMentor({ code, problem, result, language = "java",
             size={18}
             strokeWidth={2}
             aria-hidden="true"
-            className={`text-violet-500 transition-transform${open ? " rotate-180" : ""}`}
+            className={`text-emerald-500 transition-transform${open ? " rotate-180" : ""}`}
           />
         </button>
         {open && (

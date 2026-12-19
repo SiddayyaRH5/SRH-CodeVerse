@@ -18,7 +18,7 @@ const DEADLINE_BADGE = {
 }
 
 const SUBMISSION_STATUS = {
-  SUBMITTED: "bg-cyan-400/15 text-cyan-300",
+  SUBMITTED: "bg-lime-400/15 text-lime-300",
   UNDER_REVIEW: "bg-amber-400/15 text-amber-300",
   GRADED: "bg-emerald-400/15 text-emerald-300",
   RESUBMISSION_REQUESTED: "bg-red-400/15 text-red-300",
@@ -106,7 +106,7 @@ function CourseAssignments() {
         {selected ? (
           <div className="mt-4 space-y-4">
             <button type="button" onClick={() => setSelected(null)}
-              className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+              className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-300">
               ← All assignments
             </button>
             <article className="cv-panel rounded-2xl p-4">
@@ -153,8 +153,8 @@ function CourseAssignments() {
                   </p>
                 )}
                 {latest.feedback && (
-                  <div className="mt-2 rounded-xl border border-violet-500/30 bg-violet-500/10 p-3 text-[13px]">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-violet-300">Trainer feedback</p>
+                  <div className="mt-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[13px]">
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-300">Trainer feedback</p>
                     <p className="mt-1 whitespace-pre-wrap">{latest.feedback}</p>
                   </div>
                 )}
@@ -241,7 +241,7 @@ function CourseAssignments() {
             {assignments.map((assignment) => (
               <li key={assignment.id}>
                 <button type="button" onClick={() => open(assignment.id)}
-                  className="cv-panel h-full w-full rounded-2xl p-4 text-left transition hover:-translate-y-0.5 hover:border-violet-400/40">
+                  className="cv-panel h-full w-full rounded-2xl p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-400/40">
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="text-[15px] font-bold">{assignment.title}</h2>
                     <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${DEADLINE_BADGE[assignment.deadlineState] || ""}`}>

@@ -111,7 +111,7 @@ export default function RecommendedVideos({ courseTitle, lessonTitle }) {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-3 text-sm font-bold text-violet-600"
+            className="inline-block mt-3 text-sm font-bold text-emerald-700 dark:text-emerald-300"
           >
             Search YouTube instead →
           </a>
@@ -127,8 +127,8 @@ export default function RecommendedVideos({ courseTitle, lessonTitle }) {
               onClick={() => setActiveVideo(video)}
               className={`text-left rounded-xl overflow-hidden border transition-all ${
                 activeVideo?.id === video.id
-                  ? "border-violet-500 ring-2 ring-violet-500/20"
-                  : "border-[var(--cv-border)] hover:border-violet-500"
+                  ? "border-emerald-500 ring-2 ring-emerald-500/20"
+                  : "border-[var(--cv-border)] hover:border-emerald-500"
               }`}
             >
               <div className="relative aspect-video bg-black">
@@ -152,7 +152,7 @@ export default function RecommendedVideos({ courseTitle, lessonTitle }) {
                 <p className="text-sm text-[var(--cv-muted)] mt-2">
                   {video.channel}
                 </p>
-                <span className="text-sm font-bold text-violet-600 mt-3 inline-block">
+                <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-3 inline-block">
                   Watch video →
                 </span>
               </div>
@@ -170,7 +170,7 @@ export default function RecommendedVideos({ courseTitle, lessonTitle }) {
             <button
               type="button"
               onClick={() => setActiveVideo(null)}
-              className="text-sm text-violet-600 font-bold"
+              className="text-sm text-emerald-700 dark:text-emerald-300 font-bold"
             >
               Close
             </button>

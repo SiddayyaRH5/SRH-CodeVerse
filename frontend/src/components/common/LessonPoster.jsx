@@ -8,7 +8,7 @@ export default function LessonPoster({ poster, title, durationMinutes, onPlay })
     <button
       type="button"
       onClick={onPlay}
-      className="cv-premium-poster group relative block aspect-video w-full overflow-hidden rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface-2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+      className="cv-premium-poster group relative block aspect-video w-full overflow-hidden rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface-2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
       aria-label={`Play lesson video: ${title}`}
     >
       {poster && (

@@ -3,27 +3,77 @@ import { Link } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
 import { getProblems } from "../../api/problemApi"
 import { getCourses } from "../../api/courseApi"
-import FloatingTechScene from "../../components/common/FloatingTechScene"
+import KnowledgeTreeStage from "../../components/home/KnowledgeTreeStage"
 import {
   ArrowRight,
   Boxes,
   Braces,
   Code2,
-  Coffee,
   Rocket,
   Terminal,
   TrendingUp,
-  Zap,
 } from "lucide-react"
 
-const courses = [
-  ["JV", "Java", "Complete Java from basics to advanced", "Java track", "#ef4444"],
-  ["PY", "Python", "From basics to real-world applications", "Python track", "#f59e0b"],
-  ["JS", "JavaScript", "Modern JavaScript for web development", "JavaScript track", "#eab308"],
-  ["RE", "React", "Frontend development with real projects", "React track", "#06b6d4"],
-  ["SB", "Spring Boot", "Build powerful backend applications", "Backend track", "#22c55e"],
-  ["WD", "Web Development", "HTML, CSS, Tailwind CSS and more", "Web track", "#8b5cf6"],
+const POPULAR_IMPORTED_SLUGS = [
+  "java-full-stack-development-with-gen-ai",
+  "python-full-stack-development-with-gen-ai",
+  "manual-testing-with-ai",
+  "selenium-automation-testing",
+  "playwright-with-ai",
+  "advanced-selenium-rest-assured-with-devops-tools",
 ]
+
+const IMPORTED_CARD_STYLES = {
+  "java-full-stack-development-with-gen-ai": { icon: "JV", accent: "#ef4444" },
+  "python-full-stack-development-with-gen-ai": { icon: "PY", accent: "#f59e0b" },
+  "manual-testing-with-ai": { icon: "MT", accent: "#22c55e" },
+  "selenium-automation-testing": { icon: "SA", accent: "#10b981" },
+  "playwright-with-ai": { icon: "PW", accent: "#65a30d" },
+  "advanced-selenium-rest-assured-with-devops-tools": { icon: "AS", accent: "#15803d" },
+}
+
+const EXISTING_POPULAR_COURSES = [
+  { slug: "java-programming", icon: "JV", title: "Java", description: "Complete Java from basics to advanced", lessonsLabel: "Java track", accent: "#ef4444" },
+  { slug: "python-programming", icon: "PY", title: "Python", description: "From basics to real-world applications", lessonsLabel: "Python track", accent: "#f59e0b" },
+  { slug: "javascript", icon: "JS", title: "JavaScript", description: "Modern JavaScript for web development", lessonsLabel: "JavaScript track", accent: "#eab308" },
+  { slug: "react-js", icon: "RE", title: "React", description: "Frontend development with real projects", lessonsLabel: "React track", accent: "#10b981" },
+  { slug: "spring-boot", icon: "SB", title: "Spring Boot", description: "Build powerful backend applications", lessonsLabel: "Backend track", accent: "#22c55e" },
+  { slug: "html-css", icon: "WD", title: "Web Development", description: "HTML, CSS, Tailwind CSS and more", lessonsLabel: "Web track", accent: "#84cc16" },
+]
+
+function buildPopularCourses(catalog) {
+  const fallback = EXISTING_POPULAR_COURSES.map((course) => ({ ...course }))
+  if (!Array.isArray(catalog) || catalog.length === 0) return fallback
+
+  const bySlug = new Map(
+    catalog.filter((course) => course && course.slug).map((course) => [course.slug, course])
+  )
+  const items = []
+  const seen = new Set()
+
+  for (const slug of POPULAR_IMPORTED_SLUGS) {
+    const course = bySlug.get(slug)
+    if (!course || seen.has(slug)) continue
+    const style = IMPORTED_CARD_STYLES[slug] || { icon: "KT", accent: "#22c55e" }
+    seen.add(slug)
+    items.push({
+      slug,
+      icon: style.icon,
+      title: course.title,
+      description: course.shortDescription || course.title,
+      lessonsLabel: course.lessonCount ? `${course.lessonCount} lessons` : "Course track",
+      accent: style.accent,
+    })
+  }
+
+  for (const course of EXISTING_POPULAR_COURSES) {
+    if (seen.has(course.slug) || !bySlug.has(course.slug)) continue
+    seen.add(course.slug)
+    items.push({ ...course })
+  }
+
+  return items.length > 0 ? items : fallback
+}
 
 const features = [
   [Code2, "Interactive Learning", "Well-structured lessons with hands-on examples."],
@@ -31,33 +81,6 @@ const features = [
   [Boxes, "Real Projects", "Build and showcase practical developer projects."],
   [TrendingUp, "Track Progress", "Monitor learning, streaks and achievements."],
 ]
-
-function CodeWindow() {
-  return <div className="relative cv-float">
-    <div className="cv-code-window relative">
-      <div className="cv-code-header px-5 py-4 flex items-center justify-between">
-        <div className="flex gap-2"><i className="w-2.5 h-2.5 rounded-full bg-red-400"/><i className="w-2.5 h-2.5 rounded-full bg-amber-300"/><i className="w-2.5 h-2.5 rounded-full bg-green-400"/></div>
-        <span className="text-sm text-[var(--cv-muted)] font-mono">Developer.java</span><span className="text-sm text-emerald-500 font-bold">● LIVE</span>
-      </div>
-      <div className="cv-code-body p-5 sm:p-7 font-mono text-sm sm:text-sm leading-7 min-h-[320px]">
-        <div><span className="text-violet-500">public class</span> <span className="text-amber-500">Developer</span> {'{'}</div>
-        <div className="pl-5"><span className="text-violet-500">public static void</span> <span className="text-blue-500">main</span>(String[] args) {'{'}</div>
-        <div className="pl-10">String goal = <span className="text-emerald-500">"Build. Learn. Repeat."</span>;</div>
-        <div className="pl-10"><span className="text-blue-500">CodeVerse</span>.practice(goal);</div>
-        <div className="pl-10"><span className="text-blue-500">CodeVerse</span>.levelUp(); <span className="text-violet-500 animate-pulse">▌</span></div>
-        <div className="pl-5">{'}'}</div><div>{'}'}</div>
-        <div className="mt-7 rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)]/70 p-4 flex items-center justify-between font-sans">
-          <div><p className="text-sm text-[var(--cv-muted)]">Practice space</p><p className="font-bold mt-1">Ready to code</p></div>
-          <div className="w-12 h-12 rounded-full grid place-items-center bg-[conic-gradient(#7c3aed_60%,var(--cv-surface-2)_0)]"><span className="w-9 h-9 rounded-full grid place-items-center bg-[var(--cv-surface)] text-sm font-bold">70%</span></div>
-        </div>
-      </div>
-    </div>
-    <div className="cv-code-glow" />
-    <div className="cv-floating-badge cv-badge-a"><Coffee size={14} aria-hidden="true" /> <b>Java</b><span>Practice track</span></div>
-    <div className="cv-floating-badge cv-badge-b"><Zap size={14} aria-hidden="true" /> <b>Level up</b><span>keep building</span></div>
-    <div className="hidden sm:block absolute -right-7 top-24 px-4 py-3 rounded-2xl bg-[var(--cv-glass)] border border-[var(--cv-border)] shadow-xl backdrop-blur-xl rotate-3"><b className="text-sm">Solve Problems</b><span className="block text-sm text-[var(--cv-muted)] mt-1">Easy → Hard</span></div>
-  </div>
-}
 
 function Landing() {
   const { user } = useAuth()
@@ -117,19 +140,23 @@ function Landing() {
     return `${count} ${count === 1 ? "Problem" : "Problems"}`
   }
 
+  const popularCourses = useMemo(() => buildPopularCourses(catalog), [catalog])
+
   return <main className="cv-premium-page">
-    <section className="cv-hero min-h-[720px] lg:min-h-[760px] flex items-center">
-      <FloatingTechScene />
-      <div className="cv-premium-fade-in cv-hero-orb cv-orb-purple"/><div className="cv-hero-orb cv-orb-cyan"/><div className="cv-hero-orb cv-orb-pink"/>
-      <div className="max-w-[1320px] mx-auto w-full px-5 sm:px-8 py-20 relative z-10 grid lg:grid-cols-[.88fr_1.12fr] gap-12 items-center">
-        <div className="cv-reveal">
+    <section className="cv-hero kt-hero min-h-[700px] lg:min-h-[760px] flex items-center">
+      <div className="kt-hero-glow kt-hero-glow--a" aria-hidden="true" />
+      <div className="kt-hero-glow kt-hero-glow--b" aria-hidden="true" />
+      <div className="kt-hero-grid max-w-[1320px] mx-auto w-full px-5 sm:px-8">
+        <div className="kt-hero-copy cv-reveal">
           <div className="cv-pill"><span className="cv-live-dot"/> <Rocket size={13} aria-hidden="true" /> Your Coding Journey Starts Here</div>
           <h1 className="mt-7 text-5xl sm:text-6xl lg:text-[72px] font-black tracking-[-.055em] leading-[.94]">Learn to Code.<br/>Build Your <span className="cv-gradient-text">Future.</span></h1>
           <p className="mt-7 max-w-xl text-base sm:text-lg leading-8 text-[var(--cv-muted)]">Interactive courses, coding challenges, real-world projects and a supportive community to help you become a better developer.</p>
           <div className="flex flex-wrap gap-3 mt-8"><Link to={user ? dashboard : "/register"} className="cv-primary-btn">{user ? "Open Dashboard" : "Start Learning"} <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></Link><Link to="/courses" className="cv-secondary-btn">Explore Courses</Link></div>
-          <div className="flex items-center gap-4 mt-9"><div className="flex -space-x-2"><span className="w-9 h-9 rounded-full grid place-items-center bg-gradient-to-br from-violet-500 to-blue-500 border-2 border-[var(--cv-bg)] text-white text-sm font-bold">S</span><span className="w-9 h-9 rounded-full grid place-items-center bg-gradient-to-br from-blue-500 to-cyan-400 border-2 border-[var(--cv-bg)] text-white text-sm font-bold">A</span><span className="w-9 h-9 rounded-full grid place-items-center bg-gradient-to-br from-pink-500 to-violet-500 border-2 border-[var(--cv-bg)] text-white text-sm font-bold">R</span><span className="w-9 h-9 rounded-full grid place-items-center bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-[var(--cv-bg)] text-white text-sm font-bold">+</span></div><div><b className="text-sm">10K+ Developers</b><p className="text-sm text-[var(--cv-muted)]">are learning with CodeVerse</p></div></div>
+          <div className="flex items-center gap-4 mt-9"><div className="kt-avatars -space-x-2"><span className="kt-avatar kt-avatar--1">S</span><span className="kt-avatar kt-avatar--2">A</span><span className="kt-avatar kt-avatar--3">R</span><span className="kt-avatar kt-avatar--4">+</span></div><div><b className="text-sm">10K+ Developers</b><p className="text-sm text-[var(--cv-muted)]">are learning with KodingTree</p></div></div>
         </div>
-        <div className="relative px-2 sm:px-8 lg:px-0"><CodeWindow /></div>
+        <div className="kt-hero-visual">
+          <KnowledgeTreeStage />
+        </div>
       </div>
     </section>
 
@@ -142,7 +169,7 @@ function Landing() {
             [Code2, "4", "Learning Tracks"],
           ].map(([Icon, num, label]) => (
             <div className="cv-premium-surface rounded-2xl p-5 flex items-center gap-4" key={label}>
-              <span className="w-12 h-12 rounded-xl grid place-items-center bg-violet-500/10 text-violet-600"><Icon size={20} strokeWidth={2} aria-hidden="true" /></span>
+              <span className="w-12 h-12 rounded-xl grid place-items-center bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><Icon size={20} strokeWidth={2} aria-hidden="true" /></span>
               <div><b className="text-2xl tracking-tight">{num}</b><p className="text-sm text-[var(--cv-muted)] mt-0.5">{label}</p></div>
             </div>
           ))}
@@ -156,16 +183,16 @@ function Landing() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black mt-2">Popular Courses</h2>
           <p className="text-[var(--cv-muted)] mt-2 max-w-xl leading-6">Learn from structured courses designed for beginners to advanced learners.</p>
         </div>
-        <Link to="/courses" className="self-start sm:self-end shrink-0 text-[13px] font-bold text-violet-600 hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">View All Courses <ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></Link>
+        <Link to="/courses" className="self-start sm:self-end shrink-0 text-[13px] font-bold text-emerald-700 dark:text-emerald-300 hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">View All Courses <ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
-        {courses.map(([icon,title,desc,lessons,accent]) => <Link to={`/courses/${({Java:"java-programming",Python:"python-programming",JavaScript:"javascript",React:"react-js","Spring Boot":"spring-boot","Web Development":"html-css"})[title] || ""}`} key={title} className="cv-course-card cv-home-course-card flex h-full min-h-[178px] flex-col rounded-2xl p-4 sm:p-5 group">
-          <span className="w-10 h-10 rounded-xl grid place-items-center text-xl" style={{background:`color-mix(in srgb, ${accent} 10%, var(--cv-surface))`}}>{icon}</span>
-          <h3 className="font-bold mt-3">{title}</h3>
-          <p className="text-[13px] leading-5 text-[var(--cv-muted)] mt-1.5">{desc}</p>
+        {popularCourses.map((course) => <Link to={`/courses/${course.slug}`} key={course.slug} className="cv-course-card cv-home-course-card flex h-full min-h-[178px] flex-col rounded-2xl p-4 sm:p-5 group">
+          <span className="w-10 h-10 rounded-xl grid place-items-center text-xl" style={{background:`color-mix(in srgb, ${course.accent} 10%, var(--cv-surface))`}}>{course.icon}</span>
+          <h3 className="font-bold mt-3">{course.title}</h3>
+          <p className="text-[13px] leading-5 text-[var(--cv-muted)] mt-1.5">{course.description}</p>
           <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-            <span className="text-[13px] font-semibold text-[var(--cv-muted)]">{lessons}</span>
-            <span className="w-8 h-8 rounded-full grid place-items-center bg-violet-500/10 text-violet-600 group-hover:bg-violet-600 group-hover:text-white transition"><ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="text-[13px] font-semibold text-[var(--cv-muted)]">{course.lessonsLabel}</span>
+            <span className="w-8 h-8 rounded-full grid place-items-center bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white transition"><ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></span>
           </div>
         </Link>)}
       </div>
@@ -173,11 +200,11 @@ function Landing() {
     </section>
 
     <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 grid lg:grid-cols-[1.45fr_.75fr] gap-5">
-      <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><p className="cv-kicker">WHY CHOOSE US</p><h2 className="text-3xl font-black mt-2">Why Choose SRH <span className="cv-gradient-text">CodeVerse?</span></h2><p className="text-[var(--cv-muted)] mt-2">More than just courses — a complete platform to help you grow as a developer.</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">{features.map(([Icon,title,desc]) => <div key={title} className="rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><span className="w-10 h-10 rounded-xl grid place-items-center bg-violet-500/10 text-violet-600"><Icon size={18} strokeWidth={2} aria-hidden="true" /></span><h3 className="text-sm font-bold mt-4">{title}</h3><p className="text-sm leading-5 text-[var(--cv-muted)] mt-1">{desc}</p></div>)}</div></div>
-      <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><div className="flex items-start justify-between"><div><p className="cv-kicker">PRACTICE</p><h2 className="text-2xl font-black mt-2">Practice Problems</h2><p className="text-sm text-[var(--cv-muted)] mt-1">Sharpen your skills with coding challenges.</p></div><Link to="/problems" className="text-sm font-bold text-violet-600">View All →</Link></div><div className="space-y-3 mt-7">{[["Easy","EASY","#22c55e"],["Medium","MEDIUM","#f59e0b"],["Hard","HARD","#ef4444"]].map(([name,difficulty,color]) => <Link to={`/problems?difficulty=${difficulty}`} key={name} className="flex items-center justify-between rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><div className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl grid place-items-center font-bold" style={{color,background:`color-mix(in srgb, ${color} 10%, var(--cv-surface))`}}>◆</span><div><b className="text-sm">{name}</b><p className="text-sm text-[var(--cv-muted)]">{problemCountLabel(difficulty)}</p></div></div><span className="text-[var(--cv-muted)]">→</span></Link>)}</div></div>
+      <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><p className="cv-kicker">WHY CHOOSE US</p><h2 className="text-3xl font-black mt-2">Why Choose <span className="cv-gradient-text">KodingTree?</span></h2><p className="text-[var(--cv-muted)] mt-2">More than just courses — a complete platform to help you grow as a developer.</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">{features.map(([Icon,title,desc]) => <div key={title} className="rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><span className="w-10 h-10 rounded-xl grid place-items-center bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><Icon size={18} strokeWidth={2} aria-hidden="true" /></span><h3 className="text-sm font-bold mt-4">{title}</h3><p className="text-sm leading-5 text-[var(--cv-muted)] mt-1">{desc}</p></div>)}</div></div>
+      <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><div className="flex items-start justify-between"><div><p className="cv-kicker">PRACTICE</p><h2 className="text-2xl font-black mt-2">Practice Problems</h2><p className="text-sm text-[var(--cv-muted)] mt-1">Sharpen your skills with coding challenges.</p></div><Link to="/problems" className="text-sm font-bold text-emerald-700 dark:text-emerald-300">View All →</Link></div><div className="space-y-3 mt-7">{[["Easy","EASY","#22c55e"],["Medium","MEDIUM","#f59e0b"],["Hard","HARD","#ef4444"]].map(([name,difficulty,color]) => <Link to={`/problems?difficulty=${difficulty}`} key={name} className="flex items-center justify-between rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><div className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl grid place-items-center font-bold" style={{color,background:`color-mix(in srgb, ${color} 10%, var(--cv-surface))`}}>◆</span><div><b className="text-sm">{name}</b><p className="text-sm text-[var(--cv-muted)]">{problemCountLabel(difficulty)}</p></div></div><span className="text-[var(--cv-muted)]">→</span></Link>)}</div></div>
     </section>
 
-    <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-24"><div className="rounded-[28px] overflow-hidden relative p-8 sm:p-12 bg-gradient-to-r from-violet-700 via-blue-600 to-cyan-500 text-white shadow-2xl"><div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/15 blur-3xl"/><div className="relative z-10 max-w-2xl"><p className="text-sm font-black tracking-[.18em] text-white/75">LEARN. PRACTICE. BUILD. GROW.</p><h2 className="text-3xl sm:text-4xl font-black mt-3">Your next level starts with one solved problem.</h2><p className="mt-3 text-sm sm:text-base text-white/80">Build consistent habits, create real projects and get interview-ready with SRH CodeVerse.</p><div className="mt-7"><Link to={user ? dashboard : "/register"} className="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-3 font-extrabold hover:-translate-y-1 transition">{user ? "Open Dashboard" : "Join CodeVerse"} →</Link></div></div></div></section>
+    <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-24"><div className="rounded-[28px] overflow-hidden relative p-8 sm:p-12 bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-600 text-white shadow-2xl"><div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-lime-300/15 blur-3xl"/><div className="relative z-10 max-w-2xl"><p className="text-sm font-black tracking-[.18em] text-lime-200/90">LEARN. PRACTICE. BUILD.</p><h2 className="text-3xl sm:text-4xl font-black mt-3">Your next level starts with one solved problem.</h2><p className="mt-3 text-sm sm:text-base text-white/80">Build consistent habits, create real projects and get interview-ready with KodingTree.</p><div className="mt-7"><Link to={user ? dashboard : "/register"} className="inline-flex items-center gap-2 rounded-xl bg-white text-emerald-950 px-5 py-3 font-extrabold hover:-translate-y-1 transition">{user ? "Open Dashboard" : "Join KodingTree"} →</Link></div></div></div></section>
   </main>
 }
 

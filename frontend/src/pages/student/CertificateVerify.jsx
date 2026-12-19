@@ -101,7 +101,7 @@ export default function CertificateVerify() {
           </div>
 
           <div className="p-5 sm:p-7">
-            <p className="text-sm font-black uppercase tracking-widest text-violet-400">Awarded to</p>
+            <p className="text-sm font-black uppercase tracking-widest text-emerald-400">Awarded to</p>
             <h2 className="cv-gradient-text mt-1 text-3xl font-black">{certificate.studentName}</h2>
             <p className="mt-4 text-sm text-[var(--cv-muted)]">for successfully completing</p>
             <h3 className="mt-1 text-xl font-black">{certificate.title}</h3>

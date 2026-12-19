@@ -153,7 +153,7 @@ function TrainerAssessments() {
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
       <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
-        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-300">
           ← Back to courses
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -176,7 +176,7 @@ function TrainerAssessments() {
 
         {form && (
           <form onSubmit={saveAssessment} className="cv-panel mt-4 space-y-3 rounded-2xl p-4" noValidate>
-            <p className="text-[13px] font-bold text-violet-300">New assessment</p>
+            <p className="text-[13px] font-bold text-emerald-300">New assessment</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className={LABEL} htmlFor="assessment-title">Title *</label>
@@ -252,8 +252,8 @@ function TrainerAssessments() {
                     <button type="button" onClick={() => openAssessment(assessment)}
                       className={`w-full rounded-xl border p-2.5 text-left transition ${
                         selected?.id === assessment.id
-                          ? "border-violet-500/60 bg-violet-500/10"
-                          : "border-[var(--cv-border)] hover:border-violet-400/40"
+                          ? "border-emerald-500/60 bg-emerald-500/10"
+                          : "border-[var(--cv-border)] hover:border-emerald-400/40"
                       }`}>
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-[13px] font-bold">{assessment.title}</span>
@@ -341,7 +341,7 @@ function TrainerAssessments() {
                 )}
 
                 {questionForm && (
-                  <form onSubmit={saveQuestion} className="mt-3 space-y-2 rounded-xl border border-violet-500/40 bg-violet-500/5 p-3" noValidate>
+                  <form onSubmit={saveQuestion} className="mt-3 space-y-2 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3" noValidate>
                     <div className="grid gap-2 sm:grid-cols-3">
                       <div>
                         <label className={LABEL} htmlFor="question-type">Type</label>

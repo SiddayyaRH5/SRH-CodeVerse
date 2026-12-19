@@ -19,9 +19,9 @@
 
   --color-text-secondary: var(--cv-muted);
 
-  --color-forge-500: #6d28d9;
+  --color-forge-500: #15803d;
 
-  --color-forge-600: #2563eb;
+  --color-forge-600: #16a34a;
 
   --color-success: #16a34a;
 
@@ -60,31 +60,31 @@
 
   --cv-border: #e2e8f0;
 
-  --cv-primary: #6d28d9;
+  --cv-primary: #15803d;
 
-  --cv-purple: #7c3aed;
+  --cv-purple: #16a34a;
 
-  --cv-blue: #2563eb;
+  --cv-blue: #16a34a;
 
-  --cv-cyan: #06b6d4;
+  --cv-cyan: #65a30d;
 
-  --cv-pink: #ec4899;
+  --cv-pink: #84cc16;
 
   --cv-glass: rgba(255, 255, 255, 0.78);
 
   --cv-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
 
-  --cv-hero: linear-gradient(135deg, #ffffff 0%, #f7f5ff 46%, #eef7ff 100%);
+  --cv-hero: linear-gradient(135deg, #ffffff 0%, #f0fdf4 46%, #ecfdf5 100%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --cv-bg: #050816;
+  --cv-bg: #06110b;
 
-  --cv-surface: #0b1225;
+  --cv-surface: #0b2417;
 
-  --cv-surface-2: #111a33;
+  --cv-surface-2: #11251a;
 
   --cv-text: #f8fafc;
 
@@ -94,17 +94,17 @@
 
   --cv-border: rgba(148, 163, 184, 0.18);
 
-  --cv-primary: #8b5cf6;
+  --cv-primary: #22c55e;
 
-  --cv-purple: #8b5cf6;
+  --cv-purple: #22c55e;
 
-  --cv-blue: #3b82f6;
+  --cv-blue: #4ade80;
 
-  --cv-cyan: #22d3ee;
+  --cv-cyan: #bef264;
 
-  --cv-pink: #ec4899;
+  --cv-pink: #84cc16;
 
-  --cv-glass: rgba(11, 18, 37, 0.76);
+  --cv-glass: rgba(8,20,14, 0.76);
 
   --cv-shadow: 0 22px 80px rgba(0, 0, 0, 0.38);
 
@@ -112,16 +112,16 @@
     radial-gradient(
       circle at 75% 22%,
 
-      rgba(124, 58, 237, 0.18),
+      rgba(22,163,74, 0.18),
       transparent 30%
     ),
     radial-gradient(
       circle at 20% 45%,
 
-      rgba(6, 182, 212, 0.12),
+      rgba(132,204,22, 0.12),
       transparent 28%
     ),
-    linear-gradient(135deg, #050816, #08112a 54%, #0b0920);
+    linear-gradient(135deg, #06110b, #081b11 54%, #0a2014);
 }
 
 * {
@@ -161,7 +161,7 @@ button {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.22);
+  background: rgba(22,163,74, 0.22);
 }
 
 .cv-app-shell {
@@ -238,7 +238,7 @@ button {
 
   height: 420px;
 
-  background: #7c3aed;
+  background: #16a34a;
 
   right: -140px;
 
@@ -252,7 +252,7 @@ button {
 
   height: 320px;
 
-  background: #06b6d4;
+  background: #65a30d;
 
   left: -120px;
 
@@ -268,7 +268,7 @@ button {
 
   height: 230px;
 
-  background: #ec4899;
+  background: #84cc16;
 
   left: 42%;
 
@@ -280,7 +280,7 @@ button {
 }
 
 .cv-brand-gradient {
-  background: linear-gradient(90deg, #6d28d9, #2563eb, #06b6d4);
+  background: linear-gradient(90deg, #15803d, #16a34a, #65a30d);
 
   -webkit-background-clip: text;
 
@@ -290,7 +290,7 @@ button {
 }
 
 [data-theme="dark"] .cv-brand-gradient {
-  background: linear-gradient(90deg, #a78bfa, #60a5fa, #22d3ee);
+  background: linear-gradient(90deg, #86efac, #4ade80, #bef264);
 
   -webkit-background-clip: text;
 
@@ -300,7 +300,7 @@ button {
 }
 
 .cv-gradient-text {
-  background: linear-gradient(90deg, #6d28d9 0%, #2563eb 52%, #06b6d4 100%);
+  background: linear-gradient(90deg, #15803d 0%, #16a34a 52%, #65a30d 100%);
 
   -webkit-background-clip: text;
 
@@ -310,7 +310,7 @@ button {
 }
 
 [data-theme="dark"] .cv-gradient-text {
-  background: linear-gradient(90deg, #c084fc, #60a5fa, #22d3ee);
+  background: linear-gradient(90deg, #86efac, #4ade80, #bef264);
 
   -webkit-background-clip: text;
 
@@ -381,15 +381,15 @@ button {
 .cv-primary-btn {
   color: #fff;
 
-  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  background: linear-gradient(135deg, #15803d, #16a34a);
 
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.24);
+  box-shadow: 0 12px 32px rgba(21,128,61, 0.24);
 }
 
 .cv-primary-btn:hover {
   transform: translateY(-2px);
 
-  box-shadow: 0 17px 42px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 17px 42px rgba(21,128,61, 0.3);
 }
 
 .cv-secondary-btn {
@@ -445,7 +445,7 @@ button {
 
   height: 130px;
 
-  background: linear-gradient(90deg, #7c3aed, #2563eb, #06b6d4);
+  background: linear-gradient(90deg, #16a34a, #16a34a, #65a30d);
 
   filter: blur(70px);
 
@@ -560,7 +560,7 @@ button {
 
   top: -100px;
 
-  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  background: linear-gradient(135deg, #16a34a, #65a30d);
 
   filter: blur(45px);
 
@@ -586,8 +586,8 @@ button {
 
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, #7c3aed 13%, var(--cv-surface)),
-    color-mix(in srgb, #2563eb 11%, var(--cv-surface))
+    color-mix(in srgb, #16a34a 13%, var(--cv-surface)),
+    color-mix(in srgb, #16a34a 11%, var(--cv-surface))
   );
 
   border: 1px solid color-mix(in srgb, var(--cv-purple) 20%, var(--cv-border));
@@ -714,7 +714,7 @@ button {
 
   padding: 48px;
 
-  background: linear-gradient(145deg, #6d28d9, #2563eb 55%, #06b6d4);
+  background: linear-gradient(145deg, #15803d, #16a34a 55%, #65a30d);
 
   overflow: hidden;
 
@@ -765,7 +765,7 @@ button {
 
   max-width: 420px;
 
-  background: rgba(5, 8, 22, 0.78);
+  background: rgba(6,17,11, 0.78);
 
   border: 1px solid rgba(255, 255, 255, 0.18);
 
@@ -813,7 +813,7 @@ button {
 }
 
 .cv-check {
-  accent-color: #6d28d9;
+  accent-color: #15803d;
 }
 
 .cv-nav-link {
@@ -848,7 +848,7 @@ button {
 
   border-radius: 99px;
 
-  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  background: linear-gradient(90deg, #16a34a, #65a30d);
 }
 
 .cv-icon-btn {
@@ -918,7 +918,7 @@ button {
 
   border-radius: 50%;
 
-  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  background: linear-gradient(135deg, #16a34a, #65a30d);
 
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 
@@ -977,7 +977,7 @@ button {
 
 @keyframes cvPulse {
   50% {
-    box-shadow: 0 0 0 9px rgba(6, 182, 212, 0);
+    box-shadow: 0 0 0 9px rgba(132,204,22, 0);
   }
 }
 
@@ -1046,7 +1046,7 @@ button {
 /* SRH CodeVerse — Student Dashboard */
 
 .cv-dashboard-page {
-  --cv-primary: #8b5cf6;
+  --cv-primary: #22c55e;
 
   --cv-border: rgba(148, 163, 184, 0.2);
 
@@ -1060,7 +1060,7 @@ button {
 
   color: #f1f5f9;
 
-  background: #080d1b;
+  background: #06110b;
 
   box-sizing: border-box;
 }
@@ -1099,7 +1099,7 @@ button {
 .cv-dashboard-eyebrow {
   margin-bottom: 8px;
 
-  color: #a78bfa;
+  color: #86efac;
 
   font-size: 13px;
 
@@ -1123,11 +1123,11 @@ button {
 
   padding: 36px;
 
-  border: 1px solid rgba(139, 92, 246, 0.28);
+  border: 1px solid rgba(34,197,94, 0.28);
 
   border-radius: 24px;
 
-  background: linear-gradient(115deg, #17152f, #101a32 65%, #10253a);
+  background: linear-gradient(115deg, #0b2417, #0f2f1d 65%, #123a22);
 
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
 }
@@ -1145,7 +1145,7 @@ button {
 
   border-radius: 50%;
 
-  background: rgba(124, 58, 237, 0.13);
+  background: rgba(22,163,74, 0.13);
 
   filter: blur(70px);
 
@@ -1172,13 +1172,13 @@ button {
 
   padding: 8px 12px;
 
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid rgba(134,239,172, 0.25);
 
   border-radius: 30px;
 
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(34,197,94, 0.1);
 
-  color: #c4b5fd;
+  color: #bbf7d0;
 
   font-size: 13px;
 
@@ -1213,7 +1213,7 @@ button {
 }
 
 .cv-dashboard-name {
-  color: #a78bfa;
+  color: #86efac;
 }
 
 .cv-dashboard-welcome-copy > p {
@@ -1252,7 +1252,7 @@ button {
 
   border-radius: 10px;
 
-  background: linear-gradient(110deg, #7c3aed, #6366f1);
+  background: linear-gradient(110deg, #16a34a, #15803d);
 
   color: white;
 
@@ -1279,7 +1279,7 @@ button {
 .cv-dashboard-quiet-link,
 .cv-dashboard-inline-link,
 .cv-dashboard-feature-link {
-  color: #c4b5fd;
+  color: #bbf7d0;
 
   font-size: 13px;
 
@@ -1301,7 +1301,7 @@ button {
 
   border-radius: 16px;
 
-  background: rgba(5, 10, 25, 0.8);
+  background: rgba(5,15,10, 0.8);
 
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
 }
@@ -1355,7 +1355,7 @@ button {
 
   padding: 24px 18px;
 
-  color: #dbeafe;
+  color: #dcfce7;
 
   font: 12px/2 monospace;
 
@@ -1363,11 +1363,11 @@ button {
 }
 
 .cv-code-purple {
-  color: #c4b5fd;
+  color: #bbf7d0;
 }
 
 .cv-code-cyan {
-  color: #67e8f9;
+  color: #bef264;
 }
 
 .cv-code-green {
@@ -1375,7 +1375,7 @@ button {
 }
 
 .cv-code-blue {
-  color: #93c5fd;
+  color: #86efac;
 }
 
 .cv-dashboard-code-footer {
@@ -1397,7 +1397,7 @@ button {
 .cv-dashboard-code-footer > span:last-child {
   margin-left: auto;
 
-  color: #a78bfa;
+  color: #86efac;
 }
 
 .cv-dashboard-stats {
@@ -1425,7 +1425,7 @@ button {
 
   border-radius: 17px;
 
-  background: #101729;
+  background: #0d1c14;
 
   transition:
     border-color 0.2s,
@@ -1435,7 +1435,7 @@ button {
 .cv-dashboard-stat-card:hover {
   transform: translateY(-3px);
 
-  border-color: rgba(139, 92, 246, 0.5);
+  border-color: rgba(34,197,94, 0.5);
 }
 
 .cv-dashboard-stat-icon,
@@ -1452,13 +1452,13 @@ button {
 
   border-radius: 13px;
 
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(34,197,94, 0.15);
 
   font-size: 20px;
 }
 
 .cv-stat-purple {
-  color: #c4b5fd;
+  color: #bbf7d0;
 }
 
 .cv-stat-orange {
@@ -1466,7 +1466,7 @@ button {
 }
 
 .cv-stat-cyan {
-  background: rgba(6, 182, 212, 0.13);
+  background: rgba(132,204,22, 0.13);
 }
 
 .cv-dashboard-stat-content {
@@ -1510,7 +1510,7 @@ button {
 }
 
 .cv-dashboard-stat-mark {
-  color: #8b5cf6;
+  color: #22c55e;
 }
 
 .cv-dashboard-section-label {
@@ -1565,7 +1565,7 @@ button {
 
   border-radius: 18px;
 
-  background: #101729;
+  background: #0d1c14;
 
   color: inherit;
 
@@ -1579,7 +1579,7 @@ button {
 .cv-dashboard-feature:hover {
   transform: translateY(-3px);
 
-  border-color: rgba(139, 92, 246, 0.5);
+  border-color: rgba(34,197,94, 0.5);
 }
 
 .cv-dashboard-feature-top {
@@ -1599,7 +1599,7 @@ button {
 }
 
 .cv-dashboard-feature-arrow {
-  color: #a78bfa;
+  color: #86efac;
 }
 
 .cv-dashboard-feature h2 {
@@ -1629,7 +1629,7 @@ button {
 
   border-radius: 18px;
 
-  background: #101729;
+  background: #0d1c14;
 }
 
 .cv-dashboard-panel-heading {
@@ -1677,7 +1677,7 @@ button {
 
   background: transparent;
 
-  color: #c4b5fd;
+  color: #bbf7d0;
 
   font-size: 13px;
 }
@@ -1816,9 +1816,9 @@ button {
 
   flex-shrink: 0;
 
-  border: 2px solid rgba(167, 139, 250, 0.25);
+  border: 2px solid rgba(134,239,172, 0.25);
 
-  border-top-color: #a78bfa;
+  border-top-color: #86efac;
 
   border-radius: 50%;
 
@@ -2091,7 +2091,7 @@ button {
 
 :root[data-theme="light"] .cv-dashboard-welcome {
   background: var(--cv-hero);
-  border-color: #ddd6fe;
+  border-color: #bbf7d0;
   box-shadow: 0 18px 55px rgba(15, 23, 42, 0.07);
 }
 :root[data-theme="light"] .cv-dashboard-code-card {
@@ -2103,13 +2103,13 @@ button {
   box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
 }
 :root[data-theme="light"] .cv-dashboard-welcome-pill {
-  color: #6d28d9;
+  color: #15803d;
 }
 :root[data-theme="light"] .cv-dashboard-welcome-copy > p {
   color: #475569;
 }
 :root[data-theme="dark"] .cv-dashboard-code-card {
-  background: #050816;
+  background: #06110b;
 }
 :root[data-theme="dark"] .cv-dashboard-welcome-copy > p {
   color: #aab6cc;
@@ -2154,12 +2154,12 @@ button {
 
 :root[data-theme="light"] .cv-nav-link:hover,
 :root[data-theme="light"] .cv-nav-link.active {
-  color: #6d28d9;
+  color: #15803d;
 }
 
 /* Dark theme navigation */
 :root[data-theme="dark"] .cv-navbar {
-  background: #080d1b;
+  background: #06110b;
   border-color: #263247;
 }
 
@@ -2291,7 +2291,7 @@ body {
 
 .cv-interview-category:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 36px -22px rgba(124, 58, 237, 0.55);
+  box-shadow: 0 18px 36px -22px rgba(22,163,74, 0.55);
 }
 
 .cv-interview-category h3 {

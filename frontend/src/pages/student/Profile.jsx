@@ -35,7 +35,7 @@ function Profile() {
         <section className="min-w-0 lg:col-span-2">
         <div className="mb-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6 shadow-sm sm:p-8">
           <div className="flex items-center gap-4 mb-4">
-            <div className="cv-avatar flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-500 text-2xl font-bold text-white shadow-lg shadow-violet-900/20">
+            <div className="cv-avatar flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-lime-500 text-2xl font-bold text-white shadow-lg shadow-emerald-900/20">
               {profile.username.charAt(0).toUpperCase()}
             </div>
             <div>

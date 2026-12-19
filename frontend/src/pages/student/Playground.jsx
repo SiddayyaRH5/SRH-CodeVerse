@@ -157,7 +157,7 @@ export default function Playground() {
             </div>
 
             <span className="text-sm font-semibold">Main.java</span>
-            <span className="rounded-md bg-violet-500/10 px-2 py-1 text-sm font-bold tracking-wider text-violet-500">
+            <span className="rounded-md bg-emerald-500/10 px-2 py-1 text-sm font-bold tracking-wider text-emerald-500">
               JAVA
             </span>
           </div>

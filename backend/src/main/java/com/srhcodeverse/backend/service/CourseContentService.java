@@ -287,6 +287,14 @@ public class CourseContentService {
                                 .moduleName(l.path("moduleName").asText()).moduleOrder(l.path("moduleOrder").asInt())
                                 .lessonOrder(l.path("lessonOrder").asInt()).title(l.path("title").asText())
                                 .description(l.path("description").asText())
+                                .lessonContent(textOrNull(l, "lessonContent"))
+                                .codeExample(textOrNull(l, "codeExample"))
+                                .expectedOutput(textOrNull(l, "expectedOutput"))
+                                .exercise(textOrNull(l, "exercise"))
+                                .learningObjectives(textOrNull(l, "learningObjectives"))
+                                .commonMistakes(textOrNull(l, "commonMistakes"))
+                                .resources(textOrNull(l, "resources"))
+                                .quiz(textOrNull(l, "quiz"))
                                 .estimatedMinutes(l.path("estimatedMinutes").asInt()).build());
                 }
                 if (problemRepository.findByCourseOrderByIdAsc(c).isEmpty()) {
@@ -326,6 +334,10 @@ public class CourseContentService {
         } catch (Exception e) {
             throw new IllegalStateException("Unable to seed CodeVerse course content", e);
         }
+    }
+
+    private String textOrNull(JsonNode node, String field) {
+        return node.hasNonNull(field) ? node.get(field).asText() : null;
     }
 
     private String joinArray(JsonNode node) {

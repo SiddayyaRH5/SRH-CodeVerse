@@ -15,7 +15,7 @@ function ProgressBar({ value, className = "" }) {
   return (
     <div className={`h-2 overflow-hidden rounded-full bg-[var(--cv-surface-2)] ${className}`}>
       <div
-        className="h-full rounded-full bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400 transition-all duration-500"
+        className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-green-500 to-lime-400 transition-all duration-500"
         style={{ width: `${Math.max(0, Math.min(100, value || 0))}%` }}
       />
     </div>
@@ -25,8 +25,8 @@ function ProgressBar({ value, className = "" }) {
 function StatusPill({ status }) {
   const styles = {
     COMPLETED: "bg-emerald-500/10 text-emerald-500",
-    IN_PROGRESS: "bg-violet-500/10 text-violet-500",
-    AVAILABLE: "bg-cyan-500/10 text-cyan-500",
+    IN_PROGRESS: "bg-emerald-500/10 text-emerald-500",
+    AVAILABLE: "bg-lime-500/10 text-lime-500",
     LOCKED: "bg-slate-500/10 text-[var(--cv-muted)]",
   }
   const labels = {
@@ -47,10 +47,10 @@ function RoadmapCard({ roadmap, onOpen }) {
     <button
       type="button"
       onClick={() => onOpen(roadmap.slug)}
-      className="cv-roadmap-card cv-panel group flex h-full flex-col text-left transition hover:-translate-y-0.5 hover:border-violet-500/40"
+      className="cv-roadmap-card cv-panel group flex h-full flex-col text-left transition hover:-translate-y-0.5 hover:border-emerald-500/40"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-sm font-black text-violet-400">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-sm font-black text-emerald-400">
           {roadmap.icon || "CV"}
         </div>
         <div className="flex flex-col items-end gap-2">
@@ -82,7 +82,7 @@ function RoadmapCard({ roadmap, onOpen }) {
       </div>
       <div className="mt-4 flex items-center justify-between text-sm text-[var(--cv-muted)]">
         <span>{roadmap.stageCount} stages · {roadmap.estimatedHours}h</span>
-        <span className="font-bold text-violet-400 group-hover:text-violet-300">
+        <span className="font-bold text-emerald-400 group-hover:text-emerald-300">
           {roadmap.enrolled ? "Continue →" : "View roadmap →"}
         </span>
       </div>
@@ -137,7 +137,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                   Roadmap completed
                 </span>
               ) : (
-                <span className="rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-bold text-violet-400">
+                <span className="rounded-xl bg-emerald-500/10 px-3 py-2 text-sm font-bold text-emerald-400">
                   In progress
                 </span>
               )}
@@ -148,8 +148,8 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
               )}
             </div>
             {roadmap.nextTopic && (
-              <div className="mt-4 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3">
-                <p className="text-sm font-black uppercase tracking-wide text-violet-400">Next recommended</p>
+              <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
+                <p className="text-sm font-black uppercase tracking-wide text-emerald-400">Next recommended</p>
                 <p className="mt-1 text-sm font-bold">{roadmap.nextTopic.title}</p>
                 <p className="mt-1 text-sm text-[var(--cv-muted)]">{roadmap.nextTopic.description}</p>
               </div>
@@ -236,7 +236,7 @@ function RoadmapDetail({ roadmap, busy, onBack, onEnroll, onUnenroll, onToggleTo
                               href={topic.resourceUrl}
                               target={topic.resourceUrl.startsWith("http") ? "_blank" : undefined}
                               rel="noreferrer"
-                              className="text-sm font-bold text-violet-400 hover:text-violet-300"
+                              className="text-sm font-bold text-emerald-400 hover:text-emerald-300"
                             >
                               {topic.resourceTitle || "Open resource"} ↗
                             </a>

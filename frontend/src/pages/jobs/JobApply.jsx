@@ -52,7 +52,7 @@ function JobApply() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link to={`/jobs/${jobId}`} className="text-xs font-semibold text-[var(--cv-muted)] hover:text-violet-400">← Back to job</Link>
+      <Link to={`/jobs/${jobId}`} className="text-xs font-semibold text-[var(--cv-muted)] hover:text-emerald-400">← Back to job</Link>
       <h1 className="mt-4 text-2xl font-black tracking-tight">Apply: {job.title}</h1>
       <p className="text-sm text-[var(--cv-muted)]">{job.companyName}{job.location ? ` · ${job.location}` : ""}</p>
 
@@ -62,11 +62,11 @@ function JobApply() {
           <span className="text-[var(--cv-muted)]">{completion}%</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
-          <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: `${completion}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: `${completion}%` }} />
         </div>
         {completion < 100 && (
           <p className="mt-2 text-xs text-[var(--cv-muted)]">
-            A complete profile improves eligibility matching. <Link to="/career-profile" className="font-semibold text-violet-400">Update profile</Link>
+            A complete profile improves eligibility matching. <Link to="/career-profile" className="font-semibold text-emerald-400">Update profile</Link>
           </p>
         )}
       </div>
@@ -80,7 +80,7 @@ function JobApply() {
           <h2 className="text-sm font-bold">Resume {job.resumeRequired && <span className="text-red-400">*</span>}</h2>
           {resumes.length === 0 ? (
             <p className="mt-2 text-sm text-[var(--cv-muted)]">
-              You have no resumes yet. <Link to="/my-resumes" className="font-semibold text-violet-400">Upload a resume</Link>.
+              You have no resumes yet. <Link to="/my-resumes" className="font-semibold text-emerald-400">Upload a resume</Link>.
             </p>
           ) : (
             <select

@@ -5,13 +5,13 @@ export default function PremiumStat({ label, value, hint, icon, accent = "violet
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-bold uppercase tracking-wider text-[var(--cv-muted)]">{label}</p>
-          <p className={`cv-premium-stat-value mt-1 text-2xl font-black ${accent === "cyan" ? "text-cyan-500" : "text-violet-500"}`}>
+          <p className={`cv-premium-stat-value mt-1 text-2xl font-black ${accent === "cyan" ? "text-lime-500" : "text-emerald-500"}`}>
             {value ?? "—"}
           </p>
           {hint && <p className="mt-1 text-sm text-[var(--cv-muted)]">{hint}</p>}
         </div>
         {icon && (
-          <span className="cv-premium-stat-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-lg">
+          <span className="cv-premium-stat-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-lg">
             {icon}
           </span>
         )}

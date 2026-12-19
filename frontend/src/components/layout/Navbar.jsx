@@ -128,7 +128,7 @@ function Navbar() {
   const mobileLinkClass = (to) =>
     `cv-mobile-nav-link px-3 rounded-xl flex items-center gap-2.5 ${
       isActive(to)
-        ? "bg-violet-500/10 text-violet-400 font-bold"
+        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold"
         : "text-[var(--cv-muted)] hover:bg-[var(--cv-surface-2)]"
     }`
 
@@ -180,9 +180,9 @@ function Navbar() {
         onClick={() => setMenuOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className="cv-profile-trigger flex items-center gap-2 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/50 transition"
+        className="cv-profile-trigger flex items-center gap-2 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-emerald-500/50 transition"
       >
-        <span className="cv-profile-avatar rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white">
+        <span className="cv-profile-avatar rounded-full grid place-items-center bg-gradient-to-br from-emerald-600 to-lime-400 text-white">
           {user.username?.slice(0, 1)?.toUpperCase() || "S"}
         </span>
         <span className="cv-profile-name">{user.username}</span>
@@ -231,12 +231,15 @@ function Navbar() {
   return (
     <nav className="cv-nav-premium cv-navbar sticky top-0 z-50 border-b">
       <div className="max-w-[1600px] mx-auto h-[68px] px-3 sm:px-5 flex items-center cv-navbar-row">
-        <Link to="/" className="shrink-0 flex items-center" aria-label="SRH CodeVerse home" onClick={() => setMoreOpen(false)}>
+        <Link to="/" className="shrink-0 flex items-center gap-2" aria-label="KodingTree home" onClick={() => setMoreOpen(false)}>
           <img
             src="/srh-codeverse-logo.png"
-            alt="SRH CodeVerse"
-            className="w-10 h-10 object-contain shrink-0 rounded-xl border border-violet-400/30 bg-slate-950/80 p-1 shadow-md shadow-violet-500/10 ring-1 ring-white/5 transition-all duration-300 hover:border-cyan-400/60"
+            alt="KodingTree logo"
+            className="w-10 h-10 object-contain shrink-0 rounded-xl border border-emerald-500/30 bg-slate-950/80 p-1 shadow-md shadow-emerald-500/10 ring-1 ring-white/5 transition-all duration-300 hover:border-lime-400/60"
           />
+          <span className="hidden sm:inline text-lg font-black tracking-tight text-emerald-800 dark:text-emerald-300">
+            KodingTree
+          </span>
         </Link>
 
         {/* Desktop: compact links + inline expansion */}

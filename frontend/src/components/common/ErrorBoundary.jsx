@@ -56,7 +56,7 @@ class ErrorBoundary extends Component {
         <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
 
         <div className="relative z-10 w-full max-w-lg text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-emerald-600 to-lime-400 font-black text-white shadow-lg">
             {"</>"}
           </span>
 

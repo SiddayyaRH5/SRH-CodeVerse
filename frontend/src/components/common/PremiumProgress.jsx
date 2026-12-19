@@ -1,5 +1,5 @@
 /** Animated, accessible progress bar driven only by real backend values. */
-export default function PremiumProgress({ value = 0, label, tone = "violet" }) {
+export default function PremiumProgress({ value = 0, label, tone = "emerald" }) {
   const safe = Math.max(0, Math.min(100, Number(value) || 0))
   return (
     <div className="w-full">
@@ -17,7 +17,7 @@ export default function PremiumProgress({ value = 0, label, tone = "violet" }) {
         aria-valuemax={100}
         aria-label={typeof label === "string" ? label : "Progress"}
       >
-        <span style={{ width: `${safe}%` }} className={tone === "cyan" ? "!bg-gradient-to-r !from-cyan-500 !to-blue-500" : ""} />
+        <span style={{ width: `${safe}%` }} className={tone === "cyan" ? "!bg-gradient-to-r !from-emerald-500 !to-lime-400" : ""} />
       </div>
     </div>
   )

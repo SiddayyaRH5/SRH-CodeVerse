@@ -221,7 +221,7 @@ function Courses() {
   return (
     <main className="cv-premium-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-8">
-        <p className="cv-kicker">SRH CODEVERSE ACADEMY</p>
+        <p className="cv-kicker">KODINGTREE ACADEMY</p>
 
         <div className="mt-3 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
@@ -353,7 +353,7 @@ function Courses() {
             <button
               type="button"
               onClick={clearFilters}
-              className="text-sm font-semibold text-violet-400 hover:text-violet-300"
+              className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
             >
               Clear filters
             </button>
@@ -383,9 +383,9 @@ function Courses() {
               <Link
                 key={course.slug}
                 to={`/courses/${course.slug}`}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--cv-border)] bg-[var(--cv-surface)] transition duration-200 hover:-translate-y-1 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/10 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--cv-border)] bg-[var(--cv-surface)] transition duration-200 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-950/10 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
-                <div className="relative aspect-video overflow-hidden border-b border-[var(--cv-border)] bg-gradient-to-br from-violet-600/15 via-[var(--cv-surface-2)] to-cyan-500/10">
+                <div className="relative aspect-video overflow-hidden border-b border-[var(--cv-border)] bg-gradient-to-br from-emerald-600/15 via-[var(--cv-surface-2)] to-lime-400/10">
                   {image && !imageFailed ? (
                     <img
                       src={image}
@@ -400,7 +400,7 @@ function Courses() {
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600/20 to-cyan-500/10 text-violet-300">
+                    <div className="flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600/20 to-lime-400/10 text-emerald-700 dark:text-emerald-300">
                       <Icon size={52} strokeWidth={1.6} aria-hidden="true" />
                     </div>
                   )}
@@ -435,12 +435,12 @@ function Courses() {
                     )}
                   </div>
 
-                  <h2 className="text-xl font-black leading-snug transition group-hover:text-violet-400">
+                  <h2 className="text-xl font-black leading-snug transition group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
                     {course.title}
                   </h2>
 
                   <p className="mt-2 text-sm font-semibold text-[var(--cv-muted)]">
-                    By {course.instructor || "SRH CodeVerse"}
+                    By {course.instructor || "KodingTree"}
                   </p>
 
                   <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-[var(--cv-muted)]">
@@ -469,7 +469,7 @@ function Courses() {
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-lime-400 transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
@@ -479,7 +479,7 @@ function Courses() {
                     <span className="text-base font-black text-[var(--cv-text-primary)]">
                       {paid ? formatPrice(course) : "FREE"}
                     </span>
-                    <span className="flex items-center gap-2 text-sm font-bold text-violet-400">
+                    <span className="flex items-center gap-2 text-sm font-bold text-emerald-700 dark:text-emerald-300">
                       View course
                       <span className="transition-transform group-hover:translate-x-1">→</span>
                     </span>
@@ -491,7 +491,7 @@ function Courses() {
         </section>
       ) : (
         <section className="rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] px-6 py-16 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-2xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-2xl">
             🔎
           </div>
           <h2 className="mt-4 text-lg font-bold">No matching courses</h2>

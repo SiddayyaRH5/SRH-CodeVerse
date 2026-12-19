@@ -90,7 +90,7 @@ function CareerProfile() {
           <span>Profile completion</span><span>{completion}%</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
-          <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: `${completion}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: `${completion}%` }} />
         </div>
       </div>
 

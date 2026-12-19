@@ -195,7 +195,7 @@ function StudentAssessments() {
                 <p className="text-[14px] font-black">{attempt.assessmentTitle}</p>
                 <p className="text-[11px] text-[var(--cv-muted)]">Attempt {attempt.attemptNumber} · {answeredCount}/{attempt.questions.length} answered</p>
               </div>
-              <span className={`rounded-full px-3 py-1 font-mono text-[13px] font-bold ${remaining != null && remaining < 60 ? "bg-red-400/20 text-red-300" : "bg-violet-500/15 text-violet-200"}`}
+              <span className={`rounded-full px-3 py-1 font-mono text-[13px] font-bold ${remaining != null && remaining < 60 ? "bg-red-400/20 text-red-300" : "bg-emerald-500/15 text-emerald-200"}`}
                 aria-live="polite" aria-label="Time remaining">
                 ⏱ {formatTime(remaining)}
               </span>
@@ -209,7 +209,7 @@ function StudentAssessments() {
                   <button key={question.id} type="button" onClick={() => setCurrentIndex(index)}
                     aria-label={`Question ${index + 1}${answered ? " (answered)" : ""}${answer?.markedForReview ? " (marked)" : ""}`}
                     className={`h-8 w-8 rounded-lg border text-[11px] font-bold transition ${
-                      index === currentIndex ? "border-violet-400 bg-violet-500/20"
+                      index === currentIndex ? "border-emerald-400 bg-emerald-500/20"
                         : answered ? "border-emerald-400/50 bg-emerald-400/10 text-emerald-300"
                           : "border-[var(--cv-border)] text-[var(--cv-muted)]"
                     } ${answer?.markedForReview ? "ring-1 ring-amber-400" : ""}`}>
@@ -229,7 +229,7 @@ function StudentAssessments() {
                 {(currentQuestion.type === "SINGLE_CHOICE" || currentQuestion.type === "TRUE_FALSE") && (
                   <div className="space-y-2">
                     {(currentQuestion.options || []).map((option) => (
-                      <label key={option} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--cv-border)] p-2.5 text-[13px] hover:border-violet-400/50">
+                      <label key={option} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--cv-border)] p-2.5 text-[13px] hover:border-emerald-400/50">
                         <input type="radio" name={`question-${currentQuestion.id}`} className="cv-check"
                           checked={(currentAnswer.selectedOptions || []).includes(option)}
                           onChange={() => toggleOption(currentQuestion, option)} />
@@ -241,7 +241,7 @@ function StudentAssessments() {
                 {currentQuestion.type === "MULTIPLE_SELECT" && (
                   <div className="space-y-2">
                     {(currentQuestion.options || []).map((option) => (
-                      <label key={option} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--cv-border)] p-2.5 text-[13px] hover:border-violet-400/50">
+                      <label key={option} className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--cv-border)] p-2.5 text-[13px] hover:border-emerald-400/50">
                         <input type="checkbox" className="cv-check"
                           checked={(currentAnswer.selectedOptions || []).includes(option)}
                           onChange={() => toggleOption(currentQuestion, option)} />
@@ -326,7 +326,7 @@ function StudentAssessments() {
                       <p className="mt-1 text-emerald-300">Correct answer: {answer.correctAnswer.join(", ")}</p>
                     )}
                     {answer.explanation && <p className="mt-1 text-[var(--cv-muted)]">{answer.explanation}</p>}
-                    {answer.feedback && <p className="mt-1 text-violet-300">Trainer feedback: {answer.feedback}</p>}
+                    {answer.feedback && <p className="mt-1 text-emerald-300">Trainer feedback: {answer.feedback}</p>}
                   </li>
                 ))}
               </ul>
@@ -396,7 +396,7 @@ function StudentAssessments() {
                 {assessments.map((assessment) => (
                   <li key={assessment.id}>
                     <button type="button" onClick={() => open(assessment.id)}
-                      className="cv-panel h-full w-full rounded-2xl p-4 text-left transition hover:-translate-y-0.5 hover:border-violet-400/40">
+                      className="cv-panel h-full w-full rounded-2xl p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-400/40">
                       <div className="flex items-start justify-between gap-2">
                         <h2 className="text-[15px] font-bold">{assessment.title}</h2>
                         <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${AVAILABILITY_BADGE[assessment.availability] || ""}`}>

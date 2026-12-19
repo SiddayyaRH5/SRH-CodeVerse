@@ -87,8 +87,8 @@ function TrainerApplicationsAdmin() {
               onClick={() => setStatus(filter)}
               className={`rounded-full border px-3 py-1.5 text-[12px] font-bold transition ${
                 status === filter
-                  ? "border-violet-500/70 bg-violet-500/15 text-violet-200"
-                  : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-violet-400/50"
+                  ? "border-emerald-500/70 bg-emerald-500/15 text-emerald-200"
+                  : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-emerald-400/50"
               }`}
             >
               {filter.replace("_", " ")}
@@ -118,8 +118,8 @@ function TrainerApplicationsAdmin() {
                         setSelected(application)
                         setNote("")
                       }}
-                      className={`flex w-full flex-col gap-1 p-3.5 text-left transition hover:bg-violet-500/10 ${
-                        selected?.id === application.id ? "bg-violet-500/10" : ""
+                      className={`flex w-full flex-col gap-1 p-3.5 text-left transition hover:bg-emerald-500/10 ${
+                        selected?.id === application.id ? "bg-emerald-500/10" : ""
                       }`}
                     >
                       <span className="flex flex-wrap items-center gap-2">

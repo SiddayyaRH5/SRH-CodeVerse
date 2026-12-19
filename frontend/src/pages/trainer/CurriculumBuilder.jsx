@@ -51,8 +51,8 @@ const STATUS_STYLES = {
 }
 
 const TYPE_STYLES = {
-  VIDEO: "bg-cyan-400/15 text-cyan-300",
-  CODING: "bg-violet-400/15 text-violet-300",
+  VIDEO: "bg-lime-400/15 text-lime-300",
+  CODING: "bg-emerald-400/15 text-emerald-300",
   TEXT: "bg-slate-400/15 text-slate-300",
 }
 
@@ -232,7 +232,7 @@ function CurriculumBuilder() {
       <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+            <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-300">
               ← Back to courses
             </Link>
             <h1 className="mt-2 text-[26px] font-black tracking-tight sm:text-[30px]">
@@ -245,7 +245,7 @@ function CurriculumBuilder() {
                 </span>
                 <span>{totalLessons} lesson{totalLessons === 1 ? "" : "s"}</span>
                 <span>{modules.length} module{modules.length === 1 ? "" : "s"}</span>
-                <span aria-live="polite" className="text-violet-300">
+                <span aria-live="polite" className="text-emerald-300">
                   {saveState === "saving" ? "Saving…" : saveState === "saved" ? "All changes saved" : ""}
                 </span>
               </div>
@@ -278,7 +278,7 @@ function CurriculumBuilder() {
                 <button
                   type="button"
                   onClick={() => setModuleDraft({ mode: "create", title: "", description: "" })}
-                  className="text-[12px] font-bold text-violet-400 hover:text-cyan-300"
+                  className="text-[12px] font-bold text-emerald-400 hover:text-lime-300"
                 >
                   + Add module
                 </button>
@@ -299,8 +299,8 @@ function CurriculumBuilder() {
                       key={module.id}
                       className={`rounded-xl border p-2.5 transition ${
                         module.id === selectedModuleId
-                          ? "border-violet-500/60 bg-violet-500/10"
-                          : "border-[var(--cv-border)] hover:border-violet-400/40"
+                          ? "border-emerald-500/60 bg-emerald-500/10"
+                          : "border-[var(--cv-border)] hover:border-emerald-400/40"
                       }`}
                     >
                       <button
@@ -354,13 +354,13 @@ function CurriculumBuilder() {
 
               {moduleDraft && (
                 <form
-                  className="mt-3 space-y-2 rounded-xl border border-violet-500/40 bg-violet-500/5 p-3"
+                  className="mt-3 space-y-2 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3"
                   onSubmit={(event) => {
                     event.preventDefault()
                     saveModule()
                   }}
                 >
-                  <p className="text-[12px] font-bold text-violet-300">
+                  <p className="text-[12px] font-bold text-emerald-300">
                     {moduleDraft.mode === "edit" ? "Rename module" : "New module"}
                   </p>
                   <label className={LABEL} htmlFor="module-title">Module title *</label>
@@ -469,7 +469,7 @@ function CurriculumBuilder() {
                             type="button"
                             onClick={() => openEditLesson(selectedModule.id, lesson)}
                             aria-label={`Edit lesson ${lesson.title}`}
-                            className="text-[12px] font-bold text-violet-400 hover:text-cyan-300"
+                            className="text-[12px] font-bold text-emerald-400 hover:text-lime-300"
                           >
                             Edit
                           </button>
@@ -491,13 +491,13 @@ function CurriculumBuilder() {
               {/* Lesson editor */}
               {lessonEditor && (
                 <form
-                  className="mt-4 space-y-2 rounded-xl border border-violet-500/40 bg-violet-500/5 p-3"
+                  className="mt-4 space-y-2 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-3"
                   onSubmit={(event) => {
                     event.preventDefault()
                     saveLesson()
                   }}
                 >
-                  <p className="text-[13px] font-bold text-violet-300">
+                  <p className="text-[13px] font-bold text-emerald-300">
                     {lessonEditor.mode === "edit" ? "Edit lesson" : "New lesson"}
                   </p>
                   <div>

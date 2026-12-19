@@ -76,7 +76,7 @@ function Settings() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] px-4 py-3 text-[var(--color-text-primary)] outline-none transition focus:border-[var(--color-forge-500)] focus:ring-2 focus:ring-violet-500/20"
+    "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] px-4 py-3 text-[var(--color-text-primary)] outline-none transition focus:border-[var(--color-forge-500)] focus:ring-2 focus:ring-emerald-500/20"
 
   const messageClass = (type) =>
     `mb-3 rounded-lg px-3 py-2 text-sm ${

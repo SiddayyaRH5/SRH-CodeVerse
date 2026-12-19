@@ -38,7 +38,7 @@ function SavedJobs() {
       {!loading && saved.length === 0 && (
         <div className="mt-6 rounded-2xl border border-dashed border-[var(--cv-border)] p-10 text-center">
           <p className="font-semibold">No saved jobs yet</p>
-          <Link to="/jobs" className="mt-2 inline-block text-sm font-semibold text-violet-400">Browse jobs →</Link>
+          <Link to="/jobs" className="mt-2 inline-block text-sm font-semibold text-emerald-400">Browse jobs →</Link>
         </div>
       )}
 
@@ -46,7 +46,7 @@ function SavedJobs() {
         {saved.map((item) => (
           <li key={item.jobId} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-4">
             <div>
-              <Link to={`/jobs/${item.jobId}`} className="font-bold hover:text-violet-400">{item.title}</Link>
+              <Link to={`/jobs/${item.jobId}`} className="font-bold hover:text-emerald-400">{item.title}</Link>
               <p className="text-sm text-[var(--cv-muted)]">{item.companyName}{item.location ? ` · ${item.location}` : ""}</p>
             </div>
             <div className="flex gap-2">

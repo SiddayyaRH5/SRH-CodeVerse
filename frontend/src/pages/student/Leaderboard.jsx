@@ -77,7 +77,7 @@ function Leaderboard() {
     <main className="cv-leaderboard-home cv-premium-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Page header */}
       <header className="cv-leaderboard-hero mb-8">
-        <p className="text-sm font-bold uppercase tracking-[0.22em] text-violet-400">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-emerald-400">
           CODEVERSE COMMUNITY
         </p>
 
@@ -118,7 +118,7 @@ function Leaderboard() {
         </section>
       ) : entries.length === 0 ? (
         <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-6 py-16 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-500/10 text-3xl">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">
             🏆
           </div>
           <h2 className="mt-5 text-xl font-bold">Your journey starts here</h2>
@@ -212,7 +212,7 @@ function Leaderboard() {
                   {entries.length} {entries.length === 1 ? "participant" : "participants"}
                 </p>
               </div>
-              <span className="w-fit rounded-full bg-violet-500/10 px-3 py-1.5 text-sm font-semibold text-violet-400">
+              <span className="w-fit rounded-full bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-400">
                 Live standings
               </span>
             </div>
@@ -233,8 +233,8 @@ function Leaderboard() {
                         <div
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-black ${
                             medal
-                              ? "bg-violet-500/10 text-xl"
-                              : "bg-[var(--color-bg-tertiary)] text-sm text-violet-400"
+                              ? "bg-emerald-500/10 text-xl"
+                              : "bg-[var(--color-bg-tertiary)] text-sm text-emerald-400"
                           }`}
                         >
                           {medal || `#${entry.rank}`}

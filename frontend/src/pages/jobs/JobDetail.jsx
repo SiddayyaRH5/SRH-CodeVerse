@@ -57,13 +57,13 @@ function JobDetail() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/jobs" className="text-xs font-semibold text-[var(--cv-muted)] hover:text-violet-400">← Back to jobs</Link>
+      <Link to="/jobs" className="text-xs font-semibold text-[var(--cv-muted)] hover:text-emerald-400">← Back to jobs</Link>
 
       <header className="mt-4 flex flex-wrap items-start gap-4 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-6">
         {job.companyLogoUrl ? (
           <img src={job.companyLogoUrl} alt={`${job.companyName} logo`} className="h-16 w-16 rounded-xl border border-[var(--cv-border)] object-contain p-1" />
         ) : (
-          <span className="grid h-16 w-16 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 text-2xl font-black text-white">
+          <span className="grid h-16 w-16 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-lime-400 text-2xl font-black text-white">
             {(job.companyName || "?").slice(0, 1).toUpperCase()}
           </span>
         )}
@@ -96,7 +96,7 @@ function JobDetail() {
             <h3 className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--cv-muted)]">Required</h3>
             <div className="mt-2 flex flex-wrap gap-2">
               {job.requiredSkills?.length ? job.requiredSkills.map((skill) => (
-                <span key={skill} className="rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-1 text-xs font-medium text-violet-300">{skill}</span>
+                <span key={skill} className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">{skill}</span>
               )) : <span className="text-sm text-[var(--cv-muted)]">No specific skills listed.</span>}
             </div>
             {job.preferredSkills?.length > 0 && (
@@ -104,7 +104,7 @@ function JobDetail() {
                 <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-[var(--cv-muted)]">Preferred</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {job.preferredSkills.map((skill) => (
-                    <span key={skill} className="rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300">{skill}</span>
+                    <span key={skill} className="rounded-full border border-lime-500/25 bg-lime-500/10 px-2.5 py-1 text-xs font-medium text-lime-300">{skill}</span>
                   ))}
                 </div>
               </>

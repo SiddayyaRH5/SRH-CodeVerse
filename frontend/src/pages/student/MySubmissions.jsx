@@ -115,7 +115,7 @@ function MySubmissions() {
       <section className="mb-8 overflow-hidden rounded-3xl border border-[var(--cv-border,rgba(128,128,128,0.2))] bg-[var(--cv-surface,#ffffff)] p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-violet-500">
+            <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-emerald-500">
               Your coding journey
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -138,7 +138,7 @@ function MySubmissions() {
             </button>
             <Link
               to="/problems"
-              className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+              className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
               Practice problems
             </Link>
@@ -174,14 +174,14 @@ function MySubmissions() {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search problem or submitted code..."
             aria-label="Search submissions"
-            className="min-w-0 flex-1 rounded-xl border border-[var(--cv-border,rgba(128,128,128,0.25))] bg-transparent px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+            className="min-w-0 flex-1 rounded-xl border border-[var(--cv-border,rgba(128,128,128,0.25))] bg-transparent px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
           />
 
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter by submission status"
-            className="rounded-xl border border-[var(--cv-border,rgba(128,128,128,0.25))] bg-[var(--cv-surface,#ffffff)] px-4 py-3 text-sm outline-none focus:border-violet-500"
+            className="rounded-xl border border-[var(--cv-border,rgba(128,128,128,0.25))] bg-[var(--cv-surface,#ffffff)] px-4 py-3 text-sm outline-none focus:border-emerald-500"
           >
             <option value="ALL">All statuses</option>
             <option value="PASSED">Passed</option>
@@ -199,7 +199,7 @@ function MySubmissions() {
             <button
               type="button"
               onClick={loadSubmissions}
-              className="mt-4 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+              className="mt-4 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
             >
               Try again
             </button>
@@ -240,7 +240,7 @@ function MySubmissions() {
                       <td className="max-w-xs px-5 py-5">
                         <Link
                           to={`/problems/${item.problemId}`}
-                          className="font-semibold hover:text-violet-600"
+                          className="font-semibold hover:text-emerald-600"
                         >
                           {item.problemTitle || `Problem #${item.problemId}`}
                         </Link>
@@ -276,7 +276,7 @@ function MySubmissions() {
                     <div className="min-w-0">
                       <Link
                         to={`/problems/${item.problemId}`}
-                        className="font-semibold hover:text-violet-600"
+                        className="font-semibold hover:text-emerald-600"
                       >
                         {item.problemTitle || `Problem #${item.problemId}`}
                       </Link>

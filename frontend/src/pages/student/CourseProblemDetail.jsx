@@ -113,7 +113,7 @@ export default function CourseProblemDetail() {
         {/* Problem description */}
         <section className="cv-section-panel rounded-2xl p-6 min-w-0">
           <div className="flex justify-between gap-3">
-            <span className="text-sm font-black text-violet-500">
+            <span className="text-sm font-black text-emerald-700 dark:text-emerald-300">
               {problem.topic || 'Practice'}
             </span>
             <span className="text-sm font-bold">
@@ -170,7 +170,7 @@ export default function CourseProblemDetail() {
         <section className="cv-section-panel rounded-2xl p-5 min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-black">Coding Workspace</h2>
-            <span className="text-sm font-bold text-violet-500">
+            <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300">
               Java
             </span>
           </div>
@@ -183,7 +183,7 @@ export default function CourseProblemDetail() {
                 setOutput('')
                 setResult(null)
               }}
-              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-violet-500"
+              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-emerald-500"
             >
               Reset code
             </button>
@@ -193,7 +193,7 @@ export default function CourseProblemDetail() {
               onClick={() => {
                 navigator.clipboard?.writeText(code)
               }}
-              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-violet-500"
+              className="px-3 py-2 rounded-lg border border-[var(--cv-border)] text-sm font-bold hover:border-emerald-500"
             >
               Copy code
             </button>
@@ -226,7 +226,7 @@ export default function CourseProblemDetail() {
             value={customInput}
             onChange={(event) => setCustomInput(event.target.value)}
             spellCheck={false}
-            className="w-full min-h-[90px] rounded-xl p-3 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full min-h-[90px] rounded-xl p-3 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             placeholder="Enter input for your program..."
           />
 
@@ -235,7 +235,7 @@ export default function CourseProblemDetail() {
               type="button"
               disabled={!!action || !code.trim()}
               onClick={() => handleCodeAction('run')}
-              className="rounded-xl px-5 py-3 bg-violet-600 text-white font-bold hover:bg-violet-700 disabled:opacity-50"
+              className="rounded-xl px-5 py-3 bg-emerald-600 text-white font-bold hover:bg-emerald-700 disabled:opacity-50"
             >
               {action === 'run' ? 'Running...' : '▶ Run Code'}
             </button>
@@ -244,7 +244,7 @@ export default function CourseProblemDetail() {
               type="button"
               disabled={!!action || !code.trim()}
               onClick={() => handleCodeAction('submit')}
-              className="rounded-xl px-5 py-3 border border-violet-500 text-violet-500 font-bold hover:bg-violet-500/10 disabled:opacity-50"
+              className="rounded-xl px-5 py-3 border border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-500/10 disabled:opacity-50"
             >
               {action === 'submit' ? 'Submitting...' : '✓ Submit Solution'}
             </button>

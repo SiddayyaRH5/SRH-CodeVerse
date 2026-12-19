@@ -35,23 +35,43 @@ function Footer() {
 
   useEffect(() => {
     const node = footerRef.current
-    if (!node) return
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduce) {
-      setVisible(true)
-      return
+    if (!node) return undefined
+
+    let cancelled = false
+    const reveal = () => {
+      if (!cancelled) setVisible(true)
     }
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    // Keep the footer readable when animations are disabled or when the
+    // observer API is unavailable (for example in older browsers/jsdom).
+    if (reduceMotion || typeof IntersectionObserver !== "function") {
+      reveal()
+      return () => {
+        cancelled = true
+      }
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true)
+        if (cancelled) return
+        if (entries.some((entry) => entry.isIntersecting)) {
+          reveal()
           observer.disconnect()
         }
       },
       { threshold: 0.12 }
     )
     observer.observe(node)
-    return () => observer.disconnect()
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
   }, [])
 
   const exploreLinks = [

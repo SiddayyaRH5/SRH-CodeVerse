@@ -71,9 +71,9 @@ function SocialButtons() {
           style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
           className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-4 !py-2.5 text-[13px] font-medium
             transform transition-all duration-500 ease-out
-            hover:-translate-y-0.5 hover:border-violet-400/60 hover:shadow-lg hover:shadow-violet-500/20
+            hover:-translate-y-0.5 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/20
             active:translate-y-0 active:scale-[0.98]
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50
             before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-full
             before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent
             before:transition-transform before:duration-700 hover:before:translate-x-[250%]
@@ -308,7 +308,7 @@ function StudentForm() {
             <div className="mt-2 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
                 <div
-                  className={`h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all ${
+                  className={`h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all ${
                     strength === "Strong" ? "w-full" : strength === "Good" ? "w-2/3" : "w-1/3"
                   }`}
                 />
@@ -319,7 +319,7 @@ function StudentForm() {
         </div>
         <button
           disabled={loading}
-          className="cv-primary-btn w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+          className="cv-primary-btn w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
         >
           {loading ? "Creating account..." : "Create Student Account"} →
         </button>
@@ -357,9 +357,9 @@ function Register() {
               <br />
               Practice.
               <br />
-              <span className="text-cyan-200">Build.</span>
+              <span className="text-lime-200">Build.</span>
               <br />
-              <span className="text-violet-100">Grow.</span>
+              <span className="text-emerald-100">Grow.</span>
             </h1>
             <p className="mt-3 leading-6 text-white/80">
               Join SRH CodeVerse and turn every solved problem into progress you can see.
@@ -373,7 +373,7 @@ function Register() {
               <br />
               <span className="inline-block pl-4">
                 <span className="text-pink-200">"path"</span>:{" "}
-                <span className="text-cyan-200">"Full Stack Developer"</span>,
+                <span className="text-lime-200">"Full Stack Developer"</span>,
               </span>
               <br />
               <span className="inline-block pl-4">
@@ -381,7 +381,7 @@ function Register() {
               </span>
               <br />
               <span className="inline-block pl-4">
-                <span className="text-pink-200">"next"</span>: <span className="text-cyan-200">"Spring Boot"</span>
+                <span className="text-pink-200">"next"</span>: <span className="text-lime-200">"Spring Boot"</span>
               </span>
               <br />
               {"}"}
@@ -392,7 +392,7 @@ function Register() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-lime-400 font-black text-white shadow-lg">
                 {"</>"}
               </span>
               <span className="leading-none">
@@ -402,7 +402,7 @@ function Register() {
             </Link>
             <span className="text-sm text-[var(--cv-muted)]">
               Already here?{" "}
-              <Link to="/login" className="font-bold text-violet-500 transition hover:text-cyan-400">
+              <Link to="/login" className="font-bold text-emerald-500 transition hover:text-lime-400">
                 Login
               </Link>
             </span>
@@ -429,10 +429,10 @@ function Register() {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setAccountType(type.id)}
-                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 ${
+                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
                       selected
-                        ? "-translate-y-0.5 border-violet-500/70 bg-violet-500/15 shadow-lg shadow-violet-500/20"
-                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-violet-400/50 hover:shadow-md hover:shadow-violet-500/10"
+                        ? "-translate-y-0.5 border-emerald-500/70 bg-emerald-500/15 shadow-lg shadow-emerald-500/20"
+                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-emerald-400/50 hover:shadow-md hover:shadow-emerald-500/10"
                     }`}
                   >
                     <span className="text-[13px] font-bold">{type.title}</span>
@@ -441,7 +441,7 @@ function Register() {
                     </span>
                     {selected && (
                       <span
-                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-lime-400 shadow-[0_0_8px_rgba(163,230,53,0.8)]"
                         aria-hidden="true"
                       />
                     )}

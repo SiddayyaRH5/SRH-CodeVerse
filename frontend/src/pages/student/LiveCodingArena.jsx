@@ -71,10 +71,10 @@ const DARK = {
   "--ar-page": "#070b14", "--ar-panel": "#0a0f1c", "--ar-control": "#0f1626", "--ar-card": "#0d1424",
   "--ar-tag": "#101a2e", "--ar-hover": "#141d33", "--ar-line": "rgba(255,255,255,.06)", "--ar-line2": "rgba(255,255,255,.12)",
   "--ar-strong": "#ffffff", "--ar-text": "#e2e8f0", "--ar-body": "#cbd5e1", "--ar-muted": "#94a3b8",
-  "--ar-green": "#34d399", "--ar-red": "#fb7185", "--ar-amber": "#fbbf24", "--ar-blue": "#60a5fa",
-  "--ar-accent-bg": "rgba(59,130,246,.10)", "--ar-accent-line": "rgba(59,130,246,.35)",
+  "--ar-green": "#34d399", "--ar-red": "#fb7185", "--ar-amber": "#fbbf24", "--ar-blue": "#4ade80",
+  "--ar-accent-bg": "rgba(74,222,128,.10)", "--ar-accent-line": "rgba(74,222,128,.35)",
   "--ar-primary": "linear-gradient(#059669,#059669)",
-  "--ar-logo-bg": "linear-gradient(rgba(59,130,246,.10),rgba(59,130,246,.10))", "--ar-logo-line": "rgba(59,130,246,.40)", "--ar-logo-fg": "#60a5fa",
+  "--ar-logo-bg": "linear-gradient(rgba(74,222,128,.10),rgba(74,222,128,.10))", "--ar-logo-line": "rgba(74,222,128,.40)", "--ar-logo-fg": "#4ade80",
 }
 // Light palette follows the CodeVerse reference: pale slate page, white rounded cards,
 // navy text, violet accent and the violet-to-cyan brand gradient on primary buttons.
@@ -82,10 +82,10 @@ const LIGHT = {
   "--ar-page": "#f8fafc", "--ar-panel": "#ffffff", "--ar-control": "#ffffff", "--ar-card": "#f8fafc",
   "--ar-tag": "#f1f5f9", "--ar-hover": "#f1f5f9", "--ar-line": "#e2e8f0", "--ar-line2": "#e2e8f0",
   "--ar-strong": "#0f172a", "--ar-text": "#1e293b", "--ar-body": "#475569", "--ar-muted": "#64748b",
-  "--ar-green": "#059669", "--ar-red": "#e11d48", "--ar-amber": "#b45309", "--ar-blue": "#6d28d9",
-  "--ar-accent-bg": "rgba(124,58,237,.08)", "--ar-accent-line": "rgba(124,58,237,.30)",
-  "--ar-primary": "linear-gradient(90deg,#6d28d9 0%,#4f46e5 50%,#06b6d4 100%)",
-  "--ar-logo-bg": "linear-gradient(135deg,#6d28d9,#4f46e5 55%,#06b6d4)", "--ar-logo-line": "transparent", "--ar-logo-fg": "#ffffff",
+  "--ar-green": "#059669", "--ar-red": "#e11d48", "--ar-amber": "#b45309", "--ar-blue": "#059669",
+  "--ar-accent-bg": "rgba(22,163,74,.08)", "--ar-accent-line": "rgba(22,163,74,.30)",
+  "--ar-primary": "linear-gradient(90deg,#059669 0%,#15803d 50%,#84cc16 100%)",
+  "--ar-logo-bg": "linear-gradient(135deg,#059669,#15803d 55%,#84cc16)", "--ar-logo-line": "transparent", "--ar-logo-fg": "#ffffff",
 }
 
 // Detects the app's current theme: explicit marker on <html>/<body>, then the

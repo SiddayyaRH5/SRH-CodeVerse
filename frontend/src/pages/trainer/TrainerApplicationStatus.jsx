@@ -158,7 +158,7 @@ function TrainerApplicationStatus() {
 
         <p className="mt-4 text-center text-[13px] text-[var(--cv-muted)]">
           Already approved?{" "}
-          <Link to="/login" className="font-bold text-violet-500 transition hover:text-cyan-400">
+          <Link to="/login" className="font-bold text-emerald-500 transition hover:text-lime-400">
             Login
           </Link>
         </p>

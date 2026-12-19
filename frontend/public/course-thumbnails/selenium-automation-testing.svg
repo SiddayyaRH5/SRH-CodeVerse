@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Selenium course thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1225"/><stop offset="1" stop-color="#151d38"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#10b981" stop-opacity=".38"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1010" cy="360" r="350" fill="url(#glow)"/>
+  <path d="M0 610 Q320 540 640 640 T1280 600 V720 H0 Z" fill="#ffffff" opacity=".035"/>
+  <rect x="72" y="66" width="10" height="48" rx="5" fill="url(#accent)"/>
+  <text x="102" y="102" fill="#93a4c2" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="4">SRH CODEVERSE</text>
+  <text x="70" y="300" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800">Selenium</text>
+  <text x="74" y="362" fill="#b8c6dd" font-family="Arial, Helvetica, sans-serif" font-size="27">Automation Testing</text>
+  <text x="74" y="644" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">LEARN - PRACTICE - BUILD - GROW</text>
+  <g transform="translate(845 175)"><rect x="55" y="45" width="225" height="225" rx="48" fill="url(#accent)" opacity=".92"/>
+      <text x="167" y="212" text-anchor="middle" fill="#fff" font-family="Arial" font-size="88" font-weight="800">Se</text>
+      <circle cx="55" cy="45" r="12" fill="#fff" opacity=".85"/><circle cx="280" cy="270" r="12" fill="#fff" opacity=".6"/></g>
+</svg>

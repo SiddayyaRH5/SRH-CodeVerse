@@ -4,7 +4,7 @@
    ============================================================ */
 
 .cv-practice-page {
-  --practice-navy: #080d1b;
+  --practice-navy: #06110b;
   --practice-navy-2: #0b1220;
   --practice-surface: #111827;
   --practice-surface-2: #151e30;
@@ -14,10 +14,10 @@
   --practice-text: #f1f5f9;
   --practice-text-secondary: #a8b3c7;
   --practice-text-muted: #718096;
-  --practice-purple: #8b5cf6;
-  --practice-cyan: #22d3ee;
-  --practice-accent-soft: rgba(139, 92, 246, 0.12);
-  --practice-cyan-soft: rgba(34, 211, 238, 0.1);
+  --practice-purple: #22c55e;
+  --practice-cyan: #bef264;
+  --practice-accent-soft: rgba(34,197,94, 0.12);
+  --practice-cyan-soft: rgba(163,230,53, 0.1);
   --practice-danger: #f87171;
   --practice-success: #34d399;
   color: var(--practice-text);
@@ -34,8 +34,8 @@
   --practice-text: #0f172a;
   --practice-text-secondary: #475569;
   --practice-text-muted: #64748b;
-  --practice-accent-soft: rgba(124, 58, 237, 0.08);
-  --practice-cyan-soft: rgba(6, 182, 212, 0.08);
+  --practice-accent-soft: rgba(22,163,74, 0.08);
+  --practice-cyan-soft: rgba(132,204,22, 0.08);
 }
 
 /* Shared professional type + spacing inside Practice only */
@@ -53,7 +53,7 @@
 .cv-practice-page .cv-mobile-tabs { gap: 8px; margin-bottom: 12px; padding: 4px; border:1px solid var(--practice-border); border-radius:12px; background:var(--practice-surface); }
 .cv-practice-page .cv-mobile-tabs button { min-height:40px; border:1px solid transparent; border-radius:9px; background:transparent; color:var(--practice-text-secondary); font-weight:700; }
 .cv-practice-page .cv-mobile-tabs button:hover { background:var(--practice-surface-2); }
-.cv-practice-page .cv-mobile-tabs .bg-\[var\(--color-forge-500\)\] { background:var(--practice-accent-soft); border-color:rgba(139,92,246,.32); color:var(--practice-text); }
+.cv-practice-page .cv-mobile-tabs .bg-\[var\(--color-forge-500\)\] { background:var(--practice-accent-soft); border-color:rgba(34,197,94,.32); color:var(--practice-text); }
 
 /* Two-panel workspace + optional CSS resizable panels */
 .cv-practice-page .cv-practice-workspace { display:grid; grid-template-columns:minmax(340px,.92fr) minmax(430px,1.18fr); gap:14px; width:100%; max-width:1800px; margin-inline:auto; height:calc(100vh - 112px); min-height:560px; }
@@ -94,8 +94,8 @@
 .cv-practice-page .cv-editor-toolbar { flex:0 0 auto; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--practice-border); background:var(--practice-navy-2); }
 .cv-practice-page .cv-editor-toolbar > * { min-width:0; }
 .cv-practice-page .cv-editor-toolbar .cv-toolbar-button, .cv-practice-page .cv-editor-toolbar button { min-height:34px; border:1px solid var(--practice-border); border-radius:8px; background:var(--practice-surface-2); color:var(--practice-text-secondary); font-size:.78rem; font-weight:700; padding:6px 11px; }
-.cv-practice-page .cv-editor-toolbar .cv-toolbar-button--primary { border-color:rgba(139,92,246,.45); background:rgba(124,58,237,.18); color:var(--practice-text); }
-.cv-practice-page .cv-editor-toolbar .cv-toolbar-button--primary:not(:disabled):hover { background:rgba(124,58,237,.28); border-color:rgba(139,92,246,.7); }
+.cv-practice-page .cv-editor-toolbar .cv-toolbar-button--primary { border-color:rgba(34,197,94,.45); background:rgba(22,163,74,.18); color:var(--practice-text); }
+.cv-practice-page .cv-editor-toolbar .cv-toolbar-button--primary:not(:disabled):hover { background:rgba(22,163,74,.28); border-color:rgba(34,197,94,.7); }
 .cv-practice-page .cv-editor-toolbar button:not(:disabled):hover { color:var(--practice-text); background:var(--practice-surface-3); }
 .cv-practice-page .cv-select-native select { min-height:34px; max-width:176px; border:1px solid var(--practice-border); border-radius:8px; background:var(--practice-surface); color:var(--practice-text); font-size:.78rem; padding:6px 28px 6px 9px; }
 .cv-practice-page .cv-editor-shell .flex-1 { flex:1 1 0; min-height:0; }
@@ -108,7 +108,7 @@
 .cv-practice-page .cv-practice-output { flex:0 0 auto; max-height:32dvh; overflow-y:auto; border-top:1px solid var(--practice-border); padding:12px 14px; background:var(--practice-navy-2); }
 .cv-practice-page .cv-practice-output h3, .cv-practice-page .cv-practice-output p { margin-top:0; }
 .cv-practice-page .cv-practice-output pre { margin:4px 0; padding:8px; border-radius:7px; background:var(--practice-navy); }
-.cv-practice-page .cv-practice-paste-warning { border-bottom:1px solid rgba(139,92,246,.3); background:var(--practice-accent-soft); padding:8px 14px; color:var(--practice-text-secondary); font-size:.78rem; }
+.cv-practice-page .cv-practice-paste-warning { border-bottom:1px solid rgba(34,197,94,.3); background:var(--practice-accent-soft); padding:8px 14px; color:var(--practice-text-secondary); font-size:.78rem; }
 
 /* ===================== Practice AI Mentor ===================== */
 .cv-practice-page .cv-ai-mentor { margin-top:24px; border:1px solid var(--practice-border); border-radius:12px; background:var(--practice-surface); overflow:hidden; }
@@ -120,12 +120,12 @@
 .cv-practice-page .cv-ai-mentor .cv-mentor-panel { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; overflow:hidden; background:var(--practice-navy-2); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-mode-row { display:flex; flex:0 0 auto; flex-wrap:wrap; gap:6px; padding:9px 12px; border-bottom:1px solid var(--practice-border); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-mode { min-height:30px; padding:4px 9px; border:1px solid var(--practice-border); border-radius:999px; background:transparent; color:var(--practice-text-secondary); font-size:.72rem; font-weight:800; cursor:pointer; }
-.cv-practice-page .cv-ai-mentor .cv-mentor-mode[aria-pressed="true"] { color:var(--practice-text); border-color:rgba(34,211,238,.4); background:var(--practice-cyan-soft); }
+.cv-practice-page .cv-ai-mentor .cv-mentor-mode[aria-pressed="true"] { color:var(--practice-text); border-color:rgba(163,230,53,.4); background:var(--practice-cyan-soft); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-predefined { flex:0 0 auto; display:flex; flex-wrap:wrap; gap:5px; margin:0; padding:8px 12px; border-bottom:1px solid var(--practice-border); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-suggestion { padding:4px 8px; font-size:.7rem; }
 .cv-practice-page .cv-ai-mentor .cv-mentor-conversation { flex:1 1 0; min-height:160px; max-height:none; overflow-y:auto; overflow-x:hidden; margin:0; padding:14px; gap:13px; background:var(--practice-navy); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-bubble { max-width:94%; padding:11px 13px; font-size:.83rem; line-height:1.65; }
-.cv-practice-page .cv-ai-mentor .cv-mentor-bubble--user { background:rgba(124,58,237,.17); border:1px solid rgba(139,92,246,.28); color:var(--practice-text); }
+.cv-practice-page .cv-ai-mentor .cv-mentor-bubble--user { background:rgba(22,163,74,.17); border:1px solid rgba(34,197,94,.28); color:var(--practice-text); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-bubble--mentor { background:var(--practice-surface); border-color:var(--practice-border); color:var(--practice-text-secondary); }
 .cv-practice-page .cv-ai-mentor .cv-mentor-message-group { width:100%; }
 .cv-practice-page .cv-ai-mentor .cv-mentor-message-group--user { align-items:flex-end; }

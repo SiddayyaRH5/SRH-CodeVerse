@@ -14,10 +14,10 @@
   --cv-space-5: 2rem;
   --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cv-duration: 260ms;
-  --cv-primary-gradient: linear-gradient(135deg, #6d28d9 0%, #2563eb 52%, #06b6d4 100%);
-  --cv-primary-gradient-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(6, 182, 212, 0.12));
+  --cv-primary-gradient: linear-gradient(135deg, #15803d 0%, #16a34a 52%, #65a30d 100%);
+  --cv-primary-gradient-soft: linear-gradient(135deg, rgba(22,163,74, 0.18), rgba(132,204,22, 0.12));
   --cv-glass-border: rgba(148, 163, 184, 0.22);
-  --cv-shadow-lift: 0 24px 70px -28px rgba(79, 70, 229, 0.45);
+  --cv-shadow-lift: 0 24px 70px -28px rgba(21,128,61, 0.45);
   --cv-grid-line: rgba(148, 163, 184, 0.07);
 }
 
@@ -35,7 +35,7 @@
 
 .cv-premium-surface:hover {
   transform: translateY(-4px);
-  border-color: rgba(124, 58, 237, 0.45);
+  border-color: rgba(22,163,74, 0.45);
   box-shadow: var(--cv-shadow-lift);
 }
 
@@ -64,7 +64,7 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(124, 58, 237, 0.28);
+  border: 1px solid rgba(22,163,74, 0.28);
   background: var(--cv-primary-gradient-soft);
   padding: 0.4rem 0.85rem;
   font-size: 0.68rem;
@@ -111,7 +111,7 @@
   height: 64px;
   border-radius: 18px;
   background: var(--cv-primary-gradient);
-  box-shadow: 0 30px 60px -25px rgba(124, 58, 237, 0.7);
+  box-shadow: 0 30px 60px -25px rgba(22,163,74, 0.7);
   transform: rotateX(18deg) rotateY(24deg);
 }
 
@@ -119,8 +119,8 @@
   width: 130px;
   height: 130px;
   border-radius: 50%;
-  border: 1px solid rgba(124, 58, 237, 0.35);
-  box-shadow: inset 0 0 40px rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(22,163,74, 0.35);
+  box-shadow: inset 0 0 40px rgba(132,204,22, 0.12);
   animation-duration: 12s;
   animation-direction: alternate-reverse;
 }
@@ -129,8 +129,8 @@
   font-family: var(--font-mono);
   font-size: 4.5rem;
   font-weight: 800;
-  color: rgba(124, 58, 237, 0.16);
-  text-shadow: 0 18px 50px rgba(6, 182, 212, 0.18);
+  color: rgba(22,163,74, 0.16);
+  text-shadow: 0 18px 50px rgba(132,204,22, 0.18);
   animation-duration: 11s;
 }
 
@@ -154,7 +154,7 @@
 }
 
 .cv-premium-interactive:focus-visible {
-  outline: 3px solid rgba(124, 58, 237, 0.55);
+  outline: 3px solid rgba(22,163,74, 0.55);
   outline-offset: 3px;
 }
 
@@ -212,7 +212,7 @@
 .cv-stat-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--cv-shadow-lift);
-  border-color: rgba(124, 58, 237, 0.42);
+  border-color: rgba(22,163,74, 0.42);
 }
 
 .cv-primary-btn,
@@ -224,7 +224,7 @@
 .cv-primary-btn:hover,
 .cv-secondary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -16px rgba(124, 58, 237, 0.65);
+  box-shadow: 0 16px 34px -16px rgba(22,163,74, 0.65);
 }
 
 /* Consistent, accessible back-navigation control */
@@ -256,7 +256,7 @@
 
 .cv-back-button:hover {
   color: var(--cv-primary);
-  border-color: rgba(124, 58, 237, 0.5);
+  border-color: rgba(22,163,74, 0.5);
   background: var(--cv-primary-gradient-soft);
   transform: translateY(-1px);
 }
@@ -319,7 +319,7 @@
 }
 
 .cv-premium-page :focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.65);
+  outline: 2px solid rgba(22,163,74, 0.65);
   outline-offset: 2px;
 }
 
@@ -369,7 +369,7 @@
 
 .cv-problem-row:hover {
   transform: translateX(3px);
-  box-shadow: inset 3px 0 0 rgba(124, 58, 237, 0.6);
+  box-shadow: inset 3px 0 0 rgba(22,163,74, 0.6);
 }
 
 .cv-mobile-tabs {
@@ -390,7 +390,7 @@
 
 .cv-workspace-description {
   scrollbar-width: thin;
-  scrollbar-color: rgba(124, 58, 237, 0.45) transparent;
+  scrollbar-color: rgba(22,163,74, 0.45) transparent;
 }
 
 .cv-editor-shell {
@@ -398,12 +398,12 @@
 }
 
 .cv-editor-shell:focus-within {
-  border-color: rgba(124, 58, 237, 0.6) !important;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.14);
+  border-color: rgba(22,163,74, 0.6) !important;
+  box-shadow: 0 0 0 2px rgba(22,163,74, 0.14);
 }
 
 .cv-terminal {
-  background: #070b16;
+  background: #06110b;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 12px;
   padding: 0.75rem;
@@ -468,7 +468,7 @@
 
 .cv-path-stats .cv-stat-card {
   background: var(--cv-primary-gradient-soft);
-  border-color: rgba(124, 58, 237, 0.2);
+  border-color: rgba(22,163,74, 0.2);
 }
 
 .cv-path-card {
@@ -504,7 +504,7 @@
 /* --- Roadmaps --- */
 .cv-roadmap-card > div:first-child > div:first-child {
   background: var(--cv-primary-gradient-soft);
-  border-color: rgba(124, 58, 237, 0.28);
+  border-color: rgba(22,163,74, 0.28);
 }
 
 .cv-roadmap-home .cv-input {
@@ -553,10 +553,10 @@
 
 .cv-cert-sheet {
   background:
-    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.10), transparent 42%),
-    radial-gradient(circle at 88% 88%, rgba(6, 182, 212, 0.10), transparent 42%),
+    radial-gradient(circle at 12% 10%, rgba(22,163,74, 0.10), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(132,204,22, 0.10), transparent 42%),
     var(--cv-surface);
-  box-shadow: 0 28px 80px -40px rgba(79, 70, 229, 0.55);
+  box-shadow: 0 28px 80px -40px rgba(21,128,61, 0.55);
 }
 
 .cv-cert-sheet h2,
@@ -572,7 +572,7 @@
 /* --- Analytics --- */
 .cv-analytics-stat {
   background: var(--cv-primary-gradient-soft);
-  border-color: rgba(124, 58, 237, 0.2);
+  border-color: rgba(22,163,74, 0.2);
 }
 
 .cv-analytics-chart {
@@ -637,8 +637,8 @@
 .cv-auth-register,
 .cv-auth-forgot {
   background:
-    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.16), transparent 38%),
-    radial-gradient(circle at 88% 82%, rgba(6, 182, 212, 0.12), transparent 40%),
+    radial-gradient(circle at 12% 18%, rgba(22,163,74, 0.16), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(132,204,22, 0.12), transparent 40%),
     var(--cv-bg);
 }
 
@@ -660,7 +660,7 @@
 
 .cv-auth-shell .cv-input:focus,
 .cv-auth-callback .cv-primary-btn:focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.55);
+  outline: 2px solid rgba(22,163,74, 0.55);
   outline-offset: 2px;
 }
 
@@ -677,7 +677,7 @@
 
 /* --- Profile & settings --- */
 .cv-avatar {
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14), 0 18px 40px -20px rgba(124, 58, 237, 0.7);
+  box-shadow: 0 0 0 3px rgba(22,163,74, 0.14), 0 18px 40px -20px rgba(22,163,74, 0.7);
 }
 
 .cv-profile-card {
@@ -687,7 +687,7 @@
 }
 
 .cv-profile-card:hover {
-  border-color: rgba(124, 58, 237, 0.35);
+  border-color: rgba(22,163,74, 0.35);
   box-shadow: var(--cv-shadow-lift);
 }
 
