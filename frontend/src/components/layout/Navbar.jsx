@@ -180,9 +180,9 @@ function Navbar() {
         onClick={() => setMenuOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className="cv-profile-trigger flex items-center gap-2 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/50 transition"
+        className="cv-profile-trigger flex items-center gap-2 rounded-full border border-[var(--cv-border)] bg-[var(--cv-surface)] transition"
       >
-        <span className="cv-profile-avatar rounded-full grid place-items-center bg-gradient-to-br from-violet-600 to-cyan-400 text-white">
+        <span className="cv-profile-avatar shrink-0 rounded-full grid place-items-center bg-gradient-to-br from-green-700 to-lime-500 text-white font-bold leading-none" aria-hidden="true">
           {user.username?.slice(0, 1)?.toUpperCase() || "S"}
         </span>
         <span className="cv-profile-name">{user.username}</span>

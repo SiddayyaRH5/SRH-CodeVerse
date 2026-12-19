@@ -2419,3 +2419,109 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
 .cv-orb-cyan{background:#84cc16!important;opacity:.13}
 .cv-orb-pink{background:#4ade80!important;opacity:.08}
 :root,:root[data-theme="light"]{--cv-hero:radial-gradient(ellipse at 78% 18%,rgba(74,222,128,.16),transparent 34%),radial-gradient(ellipse at 12% 78%,rgba(190,242,100,.13),transparent 34%),linear-gradient(135deg,#fff 0%,#f3fff5 52%,#f7fee7 100%)}
+
+
+/* =========================================================
+   KODING TREE NAVBAR REPAIR — light/dark contrast + profile avatar
+   ========================================================= */
+.cv-navbar{
+ position:sticky;top:0;z-index:100;
+ min-height:68px;
+ backdrop-filter:saturate(150%) blur(18px);
+ -webkit-backdrop-filter:saturate(150%) blur(18px);
+ transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.cv-navbar-row{min-height:68px;gap:clamp(10px,1.15vw,20px)!important}
+.cv-navbar-logo{width:clamp(128px,10vw,176px)!important;height:48px!important;max-width:176px!important;object-fit:contain}
+.cv-nav-primary{gap:clamp(8px,1.05vw,18px);overflow:visible}
+.cv-nav-link,.cv-nav-more-trigger{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:40px;padding:0 7px;border-radius:10px;
+ color:var(--cv-text);font-weight:650;font-size:14px;
+ text-decoration:none;white-space:nowrap;
+ transition:color .18s ease,background .18s ease;
+}
+.cv-nav-link:hover,.cv-nav-more-trigger:hover{color:var(--cv-primary)!important;background:var(--cv-primary-soft)}
+.cv-nav-link.active,.cv-nav-more-trigger.active{color:var(--cv-primary)!important}
+.cv-nav-link.active::after{background:linear-gradient(90deg,#15803d,#a3e635)!important}
+.cv-navbar-actions{gap:9px;flex-shrink:0}
+.cv-nav-search{min-width:clamp(170px,17vw,270px);max-width:270px}
+.cv-nav-search-input{width:100%;min-width:0}
+.cv-icon-btn{
+ width:42px;height:42px;min-width:42px;border-radius:13px;
+ border:1px solid var(--cv-border);background:var(--cv-surface);
+ color:var(--cv-text);display:inline-flex;align-items:center;justify-content:center;
+}
+.cv-icon-btn:hover{color:var(--cv-primary)!important;background:var(--cv-primary-soft)!important;border-color:var(--cv-primary-border)!important}
+.cv-profile-trigger{
+ min-height:42px;padding:4px 12px 4px 5px;
+ gap:9px!important;border-radius:999px;
+ color:var(--cv-text)!important;background:var(--cv-surface)!important;
+ border:1px solid var(--cv-primary-border)!important;
+ box-shadow:0 2px 10px rgba(22,163,74,.06);
+ max-width:190px;white-space:nowrap;
+}
+.cv-profile-trigger:hover,.cv-profile-trigger[aria-expanded="true"]{
+ background:var(--cv-primary-soft)!important;border-color:var(--cv-primary)!important;
+ box-shadow:0 4px 16px rgba(22,163,74,.12);
+}
+.cv-profile-avatar{
+ display:inline-grid!important;place-items:center!important;
+ flex:0 0 32px!important;width:32px!important;height:32px!important;
+ min-width:32px!important;min-height:32px!important;
+ border-radius:50%!important;
+ background:linear-gradient(135deg,#166534 0%,#16a34a 58%,#84cc16 100%)!important;
+ color:#fff!important;font-size:15px!important;font-weight:800!important;
+ line-height:1!important;letter-spacing:0!important;
+ box-shadow:0 0 0 3px rgba(34,197,94,.12),0 2px 8px rgba(22,101,52,.18);
+ visibility:visible!important;opacity:1!important;
+}
+.cv-profile-name{display:block;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--cv-text)!important;font-size:13px;font-weight:650}
+.cv-profile-trigger>svg{flex:0 0 auto;color:var(--cv-muted)}
+.cv-user-menu{background:var(--cv-surface)!important;border-color:var(--cv-border)!important;color:var(--cv-text)!important;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.cv-user-menu-item{color:var(--cv-text)!important}
+.cv-user-menu-item:hover{background:var(--cv-primary-soft)!important;color:var(--cv-primary)!important}
+:root[data-theme="light"] .cv-navbar{
+ background:rgba(255,255,255,.96)!important;border-color:#dcefe0!important;
+ box-shadow:0 3px 18px rgba(20,83,45,.07)!important;
+ --cv-nav-fg:#173b25;
+}
+:root[data-theme="light"] .cv-navbar .cv-nav-link,
+:root[data-theme="light"] .cv-navbar .cv-nav-more-trigger{color:#334b3b!important}
+:root[data-theme="light"] .cv-navbar .cv-nav-link:hover,
+:root[data-theme="light"] .cv-navbar .cv-nav-link.active,
+:root[data-theme="light"] .cv-navbar .cv-nav-more-trigger:hover,
+:root[data-theme="light"] .cv-navbar .cv-nav-more-trigger.active{color:#15803d!important}
+:root[data-theme="light"] .cv-navbar .cv-icon-btn,
+:root[data-theme="light"] .cv-navbar .cv-profile-trigger{background:#fff!important;color:#183b27!important;border-color:#d7eadb!important}
+:root[data-theme="light"] .cv-navbar .cv-profile-name{color:#173b25!important}
+:root[data-theme="dark"] .cv-navbar{
+ background:rgba(5,20,11,.96)!important;border-color:rgba(134,239,172,.18)!important;
+ box-shadow:0 3px 22px rgba(0,0,0,.24)!important;
+}
+:root[data-theme="dark"] .cv-navbar .cv-nav-link,
+:root[data-theme="dark"] .cv-navbar .cv-nav-more-trigger{color:#d1e7d7!important}
+:root[data-theme="dark"] .cv-navbar .cv-nav-link:hover,
+:root[data-theme="dark"] .cv-navbar .cv-nav-link.active,
+:root[data-theme="dark"] .cv-navbar .cv-nav-more-trigger:hover,
+:root[data-theme="dark"] .cv-navbar .cv-nav-more-trigger.active{color:#86efac!important}
+:root[data-theme="dark"] .cv-navbar .cv-icon-btn,
+:root[data-theme="dark"] .cv-navbar .cv-profile-trigger{background:#0b1d12!important;color:#ecfdf3!important;border-color:rgba(134,239,172,.22)!important}
+:root[data-theme="dark"] .cv-navbar .cv-profile-name{color:#ecfdf3!important}
+@media(max-width:1100px) and (min-width:1024px){
+ .cv-navbar-row{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+ .cv-nav-primary{gap:5px}
+ .cv-nav-link,.cv-nav-more-trigger{font-size:13px;padding:0 5px}
+ .cv-nav-search{min-width:150px;max-width:190px}
+ .cv-navbar-logo{width:125px!important}
+ .cv-navbar-actions{gap:6px}
+ .cv-icon-btn{width:38px;height:38px;min-width:38px}
+}
+@media(max-width:1023px){
+ .cv-navbar-row{gap:10px!important}
+ .cv-navbar-actions{margin-left:auto}
+ .cv-profile-trigger{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cv-navbar,.cv-navbar *{transition:none!important}
+}
