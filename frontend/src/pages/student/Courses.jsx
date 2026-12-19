@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { getCourses } from "../../api/courseApi"
+import { kodingTreePrograms } from "../../data/kodingTreeCourseCatalog"
 import {
   Atom,
   BookOpen,
@@ -240,6 +241,38 @@ function Courses() {
           </div>
         </div>
       </header>
+
+      <section aria-labelledby="koding-tree-programs-title" className="mb-10">
+        <div className="mb-6">
+          <p className="cv-kicker">KODING TREE PROFESSIONAL TRAINING</p>
+          <h2 id="koding-tree-programs-title" className="mt-2 text-2xl font-black sm:text-3xl">Career-focused training programs</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--cv-muted)]">Explore the six professional programs from Koding Tree, with course descriptions, curriculum highlights and practical project areas. Select a program to visit its official course page.</p>
+        </div>
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {kodingTreePrograms.map((program) => {
+            const Icon = program.icon
+            return <article key={program.slug} className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--cv-border)] bg-[var(--cv-surface)] transition duration-200 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-950/10">
+              <div className="flex items-start justify-between gap-3 border-b border-[var(--cv-border)] bg-gradient-to-br from-emerald-500/10 via-[var(--cv-surface-2)] to-lime-500/10 p-5">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><Icon size={24} /></span>
+                <span className="rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">{program.category}</span>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-xl font-black leading-snug">{program.title}</h3>
+                <p className="mt-3 min-h-[5rem] text-sm leading-6 text-[var(--cv-muted)]">{program.description}</p>
+                <div className="mt-5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Curriculum highlights</h4>
+                  <ul className="mt-3 space-y-2">{program.topics.map((topic) => <li key={topic} className="flex gap-2 text-sm leading-5 text-[var(--cv-muted)]"><span className="mt-1 text-emerald-600">✓</span><span>{topic}</span></li>)}</ul>
+                </div>
+                <div className="mt-5 rounded-xl bg-[var(--cv-surface-2)] p-4">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--cv-muted)]">Practical project areas</h4>
+                  <ul className="mt-2 space-y-1">{program.projects.map((project) => <li key={project} className="text-sm text-[var(--cv-text)]">• {project}</li>)}</ul>
+                </div>
+                <a href={program.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">Official course details <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          })}
+        </div>
+      </section>
 
       <section className="cv-compact-filters mb-6 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-4 sm:p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
