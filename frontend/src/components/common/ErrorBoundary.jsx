@@ -30,7 +30,7 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     // Never log tokens, passwords or request bodies.
-    console.error("SRH CodeVerse render error:", {
+    console.error("Koding Tree render error:", {
       name: error?.name,
       message: error?.message,
       componentStack: errorInfo?.componentStack,
@@ -48,7 +48,7 @@ class ErrorBoundary extends Component {
     const title = this.props.title ?? "Something went wrong"
     const description =
       this.props.description ??
-      "This part of CodeVerse could not be displayed. The rest of the app is still available."
+      "This part of Koding Tree could not be displayed. The rest of the app is still available."
 
     return (
       <div className="cv-auth-page relative overflow-hidden">
@@ -60,7 +60,7 @@ class ErrorBoundary extends Component {
             {"</>"}
           </span>
 
-          <p className="cv-kicker mt-8">SRH CODEVERSE</p>
+          <p className="cv-kicker mt-8">KODING TREE</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{title}</h1>
           <p className="mt-4 text-sm leading-6 text-[var(--cv-muted)]">{description}</p>
 

@@ -187,7 +187,14 @@ function Login() {
           {/* Brand header */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo" />
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+                {"</>"}
+              </span>
+
+              <span className="leading-none">
+                <b className="block">SRH</b>
+                <b className="cv-brand-gradient block">CodeVerse</b>
+              </span>
             </Link>
 
             <span className="text-sm text-[var(--cv-muted)]">
@@ -209,7 +216,7 @@ function Login() {
             </h1>
 
             <p className="mt-2 leading-5 text-[var(--cv-muted)]">
-              Login to continue your learning journey with Koding Tree.
+              Login to continue your coding journey with SRH CodeVerse.
             </p>
 
             {/* Account type selection (visual only; the backend decides the real role) */}
@@ -468,7 +475,7 @@ function Login() {
           <span className="cv-auth-orb two" aria-hidden="true" />
 
           <div className="relative z-10 max-w-sm self-start">
-            <p className="text-sm font-bold text-white/75">KODING TREE</p>
+            <p className="text-sm font-bold text-white/75">SRH CODEVERSE</p>
 
             <h2 className="mt-3 text-[36px] font-black leading-[1.02] tracking-tight sm:text-[42px]">
               Learn.

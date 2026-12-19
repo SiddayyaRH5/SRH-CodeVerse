@@ -54,10 +54,10 @@ export default function CertificateVerify() {
   return (
     <main className="cv-cert-verify cv-page cv-premium-page mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <header className="text-center">
-        <p className="cv-kicker">SRH CODEVERSE</p>
+        <p className="cv-kicker">KODING TREE</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Certificate verification</h1>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[var(--cv-muted)]">
-          This public page confirms whether a certificate was issued by SRH CodeVerse. Only certificate-safe
+          This public page confirms whether a certificate was issued by Koding Tree. Only certificate-safe
           details are shown; no account information is exposed.
         </p>
       </header>
@@ -120,7 +120,7 @@ export default function CertificateVerify() {
             </div>
 
             <p className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--cv-surface-2)]/40 p-3 text-sm leading-5 text-[var(--cv-muted)]">
-              This record is stored by SRH CodeVerse and is returned directly by the certificate service.
+              This record is stored by Koding Tree and is returned directly by the certificate service.
               Anyone can verify it using the verification code above.
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function CertificateVerify() {
       ) : null}
 
       <div className="mt-6 text-center">
-        <BackButton to="/">Back to SRH CodeVerse</BackButton>
+        <BackButton to="/">Back to Koding Tree</BackButton>
       </div>
     </main>
   )

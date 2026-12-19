@@ -18,7 +18,7 @@ function NotFound() {
           {"</>"}
         </span>
 
-        <p className="cv-kicker mt-8">SRH CODEVERSE</p>
+        <p className="cv-kicker mt-8">KODING TREE</p>
         <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">
           4<span className="cv-gradient-text">0</span>4
         </h1>
@@ -27,7 +27,7 @@ function NotFound() {
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[var(--cv-muted)]">
           The link may be outdated, or the page may have moved. Try one of the destinations below,
-          or head back to the CodeVerse home page.
+          or head back to the Koding Tree home page.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

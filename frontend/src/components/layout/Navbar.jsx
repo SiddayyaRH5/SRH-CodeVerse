@@ -231,11 +231,11 @@ function Navbar() {
   return (
     <nav className="cv-nav-premium cv-navbar sticky top-0 z-50 border-b">
       <div className="max-w-[1600px] mx-auto h-[68px] px-3 sm:px-5 flex items-center cv-navbar-row">
-        <Link to="/" className="shrink-0 flex items-center" aria-label="Koding Tree home" onClick={() => setMoreOpen(false)}>
+        <Link to="/" className="shrink-0 flex items-center" aria-label="SRH CodeVerse home" onClick={() => setMoreOpen(false)}>
           <img
-            src="/koding-tree-logo.webp"
-            alt="Koding Tree — Software Training & Placement Institute"
-            className="cv-navbar-logo shrink-0 object-contain"
+            src="/srh-codeverse-logo.png"
+            alt="SRH CodeVerse"
+            className="w-10 h-10 object-contain shrink-0 rounded-xl border border-violet-400/30 bg-slate-950/80 p-1 shadow-md shadow-violet-500/10 ring-1 ring-white/5 transition-all duration-300 hover:border-cyan-400/60"
           />
         </Link>
 

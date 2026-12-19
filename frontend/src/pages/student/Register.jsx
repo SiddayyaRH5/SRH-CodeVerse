@@ -362,7 +362,7 @@ function Register() {
               <span className="text-violet-100">Grow.</span>
             </h1>
             <p className="mt-3 leading-6 text-white/80">
-              Join Koding Tree and turn every new skill into progress you can see.
+              Join SRH CodeVerse and turn every solved problem into progress you can see.
             </p>
           </div>
 
@@ -392,7 +392,13 @@ function Register() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo" />
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
+                {"</>"}
+              </span>
+              <span className="leading-none">
+                <b className="block">SRH</b>
+                <b className="cv-brand-gradient block">CodeVerse</b>
+              </span>
             </Link>
             <span className="text-sm text-[var(--cv-muted)]">
               Already here?{" "}
@@ -408,7 +414,7 @@ function Register() {
               Build your <span className="cv-gradient-text">future.</span>
             </h2>
             <p className="mt-3 text-[var(--cv-muted)]">
-              Choose how you want to join Koding Tree.
+              Choose how you want to join SRH CodeVerse.
             </p>
 
             {/* Account type selection */}

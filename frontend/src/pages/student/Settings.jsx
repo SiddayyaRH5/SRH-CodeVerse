@@ -235,7 +235,7 @@ function Settings() {
                 Appearance
               </h2>
               <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                Make CodeVerse feel comfortable for you.
+                Make Koding Tree feel comfortable for you.
               </p>
             </div>
 
