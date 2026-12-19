@@ -134,8 +134,6 @@ function Footer() {
           ))}
           <a href="tel:+918088285205"><Phone size={15} aria-hidden="true" /><span>+91 8088285205</span></a>
         </nav>
-      </div>
-
       <section className="cv-footer-newsletter" aria-labelledby="cv-footer-newsletter-title">
         <div className="cv-footer-newsletter-copy">
           <span className="cv-footer-eyebrow">THE KODINGTREE UPDATE</span>
@@ -157,6 +155,7 @@ function Footer() {
           <p className="cv-footer-newsletter-note">Newsletter sign-up is not connected yet. This opens an email request; it does not automatically subscribe you.</p>
         </form>
       </section>
+      </div>
 
       <div className="cv-footer-bottom">
         <p>© {year} KodingTree. All rights reserved.</p>
