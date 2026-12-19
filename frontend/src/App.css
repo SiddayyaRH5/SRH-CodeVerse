@@ -439,3 +439,45 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* KodingTree footer: simple, solid-colour presentation */
+.cv-footer {
+  background: #f6f8f7 !important;
+  color: #1f2937;
+  border-top: 1px solid #e3e9e5;
+}
+.cv-footer::before { display: none !important; }
+:root[data-theme="light"] .cv-footer {
+  background: #f6f8f7 !important;
+}
+:root:not([data-theme="light"]) .cv-footer {
+  background: #111a15 !important;
+}
+.cv-footer-newsletter {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid var(--ft-line) !important;
+  border-radius: 14px !important;
+}
+.cv-footer-link-label::after {
+  background: var(--ft-green) !important;
+}
+.cv-footer-subscribe {
+  background: #168344 !important;
+  box-shadow: none !important;
+}
+.cv-footer-subscribe:hover {
+  background: #116b36 !important;
+  box-shadow: none !important;
+}
+.cv-footer-social {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.cv-footer-social:hover {
+  box-shadow: none !important;
+}
+.cv-footer-bottom {
+  border-top: 1px solid var(--ft-line) !important;
+}
