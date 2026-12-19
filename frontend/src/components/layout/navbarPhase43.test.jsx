@@ -58,7 +58,7 @@ describe("Compact navigation and inline More expansion", () => {
     const c = renderNav()
     await settle()
     expect([...c.querySelectorAll(".cv-nav-primary > .cv-nav-link")].map((a) => a.textContent.trim()))
-      .toEqual(["Home", "Courses", "Practice", "Live Arena"])
+      .toEqual(["Home", "Courses", "Practice", "Jobs", "Live Arena"])
     expect(moreButton(c).textContent.trim()).toBe("More")
     expect(moreButton(c).getAttribute("aria-expanded")).toBe("false")
     expect(c.querySelector(".cv-nav-inline-links").className).not.toContain("is-open")
@@ -171,7 +171,8 @@ describe("Compact navigation and inline More expansion", () => {
     await settle()
     const items = [...c.querySelectorAll(".cv-user-menu-item")]
     expect(items.map((item) => item.textContent.trim())).toEqual([
-      "Dashboard", "Profile", "My Submissions", "Notifications",
+      "Dashboard", "Career Dashboard", "Saved Jobs", "My Resumes", "Career Profile",
+      "Profile", "My Submissions", "Notifications",
       "Workspaces", "Developer Analytics", "Settings", "Logout",
     ])
     for (const item of items) expect(item.querySelector("svg")).toBeTruthy()

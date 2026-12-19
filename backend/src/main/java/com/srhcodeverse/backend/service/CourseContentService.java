@@ -26,11 +26,13 @@ public class CourseContentService {
     private final UserRepository userRepository;
     private final ObjectMapper objectMapper;
     private final CoursePricing pricing;
+    private final CourseProgressCalculator progressCalculator;
 
     public CourseContentService(CourseRepository courseRepository, CourseLessonRepository lessonRepository,
             CourseProblemRepository problemRepository, CourseResourceRepository resourceRepository,
             CourseProjectRepository projectRepository, CourseProgressRepository progressRepository,
-            UserRepository userRepository, ObjectMapper objectMapper, CoursePricing pricing) {
+            UserRepository userRepository, ObjectMapper objectMapper, CoursePricing pricing,
+            CourseProgressCalculator progressCalculator) {
         this.courseRepository = courseRepository;
         this.lessonRepository = lessonRepository;
         this.problemRepository = problemRepository;
@@ -40,6 +42,7 @@ public class CourseContentService {
         this.userRepository = userRepository;
         this.objectMapper = objectMapper;
         this.pricing = pricing;
+        this.progressCalculator = progressCalculator;
     }
 
     public List<CourseSummaryResponse> listCourses(String username) {
@@ -205,7 +208,6 @@ public class CourseContentService {
 
     private CourseSummaryResponse summary(Course c, User u) {
         CourseProgress p = u == null ? null : progressRepository.findByUserAndCourse(u, c).orElse(null);
-        int count = completedIds(p).size();
         return CourseSummaryResponse.builder().id(c.getId()).slug(c.getSlug()).title(c.getTitle())
                 .shortDescription(c.getShortDescription()).category(c.getCategory()).difficulty(c.getDifficulty())
                 .level(c.getLevel()).thumbnail(pricing.thumbnail(c)).thumbnailUrl(pricing.thumbnail(c))
@@ -215,7 +217,7 @@ public class CourseContentService {
                 .enrollmentEnabled(pricing.enrollmentEnabled(c))
                 .estimatedDurationMinutes(c.getEstimatedDurationMinutes()).lessonCount(c.getLessonCount())
                 .problemCount(c.getProblemCount())
-                .progressPercent(percent(count, c.getLessonCount() == null ? 0 : c.getLessonCount())).build();
+                .progressPercent(progressCalculator.summarize(c, p).progressPercent()).build();
     }
 
     private Set<Long> completedIds(CourseProgress p) {

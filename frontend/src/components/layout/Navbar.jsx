@@ -7,9 +7,11 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Briefcase,
   ChevronDown,
   ClipboardList,
   Code2,
+  FileText,
   House,
   LogOut,
   Map,
@@ -19,6 +21,7 @@ import {
   Route,
   Search,
   Settings,
+  Star,
   Sun,
   Terminal,
   Trophy,
@@ -30,6 +33,7 @@ const PRIMARY_LINKS = [
   { label: "Home", to: "/", icon: House },
   { label: "Courses", to: "/courses", icon: BookOpen },
   { label: "Practice", to: "/problems", icon: Code2 },
+  { label: "Jobs", to: "/jobs", icon: Briefcase },
   { label: "Live Arena", to: "/live-coding", icon: Terminal },
 ]
 
@@ -189,6 +193,15 @@ function Navbar() {
         <div className="cv-user-menu absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-1.5 shadow-2xl z-50" role="menu">
           {[
             [user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard", "Dashboard", House],
+            ...(user.role === "STUDENT" ? [
+              ["/dashboard/career", "Career Dashboard", Briefcase],
+              ["/saved-jobs", "Saved Jobs", Star],
+              ["/my-resumes", "My Resumes", FileText],
+              ["/career-profile", "Career Profile", UserRound],
+            ] : []),
+            ...(["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+              ? [["/admin/jobs", "Manage Jobs", Briefcase]]
+              : []),
             ["/profile", "Profile", UserRound],
             ["/my-submissions", "My Submissions", ClipboardList],
             ["/notifications", "Notifications", Bell],
