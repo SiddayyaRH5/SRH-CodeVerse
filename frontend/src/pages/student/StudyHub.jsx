@@ -102,7 +102,7 @@ function StudyHub() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-6">
-        <p className="text-sm uppercase tracking-[0.2em] text-[var(--color-forge-500)] font-semibold">SRH Learning Suite</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-[var(--cv-primary)] font-semibold">KodingTree Learning Suite</p>
         <h1 className="text-3xl font-bold mt-1">Study Hub 🚀</h1>
         <p className="text-sm text-[var(--color-text-secondary)] mt-1">Your private workspace for focused coding practice.</p>
       </div>

@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { clearCache } from "../utils/cache"
+import { safeGetItem, safeRemoveItem, safeSetItem } from "../utils/storage"
 import { setUnauthorizedHandler } from "../api/axiosInstance"
 
 const AuthContext = createContext(null)
@@ -12,9 +13,9 @@ export function AuthProvider({ children }) {
   const location = useLocation()
 
   useEffect(() => {
-    const token = localStorage.getItem("srhcodeverse_token")
-    const username = localStorage.getItem("srhcodeverse_username")
-    const role = localStorage.getItem("srhcodeverse_role")
+    const token = safeGetItem("srhcodeverse_token")
+    const username = safeGetItem("srhcodeverse_username")
+    const role = safeGetItem("srhcodeverse_role")
 
     if (token && username && role) {
       setUser({ token, username, role })
@@ -24,19 +25,19 @@ export function AuthProvider({ children }) {
 
   const login = (authResponse) => {
     clearCache()
-    localStorage.setItem("srhcodeverse_token", authResponse.token)
-    localStorage.setItem("srhcodeverse_username", authResponse.username)
-    localStorage.setItem("srhcodeverse_role", authResponse.role)
+    safeSetItem("srhcodeverse_token", authResponse.token)
+    safeSetItem("srhcodeverse_username", authResponse.username)
+    safeSetItem("srhcodeverse_role", authResponse.role)
     setUser(authResponse)
   }
 
   const logout = () => {
-  localStorage.removeItem("srhcodeverse_token")
-    localStorage.removeItem("srhcodeverse_username")
-    localStorage.removeItem("srhcodeverse_role")
+    safeRemoveItem("srhcodeverse_token")
+    safeRemoveItem("srhcodeverse_username")
+    safeRemoveItem("srhcodeverse_role")
     clearCache()
     setUser(null)
-}
+  }
 
   // Keep the latest logout/location available to the unauthorized handler
   // without re-registering it on every render.

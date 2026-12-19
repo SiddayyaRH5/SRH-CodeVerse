@@ -14,8 +14,8 @@ const STATUS_META = {
   APPROVED: {
     title: "Application approved",
     description: "Your trainer account is active. You can now log in and open the Trainer Dashboard.",
-    tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
-    badge: "bg-emerald-400/20 text-emerald-200",
+    tone: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200",
+    badge: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-200",
   },
   REJECTED: {
     title: "Application rejected",
@@ -158,7 +158,7 @@ function TrainerApplicationStatus() {
 
         <p className="mt-4 text-center text-[13px] text-[var(--cv-muted)]">
           Already approved?{" "}
-          <Link to="/login" className="font-bold text-violet-500 transition hover:text-cyan-400">
+          <Link to="/login" className="font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300">
             Login
           </Link>
         </p>

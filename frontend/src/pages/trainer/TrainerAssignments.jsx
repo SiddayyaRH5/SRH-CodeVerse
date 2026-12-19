@@ -16,7 +16,7 @@ import { useToast } from "../../context/ToastContext"
 const LABEL = "mb-1 block text-[12px] font-medium text-[var(--cv-muted)]"
 const STATUS_STYLES = {
   DRAFT: "bg-amber-400/15 text-amber-300 border-amber-400/30",
-  PUBLISHED: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30",
+  PUBLISHED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-300 border-emerald-400/30",
   ARCHIVED: "bg-slate-400/15 text-slate-300 border-slate-400/30",
 }
 
@@ -144,7 +144,7 @@ function TrainerAssignments() {
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
       <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
-        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-800 dark:hover:text-emerald-300">
           ← Back to courses
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -172,7 +172,7 @@ function TrainerAssignments() {
 
         {editor && (
           <form onSubmit={save} className="cv-panel mt-4 space-y-3 rounded-2xl p-4" noValidate>
-            <p className="text-[13px] font-bold text-violet-300">
+            <p className="text-[13px] font-bold text-emerald-300">
               {editor.id ? "Edit assignment" : "New assignment"}
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -293,7 +293,7 @@ function TrainerAssignments() {
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--cv-border)] pt-3 text-[12px]">
                     <button type="button" onClick={() => setEditor({ id: assignment.id, form: formFrom(assignment) })}
-                      className="font-bold text-violet-400 hover:text-cyan-300">
+                      className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-lime-300">
                       Edit
                     </button>
                     {assignment.status === "PUBLISHED" ? (
@@ -301,14 +301,14 @@ function TrainerAssignments() {
                         className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">Unpublish</button>
                     ) : assignment.status === "DRAFT" ? (
                       <button type="button" onClick={() => setPending({ action: "publish", assignment })}
-                        className="text-emerald-400 hover:text-emerald-300">Publish</button>
+                        className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">Publish</button>
                     ) : null}
                     {assignment.status !== "ARCHIVED" && (
                       <button type="button" onClick={() => setPending({ action: "archive", assignment })}
                         className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">Archive</button>
                     )}
                     <Link to={`/trainer/courses/${slug}/assignments/${assignment.id}/submissions`}
-                      className="ml-auto font-bold text-cyan-400 hover:text-violet-300">
+                      className="ml-auto font-bold text-emerald-700 dark:text-lime-300 hover:text-emerald-800 dark:hover:text-emerald-300">
                       Submissions
                     </Link>
                   </div>

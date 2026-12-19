@@ -28,7 +28,7 @@ function formatTime(seconds) {
 function ScoreRing({ value }) {
   const score = Math.max(0, Math.min(100, value || 0))
   return (
-    <div className="relative grid h-28 w-28 place-items-center rounded-full" style={{ background: `conic-gradient(#7c3aed ${score * 3.6}deg, var(--cv-surface-2) 0deg)` }}>
+    <div className="relative grid h-28 w-28 place-items-center rounded-full" style={{ background: `conic-gradient(#16A34A ${score * 3.6}deg, var(--cv-surface-2) 0deg)` }}>
       <div className="grid h-20 w-20 place-items-center rounded-full bg-[var(--cv-surface)]">
         <span className="text-2xl font-black">{score}%</span>
       </div>
@@ -243,7 +243,7 @@ export default function InterviewArena() {
             <h1 className="text-2xl font-black">Interview in progress</h1>
           </div>
           <div className="flex items-center gap-3">
-            <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${session.mode === "TIMED" ? (remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-violet-500/10 text-violet-400") : "bg-emerald-500/10 text-emerald-400"}`}>
+            <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${session.mode === "TIMED" ? (remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400") : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"}`}>
               {session.mode === "TIMED" ? `⏱ ${formatTime(remaining)}` : "Practice mode"}
             </span>
             <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={submit}>
@@ -252,7 +252,7 @@ export default function InterviewArena() {
           </div>
         </div>
 
-        {notice && <div className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-400">{notice}</div>}
+        {notice && <div className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-700 dark:text-emerald-400">{notice}</div>}
         {error && <div className="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-400">{error}</div>}
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -282,11 +282,11 @@ export default function InterviewArena() {
                         onClick={() => save(activeQuestion, { selectedOption: index })}
                         className={`rounded-xl border px-4 py-3 text-left text-sm transition ${
                           activeQuestion.selectedOption === index
-                            ? "border-violet-500 bg-violet-500/10"
-                            : "border-[var(--color-border)] hover:border-violet-500/40"
+                            ? "border-emerald-500 bg-emerald-500/10"
+                            : "border-[var(--color-border)] hover:border-emerald-500/40"
                         }`}
                       >
-                        <span className="mr-2 font-mono text-sm font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
+                        <span className="mr-2 font-mono text-sm font-black text-emerald-700 dark:text-emerald-400">{String.fromCharCode(65 + index)}</span>
                         {option}
                       </button>
                     ))}
@@ -344,7 +344,7 @@ export default function InterviewArena() {
                   onClick={() => setActiveIndex(index)}
                   className={`grid h-9 place-items-center rounded-lg text-sm font-black ${
                     index === activeIndex
-                      ? "bg-violet-500 text-white"
+                      ? "bg-emerald-500 text-white"
                       : question.flagged
                         ? "bg-amber-500/20 text-amber-500"
                         : question.answered
@@ -436,8 +436,8 @@ export default function InterviewArena() {
           )}
 
           {result.recommendations.length > 0 && (
-            <div className="mt-4 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4">
-              <p className="text-sm font-black uppercase text-violet-400">Recommended next practice</p>
+            <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+              <p className="text-sm font-black uppercase text-emerald-700 dark:text-emerald-400">Recommended next practice</p>
               <ul className="mt-2 space-y-1 text-sm text-[var(--cv-muted)]">
                 {result.recommendations.map((item) => <li key={item}>• {item}</li>)}
               </ul>
@@ -481,8 +481,8 @@ export default function InterviewArena() {
                 </div>
               )}
               {question.referenceAnswer && (
-                <div className="mt-2 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-3 text-sm">
-                  <p className="text-sm font-black uppercase text-cyan-400">Reference answer</p>
+                <div className="mt-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3 text-sm">
+                  <p className="text-sm font-black uppercase text-emerald-700 dark:text-lime-300">Reference answer</p>
                   <p className="mt-1 whitespace-pre-line text-[var(--cv-muted)]">{question.referenceAnswer}</p>
                 </div>
               )}
@@ -511,7 +511,7 @@ export default function InterviewArena() {
         </div>
       </header>
 
-      {notice && <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">{notice}</div>}
+      {notice && <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400">{notice}</div>}
       {error && (
         <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
           {error}
@@ -545,7 +545,7 @@ export default function InterviewArena() {
                     type="button"
                     onClick={() => selectCategory(category.code)}
                     className={`cv-interview-category cv-panel text-left transition ${
-                      form.category === category.code ? "border-violet-500/60 ring-1 ring-violet-500/30" : "hover:border-violet-500/30"
+                      form.category === category.code ? "border-emerald-500/60 ring-1 ring-emerald-500/30" : "hover:border-emerald-500/30"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">

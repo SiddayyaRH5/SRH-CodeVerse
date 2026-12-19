@@ -5,6 +5,7 @@ import {
   invalidateAllCache,
   syncCacheUser,
 } from "../utils/cache"
+import { safeGetItem, safeRemoveItem } from "../utils/storage"
 
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080/api",
@@ -50,14 +51,14 @@ function makeCacheKey(url, config, token) {
 }
 
 axiosInstance.interceptors.request.use((config) => {
-  const token = localStorage.getItem("srhcodeverse_token")
+  const token = safeGetItem("srhcodeverse_token")
   syncCacheUser(token)
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
 axiosInstance.get = (url, config = {}) => {
-  const token = localStorage.getItem("srhcodeverse_token")
+  const token = safeGetItem("srhcodeverse_token")
   syncCacheUser(token)
 
   const cacheDisabled =
@@ -133,13 +134,9 @@ export function notifyUnauthorized() {
     handlingUnauthorized = false
   }, 1000)
 
-  try {
-    window.localStorage.removeItem("srhcodeverse_token")
-    window.localStorage.removeItem("srhcodeverse_username")
-    window.localStorage.removeItem("srhcodeverse_role")
-  } catch {
-    // Storage can be unavailable; the cache clear below still applies.
-  }
+  safeRemoveItem("srhcodeverse_token")
+  safeRemoveItem("srhcodeverse_username")
+  safeRemoveItem("srhcodeverse_role")
 
   clearCache()
 

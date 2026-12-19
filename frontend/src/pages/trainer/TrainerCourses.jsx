@@ -15,7 +15,7 @@ const FILTERS = ["ALL", "DRAFT", "PUBLISHED", "ARCHIVED"]
 
 const STATUS_STYLES = {
   DRAFT: "bg-amber-400/15 text-amber-300 border-amber-400/30",
-  PUBLISHED: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30",
+  PUBLISHED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-300 border-emerald-400/30",
   ARCHIVED: "bg-slate-400/15 text-slate-300 border-slate-400/30",
 }
 
@@ -114,8 +114,8 @@ function TrainerCourses() {
               onClick={() => setFilter(option)}
               className={`rounded-full border px-3 py-1.5 text-[12px] font-bold transition ${
                 filter === option
-                  ? "border-violet-500/70 bg-violet-500/15 text-violet-200"
-                  : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-violet-400/50"
+                  ? "border-emerald-500/70 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+                  : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-emerald-400/50"
               }`}
             >
               {option}
@@ -167,7 +167,7 @@ function TrainerCourses() {
                 {filtered.map((course) => (
                   <article
                     key={course.id}
-                    className="cv-panel flex flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-violet-400/40"
+                    className="cv-panel flex flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-emerald-400/40"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${STATUS_STYLES[course.status] || ""}`}>
@@ -191,19 +191,19 @@ function TrainerCourses() {
                     </div>
 
                     <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-[var(--cv-border)] pt-3 text-[12px]">
-                      <Link to={`/trainer/courses/${course.slug}/edit`} className="font-bold text-violet-400 hover:text-cyan-300">
+                      <Link to={`/trainer/courses/${course.slug}/edit`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-lime-300">
                         Edit
                       </Link>
-                      <Link to={`/trainer/courses/${course.slug}/curriculum`} className="font-bold text-cyan-400 hover:text-violet-300">
+                      <Link to={`/trainer/courses/${course.slug}/curriculum`} className="font-bold text-emerald-700 dark:text-lime-300 hover:text-emerald-800 dark:hover:text-emerald-300">
                         Curriculum
                       </Link>
-                      <Link to={`/trainer/courses/${course.slug}/students`} className="font-bold text-emerald-400 hover:text-emerald-300">
+                      <Link to={`/trainer/courses/${course.slug}/students`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">
                         Students
                       </Link>
                       <Link to={`/trainer/courses/${course.slug}/assignments`} className="font-bold text-amber-400 hover:text-amber-300">
                         Assignments
                       </Link>
-                      <Link to={`/trainer/courses/${course.slug}/assessments`} className="font-bold text-fuchsia-400 hover:text-fuchsia-300">
+                      <Link to={`/trainer/courses/${course.slug}/assessments`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">
                         Assessments
                       </Link>
                       {course.status === "PUBLISHED" ? (
@@ -215,7 +215,7 @@ function TrainerCourses() {
                           Restore
                         </button>
                       ) : (
-                        <button type="button" onClick={() => setPending({ action: "publish", course })} className="text-emerald-400 hover:text-emerald-300">
+                        <button type="button" onClick={() => setPending({ action: "publish", course })} className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">
                           Publish
                         </button>
                       )}

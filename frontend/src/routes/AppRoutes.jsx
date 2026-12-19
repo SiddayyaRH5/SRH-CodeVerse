@@ -1,74 +1,91 @@
-import CourseLessonDetail from '../pages/student/CourseLessonDetail'
+import { Suspense, lazy } from "react"
 import { Routes, Route } from "react-router-dom"
 import PageLayout from "../components/layout/PageLayout"
 import ProtectedRoute from "./ProtectedRoute"
 // Workspace portal routes removed; Student/Trainer platform only.
 import Landing from "../pages/student/Landing"
-import Login from "../pages/student/Login"
-import OAuthCallback from "../pages/student/OAuthCallback"
-import Register from "../pages/student/Register"
-import Problems from "../pages/student/Problems"
-import Dashboard from "../pages/student/Dashboard"
-import TrainerDashboard from "../pages/trainer/TrainerDashboard"
-import TrainerProblems from "../pages/trainer/TrainerProblems"
-import ProblemForm from "../pages/trainer/ProblemForm"
-import ProblemDetail from "../pages/student/ProblemDetail"
-import Leaderboard from "../pages/student/Leaderboard"
-// import Analytics from "../pages/trainer/Analytics"
-import Profile from "../pages/student/Profile"
-import Settings from "../pages/student/Settings"
-import Students from "../pages/trainer/Students"
-import Achievements from "../pages/student/Achievements"
-import StudentDetail from "../pages/trainer/StudentDetail"
-import StudyHub from "../pages/student/StudyHub"
-import InterviewArena from "../pages/student/InterviewArena"
-import Roadmap from "../pages/student/Roadmap"
-import Playground from "../pages/student/Playground"
-import LiveCodingArena from "../pages/student/LiveCodingArena"
-import MockInterview from "../pages/student/MockInterview"
-import Analytics from "../pages/student/Analytics"
-import LearningPath, { CourseOverview, LessonView } from "../pages/student/LearningPath"
-import Certificates from "../pages/student/Certificates"
-import CertificateVerify from "../pages/student/CertificateVerify"
-import Courses from "../pages/student/Courses"
-import CourseDetail from "../pages/student/CourseDetail"
-import CourseProblemDetail from "../pages/student/CourseProblemDetail";
-import MySubmissions from "../pages/student/MySubmissions"
-import Announcements from "../pages/student/Announcements"
-import Calendar from "../pages/student/Calendar"
-import Notifications from "../pages/student/Notifications"
 import ForgotPassword from "../pages/student/ForgotPassword"
+import MySubmissions from "../pages/student/MySubmissions"
+import Notifications from "../pages/student/Notifications"
 import NotFound from "../pages/student/NotFound"
-import TrainerProfile from "../pages/trainer/Profile"
-import TrainerCourses from "../pages/trainer/TrainerCourses"
-import TrainerCourseForm from "../pages/trainer/TrainerCourseForm"
-import CurriculumBuilder from "../pages/trainer/CurriculumBuilder"
-import TrainerApplicationStatus from "../pages/trainer/TrainerApplicationStatus"
-import TrainerApplicationsAdmin from "../pages/trainer/TrainerApplicationsAdmin"
-import CourseStudents from "../pages/trainer/CourseStudents"
-import StudentCourseProgress from "../pages/trainer/StudentCourseProgress"
-import TrainerAssignments from "../pages/trainer/TrainerAssignments"
-import AssignmentSubmissions from "../pages/trainer/AssignmentSubmissions"
-import CourseAssignments from "../pages/student/CourseAssignments"
-import TrainerAssessments from "../pages/trainer/TrainerAssessments"
-import StudentAssessments from "../pages/student/StudentAssessments"
-import Jobs from "../pages/jobs/Jobs"
-import JobDetail from "../pages/jobs/JobDetail"
-import JobApply from "../pages/jobs/JobApply"
-import SavedJobs from "../pages/jobs/SavedJobs"
-import CareerDashboard from "../pages/jobs/CareerDashboard"
-import ResumeManager from "../pages/jobs/ResumeManager"
-import CareerProfile from "../pages/jobs/CareerProfile"
-import AdminJobs from "../pages/admin/jobs/AdminJobs"
-import AdminJobForm from "../pages/admin/jobs/AdminJobForm"
-import AdminApplications from "../pages/admin/jobs/AdminApplications"
-import AdminJobIngestion from "../pages/admin/jobs/AdminJobIngestion"
+
+const CourseLessonDetail = lazy(() => import("../pages/student/CourseLessonDetail"))
+const Login = lazy(() => import("../pages/student/Login"))
+const OAuthCallback = lazy(() => import("../pages/student/OAuthCallback"))
+const Register = lazy(() => import("../pages/student/Register"))
+const Problems = lazy(() => import("../pages/student/Problems"))
+const Dashboard = lazy(() => import("../pages/student/Dashboard"))
+const TrainerDashboard = lazy(() => import("../pages/trainer/TrainerDashboard"))
+const TrainerProblems = lazy(() => import("../pages/trainer/TrainerProblems"))
+const ProblemForm = lazy(() => import("../pages/trainer/ProblemForm"))
+const ProblemDetail = lazy(() => import("../pages/student/ProblemDetail"))
+const Leaderboard = lazy(() => import("../pages/student/Leaderboard"))
+const Profile = lazy(() => import("../pages/student/Profile"))
+const Settings = lazy(() => import("../pages/student/Settings"))
+const Students = lazy(() => import("../pages/trainer/Students"))
+const Achievements = lazy(() => import("../pages/student/Achievements"))
+const StudentDetail = lazy(() => import("../pages/trainer/StudentDetail"))
+const StudyHub = lazy(() => import("../pages/student/StudyHub"))
+const InterviewArena = lazy(() => import("../pages/student/InterviewArena"))
+const Roadmap = lazy(() => import("../pages/student/Roadmap"))
+const Playground = lazy(() => import("../pages/student/Playground"))
+const LiveCodingArena = lazy(() => import("../pages/student/LiveCodingArena"))
+const MockInterview = lazy(() => import("../pages/student/MockInterview"))
+const Analytics = lazy(() => import("../pages/student/Analytics"))
+const LearningPath = lazy(() => import("../pages/student/LearningPath"))
+const CourseOverview = lazy(() => import("../pages/student/LearningPath").then((m) => ({ default: m.CourseOverview })))
+const LessonView = lazy(() => import("../pages/student/LearningPath").then((m) => ({ default: m.LessonView })))
+const Certificates = lazy(() => import("../pages/student/Certificates"))
+const CertificateVerify = lazy(() => import("../pages/student/CertificateVerify"))
+const Courses = lazy(() => import("../pages/student/Courses"))
+const CourseDetail = lazy(() => import("../pages/student/CourseDetail"))
+const CourseProblemDetail = lazy(() => import("../pages/student/CourseProblemDetail"))
+const Announcements = lazy(() => import("../pages/student/Announcements"))
+const Calendar = lazy(() => import("../pages/student/Calendar"))
+const TrainerProfile = lazy(() => import("../pages/trainer/Profile"))
+const TrainerCourses = lazy(() => import("../pages/trainer/TrainerCourses"))
+const TrainerCourseForm = lazy(() => import("../pages/trainer/TrainerCourseForm"))
+const CurriculumBuilder = lazy(() => import("../pages/trainer/CurriculumBuilder"))
+const TrainerApplicationStatus = lazy(() => import("../pages/trainer/TrainerApplicationStatus"))
+const TrainerApplicationsAdmin = lazy(() => import("../pages/trainer/TrainerApplicationsAdmin"))
+const CourseStudents = lazy(() => import("../pages/trainer/CourseStudents"))
+const StudentCourseProgress = lazy(() => import("../pages/trainer/StudentCourseProgress"))
+const TrainerAssignments = lazy(() => import("../pages/trainer/TrainerAssignments"))
+const AssignmentSubmissions = lazy(() => import("../pages/trainer/AssignmentSubmissions"))
+const CourseAssignments = lazy(() => import("../pages/student/CourseAssignments"))
+const TrainerAssessments = lazy(() => import("../pages/trainer/TrainerAssessments"))
+const StudentAssessments = lazy(() => import("../pages/student/StudentAssessments"))
+const Jobs = lazy(() => import("../pages/jobs/Jobs"))
+const JobDetail = lazy(() => import("../pages/jobs/JobDetail"))
+const JobApply = lazy(() => import("../pages/jobs/JobApply"))
+const SavedJobs = lazy(() => import("../pages/jobs/SavedJobs"))
+const CareerDashboard = lazy(() => import("../pages/jobs/CareerDashboard"))
+const ResumeManager = lazy(() => import("../pages/jobs/ResumeManager"))
+const CareerProfile = lazy(() => import("../pages/jobs/CareerProfile"))
+const AdminJobs = lazy(() => import("../pages/admin/jobs/AdminJobs"))
+const AdminJobForm = lazy(() => import("../pages/admin/jobs/AdminJobForm"))
+const AdminApplications = lazy(() => import("../pages/admin/jobs/AdminApplications"))
+const AdminJobIngestion = lazy(() => import("../pages/admin/jobs/AdminJobIngestion"))
+
+function RouteFallback() {
+  return (
+    <div
+      className="min-h-[50vh] flex items-center justify-center"
+      role="status"
+      aria-live="polite"
+    >
+      <span className="h-8 w-8 rounded-full border-2 border-emerald-500/25 border-t-emerald-600 dark:border-t-emerald-400 animate-spin" />
+      <span className="sr-only">Loading page...</span>
+    </div>
+  )
+}
 
 // Enterprise routes removed.
 function AppRoutes() {
   return (
     <PageLayout>
-      <Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         {/* Enterprise routes removed. */}
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -360,7 +377,8 @@ function AppRoutes() {
 
         {/* Catch-all: unknown URLs always render a real page, never a blank shell. */}
         <Route path="*" element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </Suspense>
     </PageLayout>
   )
 }

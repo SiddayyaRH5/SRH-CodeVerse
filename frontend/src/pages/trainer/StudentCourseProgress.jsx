@@ -5,8 +5,8 @@ import { SkeletonTable } from "../../components/common/Skeleton"
 
 const STATUS_BADGE = {
   NOT_STARTED: "bg-slate-400/15 text-slate-300",
-  IN_PROGRESS: "bg-cyan-400/15 text-cyan-300",
-  COMPLETED: "bg-emerald-400/15 text-emerald-300",
+  IN_PROGRESS: "bg-lime-500/15 text-lime-800 dark:text-lime-300",
+  COMPLETED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-300",
   NO_CURRICULUM: "bg-amber-400/15 text-amber-300",
 }
 
@@ -42,7 +42,7 @@ function StudentCourseProgress() {
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
       <section className="relative z-10 mx-auto w-full max-w-5xl px-4 py-8">
-        <Link to={`/trainer/courses/${slug}/students`} className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+        <Link to={`/trainer/courses/${slug}/students`} className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-800 dark:hover:text-emerald-300">
           ← Back to course students
         </Link>
 
@@ -71,7 +71,7 @@ function StudentCourseProgress() {
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400"
+                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400"
                     style={{ width: `${data.progress.progressPercent}%` }}
                   />
                 </div>
@@ -118,7 +118,7 @@ function StudentCourseProgress() {
                                 {lesson.title}
                               </span>
                               {lesson.current && (
-                                <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                                <span className="rounded-full bg-lime-500/15 px-2 py-0.5 text-[10px] font-bold text-lime-800 dark:text-lime-300">
                                   Current
                                 </span>
                               )}

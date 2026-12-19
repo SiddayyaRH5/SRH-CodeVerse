@@ -22,8 +22,8 @@ const SORT_OPTIONS = [
 
 const STATUS_BADGE = {
   NOT_STARTED: "bg-slate-400/15 text-slate-300",
-  IN_PROGRESS: "bg-cyan-400/15 text-cyan-300",
-  COMPLETED: "bg-emerald-400/15 text-emerald-300",
+  IN_PROGRESS: "bg-lime-500/15 text-lime-800 dark:text-lime-300",
+  COMPLETED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-300",
   NO_CURRICULUM: "bg-amber-400/15 text-amber-300",
 }
 
@@ -138,7 +138,7 @@ function CourseStudents() {
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
       <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
-        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+        <Link to="/trainer/courses" className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-800 dark:hover:text-emerald-300">
           ← Back to courses
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -208,8 +208,8 @@ function CourseStudents() {
                   onClick={() => { setPage(0); setStatus(filter) }}
                   className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                     status === filter
-                      ? "border-violet-500/70 bg-violet-500/15 text-violet-200"
-                      : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-violet-400/50"
+                      ? "border-emerald-500/70 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+                      : "border-[var(--cv-border)] text-[var(--cv-muted)] hover:border-emerald-400/50"
                   }`}
                 >
                   {filter.replace("_", " ")}
@@ -259,7 +259,7 @@ function CourseStudents() {
                           <td className="p-3">
                             <div className="flex items-center gap-2">
                               <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
-                                <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: `${student.progressPercent}%` }} />
+                                <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: `${student.progressPercent}%` }} />
                               </div>
                               <span className="text-[12px]">{student.progressPercent}%</span>
                             </div>
@@ -278,7 +278,7 @@ function CourseStudents() {
                           </td>
                           <td className="p-3">
                             <div className="flex flex-wrap gap-2 text-[12px]">
-                              <Link to={`/trainer/courses/${slug}/students/${student.id}`} className="font-bold text-violet-400 hover:text-cyan-300">
+                              <Link to={`/trainer/courses/${slug}/students/${student.id}`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-lime-300">
                                 View
                               </Link>
                               <button

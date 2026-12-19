@@ -17,7 +17,7 @@ export default function PremiumProgress({ value = 0, label, tone = "violet" }) {
         aria-valuemax={100}
         aria-label={typeof label === "string" ? label : "Progress"}
       >
-        <span style={{ width: `${safe}%` }} className={tone === "cyan" ? "!bg-gradient-to-r !from-cyan-500 !to-blue-500" : ""} />
+        <span style={{ width: `${safe}%` }} className={tone === "cyan" ? "!bg-gradient-to-r !from-emerald-500 !to-emerald-500" : ""} />
       </div>
     </div>
   )

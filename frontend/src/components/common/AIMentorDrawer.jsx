@@ -16,7 +16,7 @@ const DEFAULT_SUGGESTIONS = [
   "Create a DSA learning roadmap.",
   "Explain React hooks.",
 ]
-const WELCOME = "Hi! I'm your SRH AI Mentor. I can help you learn Java, DSA, SQL, Spring Boot, React and prepare for technical interviews. Choose a topic or ask me a question."
+const WELCOME = "Hi! I'm your KodingTree AI Mentor. I can help you learn Java, DSA, SQL, Spring Boot, React and prepare for technical interviews. Choose a topic or ask me a question."
 const CONSENT_NOTICE =
   "Your message and any code or problem context you choose to include will be sent to Google Gemini or Groq using a free-tier API. Google may use free-tier submitted content to improve its products. Do not share passwords, API keys, tokens, personal information or confidential code."
 

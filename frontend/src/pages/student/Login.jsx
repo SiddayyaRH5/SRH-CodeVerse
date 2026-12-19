@@ -85,9 +85,9 @@ function SocialButtons() {
           style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
           className={`cv-secondary-btn group relative !flex w-full !min-h-0 items-center justify-center gap-3 overflow-hidden !px-4 !py-2.5 text-[13px] font-medium
             transform transition-all duration-500 ease-out
-            hover:-translate-y-0.5 hover:border-violet-400/60 hover:shadow-lg hover:shadow-violet-500/20
+            hover:-translate-y-0.5 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/20
             active:translate-y-0 active:scale-[0.98]
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50
             before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-full
             before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent
             before:transition-transform before:duration-700 hover:before:translate-x-[250%]
@@ -187,14 +187,15 @@ function Login() {
           {/* Brand header */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo" />
+              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-light-only" />
+              <img src="/koding-tree-logo-dark.png" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-dark-only" />
             </Link>
 
             <span className="text-sm text-[var(--cv-muted)]">
               New here?{" "}
               <Link
                 to="/register"
-                className="font-bold text-violet-500 transition hover:text-cyan-400"
+                className="font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300"
               >
                 Sign Up
               </Link>
@@ -233,17 +234,17 @@ function Login() {
                       setAccountType(type.id)
                       setError("")
                     }}
-                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50 disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`group relative overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 disabled:cursor-not-allowed disabled:opacity-60 ${
                       selected
-                        ? "-translate-y-0.5 border-violet-500/70 bg-violet-500/15 shadow-lg shadow-violet-500/20"
-                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-violet-400/50 hover:shadow-md hover:shadow-violet-500/10"
+                        ? "-translate-y-0.5 border-emerald-500/70 bg-emerald-500/15 shadow-lg shadow-emerald-500/20"
+                        : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:-translate-y-0.5 hover:border-emerald-400/50 hover:shadow-md hover:shadow-emerald-500/10"
                     }`}
                   >
                     <span className="flex items-center gap-2">
                       <span
                         className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-all duration-300 ${
                           selected
-                            ? "scale-105 bg-gradient-to-br from-violet-600 to-cyan-400 text-white"
+                            ? "scale-105 bg-gradient-to-br from-emerald-600 to-lime-400 text-white"
                             : "bg-[var(--cv-surface-2)] text-[var(--cv-muted)] group-hover:scale-105"
                         }`}
                       >
@@ -256,7 +257,7 @@ function Login() {
                     </span>
                     {selected && (
                       <span
-                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                        className="absolute right-2 top-2 h-2 w-2 rounded-full bg-lime-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
                         aria-hidden="true"
                       />
                     )}
@@ -361,7 +362,7 @@ function Login() {
                       showPassword ? "Hide password" : "Show password"
                     }
                     aria-pressed={showPassword}
-                    className="absolute right-3 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--cv-muted)] transition hover:bg-violet-500/10 hover:text-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/40"
+                    className="absolute right-3 top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[var(--cv-muted)] transition hover:bg-emerald-500/10 hover:text-emerald-700 dark:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                   >
                     {showPassword ? (
                       <svg
@@ -413,7 +414,7 @@ function Login() {
 
                 <Link
                   to="/forgot-password"
-                  className="font-bold text-violet-500 transition hover:text-cyan-400"
+                  className="font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300"
                 >
                   Forgot password?
                 </Link>
@@ -423,7 +424,7 @@ function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="cv-primary-btn flex w-full items-center justify-center gap-2 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+                className="cv-primary-btn flex w-full items-center justify-center gap-2 !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
               >
                 {loading ? (
                   <>
@@ -454,7 +455,7 @@ function Login() {
               Don&apos;t have an account?{" "}
               <Link
                 to="/register"
-                className="font-bold text-violet-500 transition hover:text-cyan-400"
+                className="font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300"
               >
                 Sign Up
               </Link>
@@ -475,9 +476,9 @@ function Login() {
               <br />
               Practice.
               <br />
-              <span className="text-cyan-200">Build.</span>
+              <span className="text-lime-200">Build.</span>
               <br />
-              <span className="text-violet-100">Grow.</span>
+              <span className="text-emerald-100">Grow.</span>
             </h2>
 
             <p className="mt-3 leading-6 text-white/80">
@@ -494,18 +495,18 @@ function Login() {
             </div>
 
             <code className="text-sm leading-6 sm:text-sm">
-              <span className="text-violet-300">const</span> developer = {"{"}
+              <span className="text-emerald-300">const</span> developer = {"{"}
               <br />
               <span className="inline-block pl-4">
-                learn: <span className="text-cyan-200">true</span>,
+                learn: <span className="text-lime-200">true</span>,
               </span>
               <br />
               <span className="inline-block pl-4">
-                practice: <span className="text-cyan-200">true</span>,
+                practice: <span className="text-lime-200">true</span>,
               </span>
               <br />
               <span className="inline-block pl-4">
-                future: <span className="text-pink-200">"yours"</span>
+                future: <span className="text-emerald-200">"yours"</span>
               </span>
               <br />
               {"};"}

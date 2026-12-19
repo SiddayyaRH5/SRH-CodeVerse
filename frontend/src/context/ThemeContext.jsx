@@ -1,11 +1,18 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
+import { safeGetItem, safeSetItem } from "../utils/storage"
 
 const ThemeContext = createContext(null)
 
 function getInitialTheme() {
-  const saved = localStorage.getItem("srh-codeverse-theme")
+  const saved = safeGetItem("srh-codeverse-theme")
   if (saved === "light" || saved === "dark") return saved
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+  try {
+    return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
+      ? "dark"
+      : "light"
+  } catch {
+    return "light"
+  }
 }
 
 export function ThemeProvider({ children }) {
@@ -14,7 +21,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
-    localStorage.setItem("srh-codeverse-theme", theme)
+    safeSetItem("srh-codeverse-theme", theme)
   }, [theme])
 
   const value = useMemo(() => ({

@@ -34,7 +34,7 @@ export function safeHttpUrl(value) {
 
 function JobCard({ job }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 transition hover:border-violet-400/50 hover:shadow-lg hover:shadow-violet-500/10">
+    <article className="flex h-full flex-col rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 transition hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/10">
       <div className="flex items-start gap-3">
         {job.companyLogoUrl ? (
           <img
@@ -43,17 +43,17 @@ function JobCard({ job }) {
             className="h-11 w-11 rounded-xl border border-[var(--cv-border)] object-contain p-1"
           />
         ) : (
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-lime-400 font-black text-white">
             {(job.companyName || "?").slice(0, 1).toUpperCase()}
           </span>
         )}
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-base font-bold">
-            <Link to={`/jobs/${job.id}`} className="transition hover:text-violet-400">
+            <Link to={`/jobs/${job.id}`} className="transition hover:text-emerald-700 dark:text-emerald-400">
               {job.title}
             </Link>
           </h3>
-              <span className="mt-1 inline-block rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-300">
+              <span className="mt-1 inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
                 {categoryLabel(job.experienceCategory)}
               </span>
           <p className="truncate text-sm text-[var(--cv-muted)]">
@@ -68,7 +68,7 @@ function JobCard({ job }) {
           {job.requiredSkills.slice(0, 5).map((skill) => (
             <span
               key={skill}
-              className="rounded-full border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[11px] font-medium text-violet-300"
+              className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-300"
             >
               {skill}
             </span>
@@ -90,7 +90,7 @@ function JobCard({ job }) {
             : "Open until filled"}
         </span>
         <div className="flex items-center gap-3">
-          <Link to={`/jobs/${job.id}`} className="font-semibold text-violet-400 transition hover:text-cyan-400">
+          <Link to={`/jobs/${job.id}`} className="font-semibold text-emerald-700 dark:text-emerald-400 transition hover:text-emerald-700 dark:text-lime-300">
             View job →
           </Link>
           {safeHttpUrl(job.applyUrl) && (
@@ -98,7 +98,7 @@ function JobCard({ job }) {
               href={safeHttpUrl(job.applyUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white transition hover:bg-violet-500"
+              className="rounded-lg bg-emerald-600 px-3 py-1 font-semibold text-white transition hover:bg-emerald-500"
             >
               Apply ↗
             </a>

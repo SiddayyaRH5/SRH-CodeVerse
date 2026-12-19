@@ -435,7 +435,7 @@ function Courses() {
                     )}
                   </div>
 
-                  <h2 className="text-xl font-black leading-snug transition group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
+                  <h2 className="text-xl font-black leading-snug transition group-hover:text-emerald-700 dark:group-hover:text-emerald-800 dark:hover:text-emerald-300">
                     {course.title}
                   </h2>
 

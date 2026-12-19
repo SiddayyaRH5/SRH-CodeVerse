@@ -6,8 +6,8 @@ import { setTodaysChallenge } from "../../api/dailyChallengeApi"
 
 function Panel({ title, children, className = "" }) {
   return (
-    <div className="cv-premium-page" className={`cv-panel rounded-2xl p-4 ${className}`}>
-      <p className="text-violet-500 text-sm mb-3">{title}</p>
+    <div className={`cv-premium-page cv-panel rounded-2xl p-4 ${className}`}>
+      <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium mb-3">{title}</p>
       {children}
     </div>
   )
@@ -16,7 +16,7 @@ function Panel({ title, children, className = "" }) {
 function StatBox({ label, value }) {
   return (
     <div className="border border-[var(--cv-border)] rounded-lg p-4 font-mono flex-1">
-      <p className="text-violet-500 text-sm mb-1">{label}</p>
+      <p className="text-emerald-500 text-sm mb-1">{label}</p>
       <p className="text-[var(--cv-text)] text-2xl">{value}</p>
     </div>
   )
@@ -53,7 +53,7 @@ function SetDailyChallengeCard() {
   return (
     <Panel title="Set Daily Challenge" className="mb-6">
       <form onSubmit={handleSubmit} className="flex flex-col gap-3 text-sm">
-        {message && <p className="text-violet-500">{message}</p>}
+        {message && <p className="text-emerald-500">{message}</p>}
 
         <select
           value={selectedId}
@@ -83,7 +83,7 @@ function SetDailyChallengeCard() {
         <button
           type="submit"
           disabled={saving || !selectedId}
-          className="self-start bg-violet-600 text-white font-semibold text-sm px-4 py-2 rounded disabled:opacity-50"
+          className="self-start bg-emerald-600 text-white font-semibold text-sm px-4 py-2 rounded disabled:opacity-50"
         >
           {saving ? "Saving..." : "Set Today's Challenge"}
         </button>
@@ -146,13 +146,13 @@ function TrainerDashboard() {
 
         <Panel title="Quick Actions">
           <div className="flex flex-col gap-2 text-sm">
-            <Link to="/trainer/courses/new" className="text-violet-500 hover:underline">
+            <Link to="/trainer/courses/new" className="text-emerald-500 hover:underline">
               + Create Course
             </Link>
             <Link to="/trainer/courses" className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">
               Manage Courses
             </Link>
-            <Link to="/trainer/problems/new" className="text-violet-500 hover:underline">
+            <Link to="/trainer/problems/new" className="text-emerald-500 hover:underline">
               + Create Problem
             </Link>
             <Link to="/trainer/problems" className="text-[var(--cv-muted)] hover:text-[var(--cv-text)]">
@@ -171,7 +171,7 @@ function TrainerDashboard() {
       {/* Recent Submissions */}
       <Panel title="Recent Submissions" className="mb-6">
         <div className="text-sm">
-          <div className="grid grid-cols-4 text-violet-500 pb-2 border-b border-[var(--cv-border)] mb-2">
+          <div className="grid grid-cols-4 text-emerald-500 pb-2 border-b border-[var(--cv-border)] mb-2">
             <span>Student</span>
             <span>Problem</span>
             <span>Status</span>

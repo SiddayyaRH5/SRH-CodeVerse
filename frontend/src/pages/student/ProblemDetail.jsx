@@ -8,6 +8,7 @@ import ProtectedContent from "../../components/common/ProtectedContent"
 import { invalidate } from "../../utils/cache"
 import { useAuth } from "../../context/AuthContext"
 import { isBookmarked, toggleBookmark, getNote, saveNote } from "../../utils/srhStudy"
+import { safeGetItem, safeSetItem } from "../../utils/storage"
 import AICodeMentor from "../../components/common/AICodeMentor"
 import { useMentorContext } from "../../context/useMentorContext"
 import { ChevronDown } from "lucide-react"
@@ -67,7 +68,7 @@ function ProblemDetail() {
   const [running, setRunning] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState(null)
-  const [editorTheme, setEditorTheme] = useState(localStorage.getItem("srhcodeverse_editor_theme") || "vs-dark")
+  const [editorTheme, setEditorTheme] = useState(() => safeGetItem("srhcodeverse_editor_theme") || "vs-dark")
   const [mobileTab, setMobileTab] = useState("description") // "description" | "editor"
   const [bookmarked, setBookmarked] = useState(false)
   const [noteOpen, setNoteOpen] = useState(false)
@@ -138,7 +139,7 @@ function ProblemDetail() {
 
   const handleThemeChange = (theme) => {
     setEditorTheme(theme)
-    localStorage.setItem("srhcodeverse_editor_theme", theme)
+    safeSetItem("srhcodeverse_editor_theme", theme)
   }
 
   const handleLanguageChange = (nextLanguage) => {
@@ -457,7 +458,7 @@ function ProblemDetail() {
                 })
               }}
               options={{
-                fontSize: Number(localStorage.getItem("srhcodeverse_editor_fontsize")) || 14,
+                fontSize: Number(safeGetItem("srhcodeverse_editor_fontsize")) || 14,
                 minimap: { enabled: false },
                 dropIntoEditor: { enabled: false },
                 contextmenu: false,

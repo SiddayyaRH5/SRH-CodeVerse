@@ -135,11 +135,12 @@ function ForgotPassword() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo" />
+              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-light-only" />
+              <img src="/koding-tree-logo-dark.png" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-dark-only" />
             </Link>
             <span className="text-[13px] text-[var(--cv-muted)]">
               Remembered it?{" "}
-              <Link to="/login" className="font-bold text-violet-500 transition hover:text-cyan-400">
+              <Link to="/login" className="font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300">
                 Back to login
               </Link>
             </span>
@@ -229,7 +230,7 @@ function ForgotPassword() {
                     autoComplete="new-password" className="cv-input pr-11" minLength={6} required />
                   <button type="button" onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? "Hide passwords" : "Show passwords"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cv-subtle)] hover:text-violet-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40">
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cv-subtle)] hover:text-emerald-700 dark:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">
                     {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                   </button>
                 </div>
@@ -248,14 +249,14 @@ function ForgotPassword() {
             )}
 
             {stage === "done" && (
-              <div role="status" className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-[13px] text-emerald-300">
+              <div role="status" className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-[13px] text-emerald-800 dark:text-emerald-300">
                 <p className="font-semibold">{notice}</p>
                 <p className="mt-1">Redirecting you to sign in…</p>
               </div>
             )}
 
             <p className="mt-4 text-center text-[13px] text-[var(--cv-muted)]">
-              <Link to="/login" className="inline-flex items-center gap-1.5 font-bold text-violet-500 transition hover:text-cyan-400">
+              <Link to="/login" className="inline-flex items-center gap-1.5 font-bold text-emerald-500 transition hover:text-emerald-700 dark:text-lime-300">
                 <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
                 Return to login
               </Link>

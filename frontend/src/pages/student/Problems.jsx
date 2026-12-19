@@ -14,7 +14,7 @@ const difficulties = ["EASY", "MEDIUM", "HARD"]
 const difficultyStyles = {
   EASY: {
     active: "border-emerald-400/70 bg-emerald-500/10 ring-1 ring-emerald-400/40",
-    text: "text-emerald-400",
+    text: "text-emerald-700 dark:text-emerald-400",
   },
   MEDIUM: {
     active: "border-amber-400/70 bg-amber-500/10 ring-1 ring-amber-400/40",
@@ -208,8 +208,8 @@ function Problems() {
   const filterButton = (active) =>
     `shrink-0 rounded-full border px-3.5 py-2 text-sm font-semibold transition ${
       active
-        ? "border-violet-500 bg-violet-500 text-white shadow-sm shadow-violet-500/20"
-        : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:border-violet-500/50 hover:text-[var(--color-text-primary)]"
+        ? "border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-500/20"
+        : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:border-emerald-500/50 hover:text-[var(--color-text-primary)]"
     }`
 
   if (loading) {
@@ -258,7 +258,7 @@ function Problems() {
     <main className="cv-premium-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Page heading */}
       <header className="cv-workspace-hero mb-8">
-        <p className="text-sm font-bold uppercase tracking-[0.22em] text-violet-400">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">
           PRACTICE • IMPROVE • MASTER
         </p>
 
@@ -284,7 +284,7 @@ function Problems() {
               <p className="text-sm text-[var(--color-text-secondary)]">
                 Solved
               </p>
-              <p className="mt-1 text-2xl font-black text-emerald-400">
+              <p className="mt-1 text-2xl font-black text-emerald-700 dark:text-emerald-400">
                 {solvedCount}
               </p>
             </div>
@@ -306,10 +306,10 @@ function Problems() {
               type="button"
               aria-pressed={active}
               onClick={() => setDifficulty(difficulty)}
-              className={`rounded-2xl border p-5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+              className={`rounded-2xl border p-5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                 active
                   ? difficultyStyles[difficulty].active
-                  : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-violet-500/50 hover:bg-[var(--color-bg-tertiary)]"
+                  : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-emerald-500/50 hover:bg-[var(--color-bg-tertiary)]"
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -355,13 +355,13 @@ function Problems() {
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search by problem name or number..."
-            className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] py-3 pl-11 pr-4 text-sm text-[var(--color-text-primary)] outline-none transition placeholder:text-[var(--color-text-secondary)] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+            className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] py-3 pl-11 pr-4 text-sm text-[var(--color-text-primary)] outline-none transition placeholder:text-[var(--color-text-secondary)] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
           />
         </div>
 
         {isSearching && searchSuggestions.length > 0 && (
           <div
-            className="mt-2 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3 max-h-40 overflow-y-auto text-sm"
+            className="mt-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 max-h-40 overflow-y-auto text-sm"
           >
             {searchSuggestions.map((s) => (
               <div
@@ -371,7 +371,7 @@ function Problems() {
                   setSearchSuggestions([])
                   setIsSearching(false)
                 }}
-                className="cursor-pointer px-3 py-2 rounded hover:bg-violet-500/20 transition"
+                className="cursor-pointer px-3 py-2 rounded hover:bg-emerald-500/20 transition"
               >
                 <span className="font-medium">{s.label}</span>
                 {s.difficulty && (
@@ -457,7 +457,7 @@ function Problems() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-sm font-semibold text-violet-400 hover:text-violet-300"
+              className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300"
             >
               Clear all filters ✕
             </button>
@@ -468,7 +468,7 @@ function Problems() {
       {/* Problem results */}
       {filtered.length === 0 ? (
         <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-6 py-16 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-2xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-2xl">
             🔎
           </div>
           <h2 className="mt-4 text-lg font-bold">No problems found</h2>
@@ -478,7 +478,7 @@ function Problems() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
+            className="mt-5 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
           >
             Clear filters
           </button>
@@ -503,12 +503,12 @@ function Problems() {
                 >
                   <Link
                     to={`/problems/${problem.id}`}
-                    className="flex min-w-0 flex-1 items-start gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-violet-500 md:items-center"
+                    className="flex min-w-0 flex-1 items-start gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 md:items-center"
                   >
                     <span
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold md:mt-0 ${
                         problem.solved
-                          ? "bg-emerald-500/10 text-emerald-400"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                           : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]"
                       }`}
                     >
@@ -516,7 +516,7 @@ function Problems() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="break-words text-sm font-semibold text-[var(--color-text-primary)] transition hover:text-violet-400 sm:text-base">
+                      <h2 className="break-words text-sm font-semibold text-[var(--color-text-primary)] transition hover:text-emerald-700 dark:text-emerald-400 sm:text-base">
                         {problem.title}
                       </h2>
                       <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
@@ -544,10 +544,10 @@ function Problems() {
                       toggleBookmark(problem)
                       setProblems((current) => [...current])
                     }}
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl transition hover:bg-violet-500/10 ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl transition hover:bg-emerald-500/10 ${
                       bookmarked
-                        ? "text-violet-400"
-                        : "text-[var(--color-text-secondary)] hover:text-violet-400"
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-[var(--color-text-secondary)] hover:text-emerald-700 dark:text-emerald-400"
                     }`}
                     title={bookmarked ? "Remove bookmark" : "Bookmark problem"}
                     aria-label={

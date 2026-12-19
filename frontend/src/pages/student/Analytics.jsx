@@ -82,8 +82,8 @@ export default function Analytics() {
   const longestStreak = Number(analytics?.longestStreak) || 0
   const activityTotal = last14.reduce((sum, day) => sum + day.submissions, 0)
   const donutData = [
-    { name: "Solved", value: solved, color: "#06b6d4" },
-    { name: "Remaining", value: Math.max(0, available - solved), color: "#7c3aed" },
+    { name: "Solved", value: solved, color: "#16A34A" },
+    { name: "Remaining", value: Math.max(0, available - solved), color: "#0B6B3A" },
   ]
 
   if (loading && !analytics) {
@@ -134,7 +134,7 @@ export default function Analytics() {
             See how consistently you code, which difficulty levels you have mastered, and where your next improvement can come from.
           </p>
         </div>
-        <span className="relative inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-sm font-bold uppercase tracking-wide text-violet-500">
+        <span className="relative inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-sm font-bold uppercase tracking-wide text-emerald-500">
           <Sparkles size={12} aria-hidden="true" /> Live progress
         </span>
       </section>
@@ -166,7 +166,7 @@ export default function Analytics() {
               <p className="cv-ad-panel-kicker">Last 14 days</p>
               <h2 className="cv-ad-panel-title">Coding Activity</h2>
             </div>
-            <div className="cv-ad-legend"><span><i style={{ background: "#7c3aed" }} aria-hidden="true" /> Submissions</span></div>
+            <div className="cv-ad-legend"><span><i style={{ background: "#16A34A" }} aria-hidden="true" /> Submissions</span></div>
           </div>
           {last14.length === 0 ? (
             <div className="cv-ad-empty">No submissions in the last 14 days yet. Solve a problem to start your activity streak.</div>
@@ -176,8 +176,8 @@ export default function Analytics() {
                 <AreaChart data={last14} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                   <defs>
                     <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="#16A34A" stopOpacity={0.36} />
+                      <stop offset="95%" stopColor="#84CC16" stopOpacity={0.03} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--cv-border)" vertical={false} />
@@ -188,11 +188,11 @@ export default function Analytics() {
                     type="monotone"
                     dataKey="submissions"
                     name="Submissions"
-                    stroke="#8b5cf6"
-                    strokeWidth={2}
+                    stroke="#16A34A"
+                    strokeWidth={2.5}
                     fill="url(#activityFill)"
-                    dot={{ r: 2.5, fill: "#06b6d4", strokeWidth: 0 }}
-                    activeDot={{ r: 5, fill: "#06b6d4", stroke: "#fff", strokeWidth: 1 }}
+                    dot={{ r: 2.5, fill: "#84CC16", strokeWidth: 0 }}
+                    activeDot={{ r: 5, fill: "#16A34A", stroke: "#fff", strokeWidth: 1.5 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -242,8 +242,8 @@ export default function Analytics() {
                 </div>
               </div>
               <div className="cv-ad-legend mt-2 justify-center">
-                <span><i style={{ background: "#06b6d4" }} aria-hidden="true" /> Solved</span>
-                <span><i style={{ background: "#7c3aed" }} aria-hidden="true" /> Remaining</span>
+                <span><i style={{ background: "#16A34A" }} aria-hidden="true" /> Solved</span>
+                <span><i style={{ background: "#0B6B3A" }} aria-hidden="true" /> Remaining</span>
               </div>
             </>
           )}

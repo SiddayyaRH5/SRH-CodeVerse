@@ -25,15 +25,15 @@ export default function MentorIdentity({ size = 24, className = "" }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#7dd3fc" />
-          <stop offset="0.35" stopColor="#22d3ee" />
-          <stop offset="0.7" stopColor="#3b82f6" />
-          <stop offset="1" stopColor="#8b5cf6" />
+          <stop stopColor="#BEF264" />
+          <stop offset="0.35" stopColor="#84CC16" />
+          <stop offset="0.7" stopColor="#22C55E" />
+          <stop offset="1" stopColor="#16A34A" />
         </linearGradient>
         <radialGradient id={coreId} cx="0" cy="0" r="1" gradientTransform="translate(24 24) scale(5)" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="0.55" stopColor="#e0f2fe" />
-          <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+          <stop stopColor="#FFFFFF" />
+          <stop offset="0.55" stopColor="#DCFCE7" />
+          <stop offset="1" stopColor="#4ADE80" stopOpacity="0" />
         </radialGradient>
         <filter id={glowId} x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="1.1" result="blur" />
@@ -66,7 +66,7 @@ export default function MentorIdentity({ size = 24, className = "" }) {
         fill={`url(#${gradientId})`}
         opacity="0.9"
       />
-      <circle cx="40" cy="40" r="2.6" fill="#a5f3fc" opacity="0.9" />
+      <circle cx="40" cy="40" r="2.6" fill="#BEF264" opacity="0.9" />
     </svg>
   )
 }

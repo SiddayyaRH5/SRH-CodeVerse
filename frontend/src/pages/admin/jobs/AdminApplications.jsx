@@ -171,7 +171,7 @@ function AdminApplications() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/admin/jobs" className="text-xs font-semibold text-[var(--cv-muted)] hover:text-violet-400">← Back to jobs</Link>
+      <Link to="/admin/jobs" className="text-xs font-semibold text-[var(--cv-muted)] hover:text-emerald-700 dark:text-emerald-400">← Back to jobs</Link>
       <header className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black tracking-tight">{job ? job.title : "Applications"}</h1>
@@ -181,7 +181,7 @@ function AdminApplications() {
       </header>
 
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">{error}</p>}
-      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400">{message}</p>}
+      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-400">{message}</p>}
 
       <div className="mt-5 flex flex-wrap gap-2">
         <input className="cv-input max-w-xs text-sm" placeholder="Search candidate…" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0) }} />
@@ -197,7 +197,7 @@ function AdminApplications() {
               key={application.id}
               type="button"
               onClick={() => setSelectedId(application.id)}
-              className={`w-full rounded-xl border p-3 text-left transition ${selectedId === application.id ? "border-violet-400/60 bg-violet-500/10" : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-violet-400/40"}`}
+              className={`w-full rounded-xl border p-3 text-left transition ${selectedId === application.id ? "border-emerald-400/60 bg-emerald-500/10" : "border-[var(--cv-border)] bg-[var(--cv-surface)] hover:border-emerald-400/40"}`}
             >
               <p className="text-sm font-bold">{application.jobTitle ? `#${application.id}` : `#${application.id}`}</p>
               <div className="mt-1 flex items-center justify-between gap-2">
@@ -235,7 +235,7 @@ function AdminApplications() {
                     <dt>Resume</dt>
                     <dd>
                       {detail.resumeId ? (
-                        <button type="button" onClick={handleResume} className="font-semibold text-violet-400 hover:underline">{detail.resumeLabel || "Download resume"}</button>
+                        <button type="button" onClick={handleResume} className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">{detail.resumeLabel || "Download resume"}</button>
                       ) : <span>{detail.resumeLabel || "Not provided"}</span>}
                     </dd>
                   </div>

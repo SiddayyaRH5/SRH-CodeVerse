@@ -11,9 +11,9 @@ import { SkeletonTable } from "../../components/common/Skeleton"
 import { useToast } from "../../context/ToastContext"
 
 const STATUS_BADGE = {
-  SUBMITTED: "bg-cyan-400/15 text-cyan-300",
+  SUBMITTED: "bg-lime-500/15 text-lime-800 dark:text-lime-300",
   UNDER_REVIEW: "bg-amber-400/15 text-amber-300",
-  GRADED: "bg-emerald-400/15 text-emerald-300",
+  GRADED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-800 dark:text-emerald-300",
   RESUBMISSION_REQUESTED: "bg-red-400/15 text-red-300",
 }
 
@@ -99,7 +99,7 @@ function AssignmentSubmissions() {
       <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
       <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
       <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
-        <Link to={`/trainer/courses/${slug}/assignments`} className="text-[12px] text-[var(--cv-muted)] hover:text-violet-300">
+        <Link to={`/trainer/courses/${slug}/assignments`} className="text-[12px] text-[var(--cv-muted)] hover:text-emerald-800 dark:hover:text-emerald-300">
           ← Back to assignments
         </Link>
         <h1 className="mt-2 text-[26px] font-black tracking-tight">
@@ -196,7 +196,7 @@ function AssignmentSubmissions() {
                         </td>
                         <td className="p-3">
                           <button type="button" onClick={() => openSubmission(submission.id)}
-                            className="text-[12px] font-bold text-violet-400 hover:text-cyan-300">
+                            className="text-[12px] font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-lime-300">
                             Review
                           </button>
                         </td>
@@ -236,7 +236,7 @@ function AssignmentSubmissions() {
                 {selected.externalUrl && (
                   <p className="text-[12px]">
                     Link:{" "}
-                    <a href={selected.externalUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline">
+                    <a href={selected.externalUrl} target="_blank" rel="noreferrer" className="text-emerald-700 dark:text-lime-300 underline">
                       {selected.externalUrl}
                     </a>
                   </p>

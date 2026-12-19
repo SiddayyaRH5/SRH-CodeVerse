@@ -31,7 +31,7 @@ export default function Announcements() {
         {announcements.map((announcement, _index) => (
           <div
             key={announcement.id}
-            className="cv-panel overflow-hidden rounded-lg border border-[var(--cv-border)] p-4 hover:border-violet-500/50 transition-colors"
+            className="cv-panel overflow-hidden rounded-lg border border-[var(--cv-border)] p-4 hover:border-emerald-500/50 transition-colors"
           >
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0">

@@ -119,7 +119,7 @@ describe("Navbar navigation", () => {
   it("renders the Navbar for authenticated users", async () => {
     signIn("STUDENT")
     const c = await renderApp("/dashboard")
-    expect(c.textContent).toContain("SRH CodeVerse")
+    expect(c.textContent).toContain("KodingTree")
     expect(c.textContent).toContain("Courses")
     expect(c.textContent).toContain("Practice")
   })

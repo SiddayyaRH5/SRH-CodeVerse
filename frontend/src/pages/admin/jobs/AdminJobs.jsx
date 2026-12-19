@@ -46,9 +46,9 @@ function AdminJobs() {
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">{error}</p>}
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => { setStatus(""); setPage(0) }} className={`cv-secondary-btn text-xs ${status === "" ? "border-violet-400/60" : ""}`}>All</button>
+        <button type="button" onClick={() => { setStatus(""); setPage(0) }} className={`cv-secondary-btn text-xs ${status === "" ? "border-emerald-400/60" : ""}`}>All</button>
         {STATUSES.map((value) => (
-          <button key={value} type="button" onClick={() => { setStatus(value); setPage(0) }} className={`cv-secondary-btn text-xs ${status === value ? "border-violet-400/60" : ""}`}>
+          <button key={value} type="button" onClick={() => { setStatus(value); setPage(0) }} className={`cv-secondary-btn text-xs ${status === value ? "border-emerald-400/60" : ""}`}>
             {value}
           </button>
         ))}
@@ -77,10 +77,10 @@ function AdminJobs() {
                   <td className="px-4 py-3 text-[var(--cv-muted)]">{job.applicationDeadline ? new Date(job.applicationDeadline).toLocaleDateString() : "—"}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap justify-end gap-2 text-xs">
-                      <Link to={`/admin/jobs/${job.id}/edit`} className="font-semibold text-violet-400 hover:underline">Edit</Link>
-                      <Link to={`/admin/jobs/${job.id}/applications`} className="font-semibold text-cyan-400 hover:underline">Applications</Link>
+                      <Link to={`/admin/jobs/${job.id}/edit`} className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Edit</Link>
+                      <Link to={`/admin/jobs/${job.id}/applications`} className="font-semibold text-emerald-700 dark:text-lime-300 hover:underline">Applications</Link>
                       {job.status !== "PUBLISHED" && (
-                        <button type="button" onClick={() => changeStatus(job, "PUBLISHED")} className="font-semibold text-emerald-400 hover:underline">Publish</button>
+                        <button type="button" onClick={() => changeStatus(job, "PUBLISHED")} className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Publish</button>
                       )}
                       {job.status === "PUBLISHED" && (
                         <button type="button" onClick={() => changeStatus(job, "CLOSED")} className="font-semibold text-amber-400 hover:underline">Close</button>

@@ -54,10 +54,10 @@ function CertificatePreview({ certificate, onClose }) {
             </div>
           </div>
           <div className="certificate-print p-6 sm:p-12">
-            <div className="cv-cert-sheet relative overflow-hidden rounded-[24px] border-[3px] border-violet-500/60 p-6 text-center sm:p-12">
-              <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl" />
-              <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
-              <p className="text-sm font-black tracking-[.3em] text-violet-500">KODING TREE</p>
+            <div className="cv-cert-sheet relative overflow-hidden rounded-[24px] border-[3px] border-emerald-500/60 p-6 text-center sm:p-12">
+              <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl" />
+              <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-lime-400/10 blur-3xl" />
+              <p className="text-sm font-black tracking-[.3em] text-emerald-500">KODING TREE</p>
               <p className="mt-2 text-sm tracking-[.25em] text-[var(--cv-muted)]">LEARN. PRACTICE. BUILD. GROW.</p>
               <h2 className="mt-8 text-2xl font-black sm:text-4xl">Certificate of Achievement</h2>
               <p className="mt-5 text-sm text-[var(--cv-muted)]">This certifies that</p>
@@ -110,7 +110,7 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
           <p className="text-sm text-[var(--cv-muted)]">Attempt {attempt.attemptNumber} · {attempt.questions.length} questions</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-violet-500/10 text-violet-400"}`}>
+          <span className={`rounded-xl px-3 py-2 font-mono text-sm font-bold ${remaining <= 60 ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"}`}>
             ⏱ {formatTime(remaining)}
           </span>
           <button type="button" className="cv-primary-btn !px-4 !py-2.5 text-sm" disabled={busy} onClick={onSubmit}>
@@ -136,11 +136,11 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
                     onClick={() => onAnswer(question.questionId, index)}
                     className={`rounded-xl border px-4 py-3 text-left text-sm transition ${
                       question.selectedOption === index
-                        ? "border-violet-500 bg-violet-500/10"
-                        : "border-[var(--color-border)] hover:border-violet-500/40"
+                        ? "border-emerald-500 bg-emerald-500/10"
+                        : "border-[var(--color-border)] hover:border-emerald-500/40"
                     }`}
                   >
-                    <span className="mr-2 font-mono text-sm font-black text-violet-400">{String.fromCharCode(65 + index)}</span>
+                    <span className="mr-2 font-mono text-sm font-black text-emerald-700 dark:text-emerald-400">{String.fromCharCode(65 + index)}</span>
                     {option}
                   </button>
                 ))}
@@ -164,7 +164,7 @@ function AttemptView({ attempt, onAnswer, onSubmit, onExit, busy, remaining, err
                 onClick={() => setActiveIndex(index)}
                 className={`grid h-9 place-items-center rounded-lg text-sm font-black ${
                   index === activeIndex
-                    ? "bg-violet-500 text-white"
+                    ? "bg-emerald-500 text-white"
                     : item.selectedOption !== null && item.selectedOption !== undefined
                       ? "bg-emerald-500/15 text-emerald-500"
                       : "bg-[var(--cv-surface-2)] text-[var(--cv-muted)]"
@@ -443,7 +443,7 @@ export default function Certificates() {
         </div>
       </header>
 
-      {notice && <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">{notice}</div>}
+      {notice && <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400">{notice}</div>}
       {error && (
         <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
           {error}
@@ -510,13 +510,13 @@ export default function Certificates() {
             const tone = item.issued
               ? "text-emerald-500 bg-emerald-500/10"
               : item.preparationMet
-                ? "text-violet-400 bg-violet-500/10"
+                ? "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10"
                 : "text-[var(--cv-muted)] bg-[var(--cv-surface-2)]"
             return (
               <article key={item.slug} className="cv-cert-track cv-panel flex h-full flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-sm font-black text-violet-400">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-sm font-black text-emerald-700 dark:text-emerald-400">
                       {item.icon}
                     </span>
                     <div>

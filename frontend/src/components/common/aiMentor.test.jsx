@@ -404,7 +404,7 @@ describe("AI Code Mentor message flow", () => {
     act(() => c.querySelector('[aria-label="Clear conversation"]').click())
     await settle()
     expect(counts(c)).toEqual({ user: 0, mentor: 1 })
-    expect(c.textContent).toContain("Hi! I'm your SRH AI Mentor")
+    expect(c.textContent).toContain("Hi! I'm your KodingTree AI Mentor")
   })
 })
 
@@ -432,7 +432,7 @@ describe("AI Code Mentor accessibility and honesty", () => {
     const c = renderDrawer()
     await settle()
     openDrawer(c)
-    expect(c.textContent).toContain("Hi! I'm your SRH AI Mentor")
+    expect(c.textContent).toContain("Hi! I'm your KodingTree AI Mentor")
     expect(c.querySelector(".cv-mentor-chip").textContent).toContain("Java")
     expect(c.querySelector(".cv-mentor-suggestion").textContent).toContain("Explain Java OOP")
   })

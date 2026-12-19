@@ -236,7 +236,7 @@ function TrainerApplicationForm() {
         <button
           type="submit"
           disabled={loading}
-          className="cv-primary-btn w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
+          className="cv-primary-btn w-full !py-2.5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
         >
           {loading ? "Submitting application..." : "Submit Trainer Application"} →
         </button>

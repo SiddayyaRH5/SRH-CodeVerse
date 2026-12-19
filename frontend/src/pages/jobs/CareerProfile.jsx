@@ -104,12 +104,12 @@ const handleSubmit = async (event) => {
           <span>Profile completion</span><span>{completion}%</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--cv-surface-2)]">
-          <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: `${completion}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: `${completion}%` }} />
         </div>
       </div>
 
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">{error}</p>}
-      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400">{message}</p>}
+      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-400">{message}</p>}
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <section className="rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5">

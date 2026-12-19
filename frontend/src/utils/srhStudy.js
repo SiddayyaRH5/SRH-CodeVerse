@@ -1,11 +1,13 @@
+import { safeGetItem, safeSetItem } from "./storage"
+
 const BOOKMARKS_KEY = "srhcodeverse_bookmarks"
 const NOTES_KEY = "srhcodeverse_notes"
 const GOAL_KEY = "srhcodeverse_weekly_goal"
 
 function read(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback }
+  try { return JSON.parse(safeGetItem(key)) ?? fallback } catch { return fallback }
 }
-function write(key, value) { localStorage.setItem(key, JSON.stringify(value)) }
+function write(key, value) { safeSetItem(key, JSON.stringify(value)) }
 
 export function getBookmarks() { return read(BOOKMARKS_KEY, []) }
 export function isBookmarked(id) { return getBookmarks().some((p) => String(p.id) === String(id)) }
@@ -30,5 +32,5 @@ export function saveNote(id, text) {
   window.dispatchEvent(new Event("srh-notes-changed"))
 }
 
-export function getWeeklyGoal() { return Number(localStorage.getItem(GOAL_KEY)) || 5 }
-export function setWeeklyGoal(goal) { localStorage.setItem(GOAL_KEY, String(goal)) }
+export function getWeeklyGoal() { return Number(safeGetItem(GOAL_KEY)) || 5 }
+export function setWeeklyGoal(goal) { safeSetItem(GOAL_KEY, String(goal)) }

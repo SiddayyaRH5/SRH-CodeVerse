@@ -1,11 +1,13 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @import "./styles/premium.css";
 @import "./styles/phase32.css";
 @import "./styles/phase49.css";
 @import "./styles/otp.css";
 @import "./styles/analytics-dashboard.css";
-@import "./styles/practice-workspace.css"; /* SRH Practice page + integrated Mentor redesign — scoped */
-@import "./styles/koding-tree-theme.css"; /* Final site-wide Koding Tree design system */
+@import "./styles/practice-workspace.css"; /* KodingTree Practice workspace & integrated Mentor */
+@import "./styles/koding-tree-theme.css"; /* Final site-wide KodingTree design system */
+@import "./styles/footer.css"; /* Botanical footer layout */
 
 @theme {
   --color-bg-primary: var(--cv-bg);
@@ -239,7 +241,7 @@ button {
 
   height: 420px;
 
-  background: #7c3aed;
+  background: #16A34A;
 
   right: -140px;
 
@@ -253,7 +255,7 @@ button {
 
   height: 320px;
 
-  background: #06b6d4;
+  background: #84CC16;
 
   left: -120px;
 
@@ -269,7 +271,7 @@ button {
 
   height: 230px;
 
-  background: #ec4899;
+  background: #84CC16;
 
   left: 42%;
 
@@ -281,7 +283,7 @@ button {
 }
 
 .cv-brand-gradient {
-  background: linear-gradient(90deg, #6d28d9, #2563eb, #06b6d4);
+  background: linear-gradient(90deg, #0B6B3A, #0B6B3A, #84CC16);
 
   -webkit-background-clip: text;
 
@@ -291,7 +293,7 @@ button {
 }
 
 [data-theme="dark"] .cv-brand-gradient {
-  background: linear-gradient(90deg, #a78bfa, #60a5fa, #22d3ee);
+  background: linear-gradient(90deg, #4ADE80, #4ADE80, #84CC16);
 
   -webkit-background-clip: text;
 
@@ -301,7 +303,7 @@ button {
 }
 
 .cv-gradient-text {
-  background: linear-gradient(90deg, #6d28d9 0%, #2563eb 52%, #06b6d4 100%);
+  background: linear-gradient(90deg, #0B6B3A 0%, #0B6B3A 52%, #84CC16 100%);
 
   -webkit-background-clip: text;
 
@@ -311,7 +313,7 @@ button {
 }
 
 [data-theme="dark"] .cv-gradient-text {
-  background: linear-gradient(90deg, #c084fc, #60a5fa, #22d3ee);
+  background: linear-gradient(90deg, #86EFAC, #4ADE80, #84CC16);
 
   -webkit-background-clip: text;
 
@@ -382,15 +384,15 @@ button {
 .cv-primary-btn {
   color: #fff;
 
-  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  background: linear-gradient(135deg, #0B6B3A, #0B6B3A);
 
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.24);
+  box-shadow: 0 12px 32px rgba(22, 163, 74, 0.24);
 }
 
 .cv-primary-btn:hover {
   transform: translateY(-2px);
 
-  box-shadow: 0 17px 42px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 17px 42px rgba(22, 163, 74, 0.3);
 }
 
 .cv-secondary-btn {
@@ -446,7 +448,7 @@ button {
 
   height: 130px;
 
-  background: linear-gradient(90deg, #7c3aed, #2563eb, #06b6d4);
+  background: linear-gradient(90deg, #16A34A, #0B6B3A, #84CC16);
 
   filter: blur(70px);
 
@@ -561,7 +563,7 @@ button {
 
   top: -100px;
 
-  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  background: linear-gradient(135deg, #16A34A, #84CC16);
 
   filter: blur(45px);
 
@@ -587,8 +589,8 @@ button {
 
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, #7c3aed 13%, var(--cv-surface)),
-    color-mix(in srgb, #2563eb 11%, var(--cv-surface))
+    color-mix(in srgb, #16A34A 13%, var(--cv-surface)),
+    color-mix(in srgb, #0B6B3A 11%, var(--cv-surface))
   );
 
   border: 1px solid color-mix(in srgb, var(--cv-purple) 20%, var(--cv-border));
@@ -715,7 +717,7 @@ button {
 
   padding: 48px;
 
-  background: linear-gradient(145deg, #6d28d9, #2563eb 55%, #06b6d4);
+  background: linear-gradient(145deg, #0B6B3A, #0B6B3A 55%, #84CC16);
 
   overflow: hidden;
 
@@ -814,7 +816,7 @@ button {
 }
 
 .cv-check {
-  accent-color: #6d28d9;
+  accent-color: #0B6B3A;
 }
 
 .cv-nav-link {
@@ -849,7 +851,7 @@ button {
 
   border-radius: 99px;
 
-  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  background: linear-gradient(90deg, #16A34A, #84CC16);
 }
 
 .cv-icon-btn {
@@ -919,7 +921,7 @@ button {
 
   border-radius: 50%;
 
-  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  background: linear-gradient(135deg, #16A34A, #84CC16);
 
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 
@@ -978,7 +980,7 @@ button {
 
 @keyframes cvPulse {
   50% {
-    box-shadow: 0 0 0 9px rgba(6, 182, 212, 0);
+    box-shadow: 0 0 0 9px rgba(132, 204, 22, 0);
   }
 }
 
@@ -1044,10 +1046,10 @@ button {
   }
 }
 
-/* SRH CodeVerse — Student Dashboard */
+/* KodingTree — Student Dashboard */
 
 .cv-dashboard-page {
-  --cv-primary: #8b5cf6;
+  --cv-primary: #16A34A;
 
   --cv-border: rgba(148, 163, 184, 0.2);
 
@@ -1061,7 +1063,7 @@ button {
 
   color: #f1f5f9;
 
-  background: #080d1b;
+  background: #071A12;
 
   box-sizing: border-box;
 }
@@ -1100,7 +1102,7 @@ button {
 .cv-dashboard-eyebrow {
   margin-bottom: 8px;
 
-  color: #a78bfa;
+  color: #4ADE80;
 
   font-size: 13px;
 
@@ -1124,11 +1126,11 @@ button {
 
   padding: 36px;
 
-  border: 1px solid rgba(139, 92, 246, 0.28);
+  border: 1px solid rgba(22, 163, 74, 0.28);
 
   border-radius: 24px;
 
-  background: linear-gradient(115deg, #17152f, #101a32 65%, #10253a);
+  background: linear-gradient(115deg, #0C2419, #103222 65%, #0B291B);
 
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
 }
@@ -1146,7 +1148,7 @@ button {
 
   border-radius: 50%;
 
-  background: rgba(124, 58, 237, 0.13);
+  background: rgba(22, 163, 74, 0.13);
 
   filter: blur(70px);
 
@@ -1173,13 +1175,13 @@ button {
 
   padding: 8px 12px;
 
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid rgba(74, 222, 128, 0.25);
 
   border-radius: 30px;
 
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(22, 163, 74, 0.1);
 
-  color: #c4b5fd;
+  color: #86EFAC;
 
   font-size: 13px;
 
@@ -1214,7 +1216,7 @@ button {
 }
 
 .cv-dashboard-name {
-  color: #a78bfa;
+  color: #4ADE80;
 }
 
 .cv-dashboard-welcome-copy > p {
@@ -1253,7 +1255,7 @@ button {
 
   border-radius: 10px;
 
-  background: linear-gradient(110deg, #7c3aed, #6366f1);
+  background: linear-gradient(110deg, #16A34A, #16A34A);
 
   color: white;
 
@@ -1280,7 +1282,7 @@ button {
 .cv-dashboard-quiet-link,
 .cv-dashboard-inline-link,
 .cv-dashboard-feature-link {
-  color: #c4b5fd;
+  color: #86EFAC;
 
   font-size: 13px;
 
@@ -1364,7 +1366,7 @@ button {
 }
 
 .cv-code-purple {
-  color: #c4b5fd;
+  color: #86EFAC;
 }
 
 .cv-code-cyan {
@@ -1398,7 +1400,7 @@ button {
 .cv-dashboard-code-footer > span:last-child {
   margin-left: auto;
 
-  color: #a78bfa;
+  color: #4ADE80;
 }
 
 .cv-dashboard-stats {
@@ -1436,7 +1438,7 @@ button {
 .cv-dashboard-stat-card:hover {
   transform: translateY(-3px);
 
-  border-color: rgba(139, 92, 246, 0.5);
+  border-color: rgba(22, 163, 74, 0.5);
 }
 
 .cv-dashboard-stat-icon,
@@ -1453,13 +1455,13 @@ button {
 
   border-radius: 13px;
 
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(22, 163, 74, 0.15);
 
   font-size: 20px;
 }
 
 .cv-stat-purple {
-  color: #c4b5fd;
+  color: #86EFAC;
 }
 
 .cv-stat-orange {
@@ -1467,7 +1469,7 @@ button {
 }
 
 .cv-stat-cyan {
-  background: rgba(6, 182, 212, 0.13);
+  background: rgba(132, 204, 22, 0.13);
 }
 
 .cv-dashboard-stat-content {
@@ -1511,7 +1513,7 @@ button {
 }
 
 .cv-dashboard-stat-mark {
-  color: #8b5cf6;
+  color: #16A34A;
 }
 
 .cv-dashboard-section-label {
@@ -1580,7 +1582,7 @@ button {
 .cv-dashboard-feature:hover {
   transform: translateY(-3px);
 
-  border-color: rgba(139, 92, 246, 0.5);
+  border-color: rgba(22, 163, 74, 0.5);
 }
 
 .cv-dashboard-feature-top {
@@ -1600,7 +1602,7 @@ button {
 }
 
 .cv-dashboard-feature-arrow {
-  color: #a78bfa;
+  color: #4ADE80;
 }
 
 .cv-dashboard-feature h2 {
@@ -1678,7 +1680,7 @@ button {
 
   background: transparent;
 
-  color: #c4b5fd;
+  color: #86EFAC;
 
   font-size: 13px;
 }
@@ -1817,9 +1819,9 @@ button {
 
   flex-shrink: 0;
 
-  border: 2px solid rgba(167, 139, 250, 0.25);
+  border: 2px solid rgba(74, 222, 128, 0.25);
 
-  border-top-color: #a78bfa;
+  border-top-color: #4ADE80;
 
   border-radius: 50%;
 
@@ -2104,7 +2106,7 @@ button {
   box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
 }
 :root[data-theme="light"] .cv-dashboard-welcome-pill {
-  color: #6d28d9;
+  color: #0B6B3A;
 }
 :root[data-theme="light"] .cv-dashboard-welcome-copy > p {
   color: #475569;
@@ -2155,12 +2157,12 @@ button {
 
 :root[data-theme="light"] .cv-nav-link:hover,
 :root[data-theme="light"] .cv-nav-link.active {
-  color: #6d28d9;
+  color: #0B6B3A;
 }
 
 /* Dark theme navigation */
 :root[data-theme="dark"] .cv-navbar {
-  background: #080d1b;
+  background: #071A12;
   border-color: #263247;
 }
 
@@ -2292,7 +2294,7 @@ body {
 
 .cv-interview-category:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 36px -22px rgba(124, 58, 237, 0.55);
+  box-shadow: 0 18px 36px -22px rgba(22, 163, 74, 0.55);
 }
 
 .cv-interview-category h3 {
@@ -2433,7 +2435,7 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
  transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
 }
 .cv-navbar-row{min-height:68px;gap:clamp(10px,1.15vw,20px)!important}
-.cv-navbar-logo{width:clamp(128px,10vw,176px)!important;height:48px!important;max-width:176px!important;object-fit:contain}
+.cv-navbar-logo{width:auto!important;height:46px!important;max-width:none!important;object-fit:contain;display:block;mix-blend-mode:multiply}
 .cv-nav-primary{gap:clamp(8px,1.05vw,18px);overflow:visible}
 .cv-nav-link,.cv-nav-more-trigger{
  display:inline-flex;align-items:center;justify-content:center;
@@ -2509,12 +2511,13 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
 :root[data-theme="dark"] .cv-navbar .cv-icon-btn,
 :root[data-theme="dark"] .cv-navbar .cv-profile-trigger{background:#0b1d12!important;color:#ecfdf3!important;border-color:rgba(134,239,172,.22)!important}
 :root[data-theme="dark"] .cv-navbar .cv-profile-name{color:#ecfdf3!important}
+:root[data-theme="dark"] .cv-navbar .cv-navbar-logo{background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;mix-blend-mode:normal;height:40px!important}
 @media(max-width:1100px) and (min-width:1024px){
  .cv-navbar-row{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
  .cv-nav-primary{gap:5px}
  .cv-nav-link,.cv-nav-more-trigger{font-size:13px;padding:0 5px}
  .cv-nav-search{min-width:150px;max-width:190px}
- .cv-navbar-logo{width:125px!important}
+ .cv-navbar-logo{width:auto!important;height:40px!important}
  .cv-navbar-actions{gap:6px}
  .cv-icon-btn{width:38px;height:38px;min-width:38px}
 }

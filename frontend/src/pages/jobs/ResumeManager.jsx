@@ -86,7 +86,7 @@ function ResumeManager() {
       <p className="mt-1 text-sm text-[var(--cv-muted)]">Upload PDF, DOC or DOCX resumes (max 5 MB). Files are private to you and authorized reviewers.</p>
 
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">{error}</p>}
-      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400">{message}</p>}
+      {message && <p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-400">{message}</p>}
 
       <form onSubmit={handleUpload} className="mt-6 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5">
         <h2 className="text-sm font-bold">Upload a resume</h2>

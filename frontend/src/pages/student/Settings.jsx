@@ -6,6 +6,7 @@ import {
   changePassword,
 } from "../../api/profileApi"
 import { useTheme } from "../../context/ThemeContext"
+import { safeGetItem, safeSetItem } from "../../utils/storage"
 
 function Settings() {
   const [email, setEmail] = useState("")
@@ -20,7 +21,7 @@ function Settings() {
   const [passwordLoading, setPasswordLoading] = useState(false)
 
   const [fontSize, setFontSize] = useState(
-    localStorage.getItem("srhcodeverse_editor_fontsize") || "14"
+    () => safeGetItem("srhcodeverse_editor_fontsize") || "14"
   )
   const { theme, toggleTheme } = useTheme()
 
@@ -72,16 +73,16 @@ function Settings() {
 
   const handleFontSizeChange = (value) => {
     setFontSize(value)
-    localStorage.setItem("srhcodeverse_editor_fontsize", value)
+    safeSetItem("srhcodeverse_editor_fontsize", value)
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] px-4 py-3 text-[var(--color-text-primary)] outline-none transition focus:border-[var(--color-forge-500)] focus:ring-2 focus:ring-violet-500/20"
+    "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] px-4 py-3 text-[var(--color-text-primary)] outline-none transition focus:border-[var(--color-forge-500)] focus:ring-2 focus:ring-emerald-500/20"
 
   const messageClass = (type) =>
     `mb-3 rounded-lg px-3 py-2 text-sm ${
       type === "success"
-        ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
+        ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         : "border border-red-500/20 bg-red-500/10 text-red-400"
     }`
 

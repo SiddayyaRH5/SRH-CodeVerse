@@ -1,7 +1,6 @@
-/* SRH CodeVerse premium design system.
-   Layered on top of the existing theme tokens so both light and dark themes
-   stay intact. All decorative effects are pointer-events-free and honour
-   prefers-reduced-motion. */
+/* KodingTree design system primitives.
+   Layered on top of theme tokens so both light and dark themes stay intact.
+   All decorative effects are pointer-events-free and honour prefers-reduced-motion. */
 
 :root {
   --cv-radius-sm: 12px;
@@ -14,11 +13,11 @@
   --cv-space-5: 2rem;
   --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cv-duration: 260ms;
-  --cv-primary-gradient: linear-gradient(135deg, #6d28d9 0%, #2563eb 52%, #06b6d4 100%);
-  --cv-primary-gradient-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(163,230,53,.10));
-  --cv-glass-border: rgba(148, 163, 184, 0.22);
-  --cv-shadow-lift: 0 24px 70px -28px rgba(79, 70, 229, 0.45);
-  --cv-grid-line: rgba(148, 163, 184, 0.07);
+  --cv-primary-gradient: linear-gradient(120deg, #064E32 0%, #0B6B3A 42%, #16A34A 100%);
+  --cv-primary-gradient-soft: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(132, 204, 22, 0.08));
+  --cv-glass-border: rgba(29, 73, 50, 0.22);
+  --cv-shadow-lift: 0 20px 44px -22px rgba(6, 78, 50, 0.26);
+  --cv-grid-line: rgba(22, 163, 74, 0.06);
 }
 
 /* Reusable premium surface */
@@ -34,8 +33,8 @@
 }
 
 .cv-premium-surface:hover {
-  transform: translateY(-4px);
-  border-color: rgba(124, 58, 237, 0.45);
+  transform: translateY(-2px);
+  border-color: var(--cv-primary-border);
   box-shadow: var(--cv-shadow-lift);
 }
 
@@ -64,21 +63,21 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(124, 58, 237, 0.28);
+  border: 1px solid var(--cv-primary-border);
   background: var(--cv-primary-gradient-soft);
   padding: 0.4rem 0.85rem;
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cv-primary);
 }
 
 .cv-premium-title {
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  line-height: 1.07;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .cv-premium-lead {
@@ -128,9 +127,9 @@
 .cv-3d-glyph {
   font-family: var(--font-mono);
   font-size: 4.5rem;
-  font-weight: 800;
-  color: rgba(34,197,94,.14);
-  text-shadow: 0 18px 50px rgba(6, 182, 212, 0.18);
+  font-weight: 700;
+  color: rgba(22, 163, 74, 0.12);
+  text-shadow: 0 18px 40px rgba(22, 163, 74, 0.12);
   animation-duration: 11s;
 }
 
@@ -210,9 +209,9 @@
 
 .cv-course-card:hover,
 .cv-stat-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--cv-shadow-lift);
-  border-color: rgba(124, 58, 237, 0.42);
+  border-color: var(--cv-primary-border);
 }
 
 .cv-primary-btn,
@@ -223,8 +222,8 @@
 
 .cv-primary-btn:hover,
 .cv-secondary-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 34px -16px rgba(124, 58, 237, 0.65);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -12px rgba(6, 78, 50, 0.35);
 }
 
 /* Consistent, accessible back-navigation control */
@@ -256,7 +255,7 @@
 
 .cv-back-button:hover {
   color: var(--cv-primary);
-  border-color: rgba(124, 58, 237, 0.5);
+  border-color: var(--cv-primary-border);
   background: var(--cv-primary-gradient-soft);
   transform: translateY(-1px);
 }
@@ -319,7 +318,7 @@
 }
 
 .cv-premium-page :focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.65);
+  outline: 2px solid var(--cv-primary);
   outline-offset: 2px;
 }
 
@@ -369,7 +368,7 @@
 
 .cv-problem-row:hover {
   transform: translateX(3px);
-  box-shadow: inset 3px 0 0 rgba(124, 58, 237, 0.6);
+  box-shadow: inset 3px 0 0 var(--cv-primary);
 }
 
 .cv-mobile-tabs {
@@ -390,7 +389,7 @@
 
 .cv-workspace-description {
   scrollbar-width: thin;
-  scrollbar-color: rgba(124, 58, 237, 0.45) transparent;
+  scrollbar-color: var(--cv-primary-border) transparent;
 }
 
 .cv-editor-shell {
@@ -398,13 +397,13 @@
 }
 
 .cv-editor-shell:focus-within {
-  border-color: rgba(124, 58, 237, 0.6) !important;
-  box-shadow: 0 0 0 2px rgba(34,197,94,.14);
+  border-color: var(--cv-primary) !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
 }
 
 .cv-terminal {
-  background: #070b16;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #071A12;
+  border: 1px solid #1D4932;
   border-radius: 12px;
   padding: 0.75rem;
   font-family: var(--font-mono);
@@ -504,7 +503,7 @@
 /* --- Roadmaps --- */
 .cv-roadmap-card > div:first-child > div:first-child {
   background: var(--cv-primary-gradient-soft);
-  border-color: rgba(124, 58, 237, 0.28);
+  border-color: var(--cv-primary-border);
 }
 
 .cv-roadmap-home .cv-input {
@@ -553,10 +552,10 @@
 
 .cv-cert-sheet {
   background:
-    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.10), transparent 42%),
-    radial-gradient(circle at 88% 88%, rgba(6, 182, 212, 0.10), transparent 42%),
+    radial-gradient(circle at 12% 10%, rgba(22, 163, 74, 0.09), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(132, 204, 22, 0.09), transparent 42%),
     var(--cv-surface);
-  box-shadow: 0 28px 80px -40px rgba(22,163,74,.35);
+  box-shadow: 0 24px 60px -36px rgba(6, 78, 50, 0.3);
 }
 
 .cv-cert-sheet h2,

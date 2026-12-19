@@ -72,7 +72,7 @@ describe("intent matching", () => {
   it.each([
     ["Good morning", /good|Hello/i],
     ["Thank you", /welcome/i],
-    ["Who are you?", /SRH CodeVerse AI Mentor/i],
+    ["Who are you?", /KodingTree AI Mentor/i],
     ["What can you help me with?", /programming concepts/i],
   ])("general conversation: %s", (question, matcher) => {
     expect(buildMentorReply({ question, mode: "hint", problem: LINKED_LIST_PROBLEM })).toMatch(matcher)
@@ -280,13 +280,13 @@ describe("explicit quick actions on Two Sum", () => {
     expect(answer).toContain("2 <= nums.length <= 10^4")
     expect(answer).toContain(source)
     expect(answer).toMatch(/no code was executed/i)
-    expect(answer).not.toMatch(/Hello! I'm your SRH CodeVerse AI Mentor/i)
+    expect(answer).not.toMatch(/Hello! I'm your KodingTree AI Mentor/i)
   })
 
   it("ordinary Hi remains a separate greeting intent", () => {
     const c = renderTwoSum(); openMentor(c); send(c, "Hi")
     const answer = lastAnswer(c)
-    expect(answer).toMatch(/Hello! I'm your SRH CodeVerse AI Mentor/i)
+    expect(answer).toMatch(/Hello! I'm your KodingTree AI Mentor/i)
     expect(answer).not.toContain("Hints for Two Sum")
   })
 })

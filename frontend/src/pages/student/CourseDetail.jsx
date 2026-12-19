@@ -195,7 +195,7 @@ function CourseDetail() {
           order_id: order.orderId,
           prefill: { name: user.username },
           notes: { courseSlug: slug },
-          theme: { color: '#6d28d9' },
+          theme: { color: '#0B6B3A' },
           modal: {
             ondismiss: () => {
               setNotice('Checkout was closed before payment. No access has been granted; you can retry safely.')
@@ -294,7 +294,7 @@ function CourseDetail() {
   return (
     <main className="cv-premium-page max-w-[1280px] mx-auto px-5 sm:px-8 py-10">
       {/* Course introduction */}
-      <section className="cv-section-panel rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-violet-600/10 via-blue-500/5 to-cyan-400/10">
+      <section className="cv-section-panel rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-emerald-600/10 via-emerald-500/5 to-lime-400/10">
         <BackButton to="/courses">All Courses</BackButton>
 
         {(course.thumbnailUrl || course.thumbnail) && (
@@ -310,7 +310,7 @@ function CourseDetail() {
         <div className="flex flex-col lg:flex-row justify-between gap-8 mt-5">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-black tracking-widest text-violet-600">
+              <span className="text-sm font-black tracking-widest text-emerald-600">
                 {course.category} · {course.level}
               </span>
               <span
@@ -410,8 +410,8 @@ function CourseDetail() {
             }}
             className={`px-4 py-2 rounded-full text-sm font-bold border transition-all duration-200 ${
               tab === id
-                ? 'bg-violet-600 text-white border-violet-600'
-                : 'bg-[var(--cv-surface)] border-[var(--cv-border)] hover:border-violet-500'
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-[var(--cv-surface)] border-[var(--cv-border)] hover:border-emerald-500'
             }`}
           >
             {label}
@@ -463,7 +463,7 @@ function CourseDetail() {
                   className="w-full p-5 flex justify-between text-left"
                 >
                   <span>
-                    <span className="text-sm text-violet-600 font-black">
+                    <span className="text-sm text-emerald-600 font-black">
                       MODULE {order}
                     </span>
                     <b className="block mt-1">{module.name}</b>
@@ -510,7 +510,7 @@ function CourseDetail() {
                           ) : (
                             <Link
                               to={`/courses/${slug}/lessons/${lesson.id}`}
-                              className="text-sm font-bold hover:text-violet-600 transition-colors"
+                              className="text-sm font-bold hover:text-emerald-600 transition-colors"
                             >
                               {lesson.title}
                             </Link>
@@ -552,9 +552,9 @@ function CourseDetail() {
                 key={project.id ?? `${project.title}-${index}`}
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                className="cv-section-panel rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-violet-500 hover:shadow-lg hover:shadow-violet-500/10 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="cv-section-panel rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
-                <span className="text-sm text-violet-600 font-black">
+                <span className="text-sm text-emerald-600 font-black">
                   {project.difficulty || 'PROJECT'}
                 </span>
 
@@ -574,7 +574,7 @@ function CourseDetail() {
                   {project.outcome}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
+                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-emerald-600">
                   View project details
                   <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -599,7 +599,7 @@ function CourseDetail() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-sm font-black text-violet-600">
+                <span className="text-sm font-black text-emerald-600">
                   {selectedProject.difficulty || 'PROJECT'}
                 </span>
 
@@ -615,7 +615,7 @@ function CourseDetail() {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="rounded-lg px-3 py-1 border border-[var(--cv-border)] hover:bg-violet-600 hover:text-white"
+                className="rounded-lg px-3 py-1 border border-[var(--cv-border)] hover:bg-emerald-600 hover:text-white"
               >
                 ✕
               </button>
@@ -667,30 +667,30 @@ function CourseDetail() {
                     href={`https://www.youtube.com/results?search_query=${encodeURIComponent(video.query)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group overflow-hidden rounded-xl border border-[var(--cv-border)] hover:border-violet-500 transition-all"
+                    className="group overflow-hidden rounded-xl border border-[var(--cv-border)] hover:border-emerald-500 transition-all"
                   >
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#071b46] via-[#160b48] to-[#080d20] p-4">
+                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#064E32] via-[#0B3D28] to-[#071A12] p-4">
                       <div
                         className="absolute inset-0 opacity-40"
                         style={{
                           backgroundImage:
-                            "radial-gradient(circle at 80% 20%, #7c3aed 0, transparent 45%), radial-gradient(circle at 10% 90%, #0284c7 0, transparent 45%)"
+                            "radial-gradient(circle at 80% 20%, #16A34A 0, transparent 45%), radial-gradient(circle at 10% 90%, #0B6B3A 0, transparent 45%)"
                         }}
                       />
 
                       <div className="relative h-full flex flex-col justify-between">
                         <div className="flex justify-between items-center gap-2">
                           <span className="text-sm font-bold text-white">
-                            <span className="text-sky-400">◆</span> Koding Tree
+                            <span className="text-lime-400">◆</span> Koding Tree
                           </span>
-                          <span className="text-sm font-bold text-violet-300">
+                          <span className="text-sm font-bold text-emerald-300">
                             {videoIndex === 0 ? "BUILD" : "IMPLEMENT"}
                           </span>
                         </div>
 
                         <div className="flex items-end justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm uppercase tracking-widest text-sky-300 font-bold">
+                            <p className="text-sm uppercase tracking-widest text-lime-300 font-bold">
                               {course.title}
                             </p>
 
@@ -698,24 +698,24 @@ function CourseDetail() {
                               {selectedProject.title}
                             </h4>
 
-                            <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-sm font-bold text-white">
+                            <span className="inline-block mt-2 rounded bg-emerald-600 px-2 py-1 text-sm font-bold text-white">
                               {video.tag}
                             </span>
                           </div>
 
-                          <span className="text-3xl sm:text-4xl font-black text-sky-400">
+                          <span className="text-3xl sm:text-4xl font-black text-lime-400">
                             {video.symbol}
                           </span>
                         </div>
 
-                        <span className="absolute right-3 bottom-3 w-8 h-8 rounded-full border-2 border-white/80 bg-violet-600 flex items-center justify-center text-white">
+                        <span className="absolute right-3 bottom-3 w-8 h-8 rounded-full border-2 border-white/80 bg-emerald-600 flex items-center justify-center text-white">
                           ▶
                         </span>
                       </div>
                     </div>
 
                     <div className="p-3">
-                      <span className="text-sm font-black text-violet-600">
+                      <span className="text-sm font-black text-emerald-600">
                         VIDEO {videoIndex + 1}
                       </span>
 
@@ -727,7 +727,7 @@ function CourseDetail() {
                         {video.query}
                       </p>
 
-                      <span className="inline-block mt-3 text-sm font-bold text-violet-600 group-hover:translate-x-1 transition-transform">
+                      <span className="inline-block mt-3 text-sm font-bold text-emerald-600 group-hover:translate-x-1 transition-transform">
                         Find tutorials →
                       </span>
                     </div>
@@ -740,7 +740,7 @@ function CourseDetail() {
             <button
               type="button"
               onClick={() => setSelectedProject(null)}
-              className="mt-6 rounded-xl bg-violet-600 px-5 py-2.5 text-white font-bold hover:bg-violet-700"
+              className="mt-6 rounded-xl bg-emerald-600 px-5 py-2.5 text-white font-bold hover:bg-emerald-700"
             >
               Close details
             </button>
@@ -765,10 +765,10 @@ function CourseDetail() {
                 href={resource.url}
                 target="_blank"
                 rel="noreferrer"
-                className="cv-section-panel rounded-2xl p-5 hover:-translate-y-1 hover:border-violet-500 transition-all duration-300"
+                className="cv-section-panel rounded-2xl p-5 hover:-translate-y-1 hover:border-emerald-500 transition-all duration-300"
               >
                 <div className="flex justify-between gap-3">
-                  <span className="text-sm font-black text-violet-600">
+                  <span className="text-sm font-black text-emerald-600">
                     {resource.type}
                   </span>
 
@@ -791,7 +791,7 @@ function CourseDetail() {
                   {resource.description}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
+                <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-emerald-600">
                   Open resource
                   <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -874,7 +874,7 @@ function CourseProblems({ slug }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-3 px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-bold"
+          className="mt-3 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-bold"
         >
           Retry
         </button>
@@ -893,8 +893,8 @@ function CourseProblems({ slug }) {
             onClick={() => setFilter(level)}
             className={`px-4 py-2 rounded-full text-sm font-bold border transition-colors ${
               filter === level
-                ? 'bg-violet-600 text-white border-violet-600'
-                : 'border-[var(--cv-border)] hover:border-violet-500'
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'border-[var(--cv-border)] hover:border-emerald-500'
             }`}
           >
             {level}
@@ -924,14 +924,14 @@ function CourseProblems({ slug }) {
 
                 navigate(`/courses/${slug}/problems/${problem.id}`)
               }}
-              className="cv-section-panel rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-violet-500 hover:shadow-lg hover:shadow-violet-500/10 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="cv-section-panel rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <div className="flex justify-between items-start gap-3">
                 <b className="text-sm leading-6">
                   {index + 1}. {problem.title || 'Untitled problem'}
                 </b>
 
-                <span className="shrink-0 text-sm font-black text-violet-600">
+                <span className="shrink-0 text-sm font-black text-emerald-600">
                   {problem.difficulty || 'UNRATED'}
                 </span>
               </div>
@@ -949,7 +949,7 @@ function CourseProblems({ slug }) {
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-violet-600">
+              <span className="inline-flex items-center gap-1.5 mt-4 text-sm font-bold text-emerald-600">
                 Solve problem
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </span>

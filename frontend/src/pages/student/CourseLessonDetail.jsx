@@ -220,7 +220,7 @@ export default function CourseLessonDetail() {
       {/* Lesson heading */}
       <section className="cv-section-panel rounded-3xl p-6 sm:p-9">
         <div className="flex flex-wrap gap-2 items-center mb-4">
-          <span className="text-sm font-bold text-violet-600">
+          <span className="text-sm font-bold text-emerald-600">
             {course.title}
           </span>
 
@@ -326,45 +326,45 @@ export default function CourseLessonDetail() {
         href={video.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group rounded-2xl border border-[var(--cv-border)] overflow-hidden hover:border-violet-500 transition-all"
+        className="group rounded-2xl border border-[var(--cv-border)] overflow-hidden hover:border-emerald-500 transition-all"
       >
         {/* Dynamic Koding Tree thumbnail */}
-        <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#071b46] via-[#160b48] to-[#080d20] p-4 sm:p-5">
+        <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#064E32] via-[#0B3D28] to-[#071A12] p-4 sm:p-5">
           <div className="absolute inset-0 opacity-30"
             style={{
-              backgroundImage: "radial-gradient(circle at 80% 20%, #7c3aed 0, transparent 45%), radial-gradient(circle at 10% 90%, #0284c7 0, transparent 45%)"
+              backgroundImage: "radial-gradient(circle at 80% 20%, #16A34A 0, transparent 45%), radial-gradient(circle at 10% 90%, #0B6B3A 0, transparent 45%)"
             }}
           />
 
           <div className="relative h-full flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm sm:text-sm font-bold text-white">
-                <span className="text-sky-400">◆</span> Koding Tree
+                <span className="text-lime-400">◆</span> Koding Tree
               </span>
-              <span className="text-sm text-violet-300 font-bold">
+              <span className="text-sm text-emerald-300 font-bold">
                 {videoIndex === 0 ? "LEARN" : "PRACTICE"}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <p className="text-sm sm:text-sm uppercase tracking-widest text-sky-300 font-bold">
+                <p className="text-sm sm:text-sm uppercase tracking-widest text-lime-300 font-bold">
                   {course.title}
                 </p>
                 <h3 className="text-lg sm:text-2xl font-black text-white leading-tight line-clamp-2 mt-1">
                   {lesson.title}
                 </h3>
-                <span className="inline-block mt-2 rounded bg-violet-600 px-2 py-1 text-sm sm:text-sm font-bold text-white">
+                <span className="inline-block mt-2 rounded bg-emerald-600 px-2 py-1 text-sm sm:text-sm font-bold text-white">
                   {videoIndex === 0 ? "CONCEPT EXPLAINED" : "CODE • PRACTICE • BUILD"}
                 </span>
               </div>
 
-              <div className="shrink-0 text-4xl sm:text-6xl font-black text-sky-400/90">
+              <div className="shrink-0 text-4xl sm:text-6xl font-black text-lime-400/90">
                 {videoIndex === 0 ? "</>" : "{ }"}
               </div>
             </div>
 
-            <div className="absolute right-3 bottom-3 w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white/80 bg-violet-600/80 flex items-center justify-center text-white shadow-lg">
+            <div className="absolute right-3 bottom-3 w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white/80 bg-emerald-600/80 flex items-center justify-center text-white shadow-lg">
               ▶
             </div>
           </div>
@@ -372,7 +372,7 @@ export default function CourseLessonDetail() {
 
         <div className="p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold text-violet-600">
+            <span className="text-sm font-bold text-emerald-600">
               VIDEO {videoIndex + 1}
             </span>
             <span className="text-red-500 text-lg">▶</span>
@@ -388,7 +388,7 @@ export default function CourseLessonDetail() {
             {video.query}
           </p>
 
-          <span className="inline-block mt-4 text-sm font-bold text-violet-600 group-hover:translate-x-1 transition-transform">
+          <span className="inline-block mt-4 text-sm font-bold text-emerald-600 group-hover:translate-x-1 transition-transform">
             Find free videos →
           </span>
         </div>
@@ -421,7 +421,7 @@ export default function CourseLessonDetail() {
           className={`px-6 py-3 rounded-xl font-bold text-sm transition-colors ${
             lesson.completed
               ? "bg-emerald-500/10 text-emerald-600 cursor-default"
-              : "bg-violet-600 text-white hover:bg-violet-700"
+              : "bg-emerald-600 text-white hover:bg-emerald-700"
           }`}
         >
           {saving

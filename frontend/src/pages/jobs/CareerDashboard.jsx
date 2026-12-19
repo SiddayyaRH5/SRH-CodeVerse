@@ -75,7 +75,7 @@ function CareerDashboard() {
         {!loading && applications.length === 0 && (
           <div className="mt-3 rounded-2xl border border-dashed border-[var(--cv-border)] p-10 text-center">
             <p className="font-semibold">You have not applied to any job yet</p>
-            <Link to="/jobs" className="mt-2 inline-block text-sm font-semibold text-violet-400">Explore open roles →</Link>
+            <Link to="/jobs" className="mt-2 inline-block text-sm font-semibold text-emerald-700 dark:text-emerald-400">Explore open roles →</Link>
           </div>
         )}
         {applications.length > 0 && (
@@ -95,7 +95,7 @@ function CareerDashboard() {
                 {applications.map((application) => (
                   <tr key={application.id} className="border-t border-[var(--cv-border)]">
                     <td className="px-4 py-3 font-semibold">
-                      <Link to={`/jobs/${application.jobId}`} className="hover:text-violet-400">{application.jobTitle}</Link>
+                      <Link to={`/jobs/${application.jobId}`} className="hover:text-emerald-700 dark:text-emerald-400">{application.jobTitle}</Link>
                     </td>
                     <td className="px-4 py-3 text-[var(--cv-muted)]">{application.companyName}</td>
                     <td className="px-4 py-3"><StatusBadge status={application.status} /></td>

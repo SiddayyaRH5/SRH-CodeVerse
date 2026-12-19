@@ -76,24 +76,23 @@ const diffStyle = {
 // Palettes are applied as CSS variables on the page root, so the WHOLE page
 // switches together (no dependency on Tailwind's dark: variant configuration).
 const DARK = {
-  "--ar-page": "#070b14", "--ar-panel": "#0a0f1c", "--ar-control": "#0f1626", "--ar-card": "#0d1424",
-  "--ar-tag": "#101a2e", "--ar-hover": "#141d33", "--ar-line": "rgba(255,255,255,.06)", "--ar-line2": "rgba(255,255,255,.12)",
-  "--ar-strong": "#ffffff", "--ar-text": "#e2e8f0", "--ar-body": "#cbd5e1", "--ar-muted": "#94a3b8",
-  "--ar-green": "#34d399", "--ar-red": "#fb7185", "--ar-amber": "#fbbf24", "--ar-blue": "#60a5fa",
-  "--ar-accent-bg": "rgba(59,130,246,.10)", "--ar-accent-line": "rgba(59,130,246,.35)",
-  "--ar-primary": "linear-gradient(#059669,#059669)",
-  "--ar-logo-bg": "linear-gradient(rgba(59,130,246,.10),rgba(59,130,246,.10))", "--ar-logo-line": "rgba(59,130,246,.40)", "--ar-logo-fg": "#60a5fa",
+  "--ar-page": "#071A12", "--ar-panel": "#0C2419", "--ar-control": "#103222", "--ar-card": "#0C2419",
+  "--ar-tag": "#103222", "--ar-hover": "#153D2A", "--ar-line": "#1D4932", "--ar-line2": "rgba(74,222,128,.28)",
+  "--ar-strong": "#F0FDF4", "--ar-text": "#E6F7ED", "--ar-body": "#B7D5C2", "--ar-muted": "#8EB29C",
+  "--ar-green": "#4ADE80", "--ar-red": "#fb7185", "--ar-amber": "#fbbf24", "--ar-blue": "#84CC16",
+  "--ar-accent-bg": "rgba(74,222,128,.12)", "--ar-accent-line": "rgba(74,222,128,.34)",
+  "--ar-primary": "linear-gradient(90deg,#0B6B3A,#16A34A 60%,#22C55E)",
+  "--ar-logo-bg": "rgba(34,197,94,.12)", "--ar-logo-line": "rgba(74,222,128,.40)", "--ar-logo-fg": "#4ADE80",
 }
-// Light palette follows the CodeVerse reference: pale slate page, white rounded cards,
-// navy text, violet accent and the violet-to-cyan brand gradient on primary buttons.
+// Light palette follows KodingTree: soft mint page, white rounded cards, forest/emerald accents.
 const LIGHT = {
-  "--ar-page": "#f8fafc", "--ar-panel": "#ffffff", "--ar-control": "#ffffff", "--ar-card": "#f8fafc",
-  "--ar-tag": "#f1f5f9", "--ar-hover": "#f1f5f9", "--ar-line": "#e2e8f0", "--ar-line2": "#e2e8f0",
-  "--ar-strong": "#0f172a", "--ar-text": "#1e293b", "--ar-body": "#475569", "--ar-muted": "#64748b",
-  "--ar-green": "#059669", "--ar-red": "#e11d48", "--ar-amber": "#b45309", "--ar-blue": "#6d28d9",
-  "--ar-accent-bg": "rgba(124,58,237,.08)", "--ar-accent-line": "rgba(124,58,237,.30)",
-  "--ar-primary": "linear-gradient(90deg,#6d28d9 0%,#4f46e5 50%,#06b6d4 100%)",
-  "--ar-logo-bg": "linear-gradient(135deg,#6d28d9,#4f46e5 55%,#06b6d4)", "--ar-logo-line": "transparent", "--ar-logo-fg": "#ffffff",
+  "--ar-page": "#F0FDF4", "--ar-panel": "#FFFFFF", "--ar-control": "#FFFFFF", "--ar-card": "#F7FEF9",
+  "--ar-tag": "#E8F8EE", "--ar-hover": "#E2F5E9", "--ar-line": "#D1E7D8", "--ar-line2": "#B7D9C2",
+  "--ar-strong": "#172033", "--ar-text": "#172033", "--ar-body": "#475569", "--ar-muted": "#64748B",
+  "--ar-green": "#16A34A", "--ar-red": "#dc2626", "--ar-amber": "#d97706", "--ar-blue": "#0B6B3A",
+  "--ar-accent-bg": "rgba(22,163,74,.10)", "--ar-accent-line": "rgba(22,163,74,.28)",
+  "--ar-primary": "linear-gradient(90deg,#064E32 0%,#0B6B3A 48%,#16A34A 100%)",
+  "--ar-logo-bg": "linear-gradient(135deg,#064E32,#0B6B3A 55%,#16A34A)", "--ar-logo-line": "transparent", "--ar-logo-fg": "#ffffff",
 }
 
 // Detects the app's current theme: explicit marker on <html>/<body>, then the
@@ -140,6 +139,7 @@ const Icon = ({ d, className = "w-4 h-4" }) => (
 
 export default function LiveCodingArena() {
   const isDark = useIsDark()
+  const toast = useToast()
   const [problems, setProblems] = useState([])
   const [selectedId, setSelectedId] = useState("")
   const [problem, setProblem] = useState(null)
@@ -286,8 +286,8 @@ const showSubmissionToast = (status) => {
     FAILED: { message: "Some test cases failed. Keep trying!", type: "error" },
     ERROR: { message: "Submission error. Check the details above.", type: "error" },
   }
-  const toast = toastMap[status] || { message: "Submission received.", type: "info" }
-  useToast()?.showToast(toast.message, toast.type)
+  const entry = toastMap[status] || { message: "Submission received.", type: "info" }
+  toast?.showToast(entry.message, entry.type)
 }
 
 const run = async (isSubmit = false) => {
@@ -305,7 +305,7 @@ const run = async (isSubmit = false) => {
       }
     } catch (err) {
       setResult({ status: "ERROR", compileError: err.response?.data?.message || "Request failed" })
-      useToast()?.showToast("Submission failed. Please try again.", "error")
+      toast?.showToast("Submission failed. Please try again.", "error")
     } finally {
       setBusy(false)
     }

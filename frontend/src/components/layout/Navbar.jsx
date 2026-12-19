@@ -128,7 +128,7 @@ function Navbar() {
   const mobileLinkClass = (to) =>
     `cv-mobile-nav-link px-3 rounded-xl flex items-center gap-2.5 ${
       isActive(to)
-        ? "bg-violet-500/10 text-violet-400 font-bold"
+        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold"
         : "text-[var(--cv-muted)] hover:bg-[var(--cv-surface-2)]"
     }`
 
@@ -234,8 +234,13 @@ function Navbar() {
         <Link to="/" className="shrink-0 flex items-center" aria-label="Koding Tree home" onClick={() => setMoreOpen(false)}>
           <img
             src="/koding-tree-logo.webp"
-            alt="Koding Tree — Software Training & Placement Institute"
-            className="cv-navbar-logo shrink-0 object-contain"
+            alt="Koding Tree"
+            className="cv-navbar-logo shrink-0 object-contain kt-theme-light-only"
+          />
+          <img
+            src="/koding-tree-logo-dark.png"
+            alt="Koding Tree"
+            className="cv-navbar-logo shrink-0 object-contain kt-theme-dark-only"
           />
         </Link>
 
@@ -291,7 +296,7 @@ function Navbar() {
           {searchField()}
           {themeButton()}
           {notificationButton()}
-          <div className="hidden lg:block">{profileMenu}</div>
+          <div className="hidden lg:flex items-center gap-2.5">{profileMenu}</div>
           <button
             type="button"
             className="cv-icon-btn cv-mobile-menu-trigger"
