@@ -1,5 +1,5 @@
 /**
- * SRH CodeVerse Mentor intent + honest built-in responses.
+ * Koding Tree Mentor intent + honest built-in responses.
  * No provider calls, fake execution, hidden context, or arbitrary FAQ fallback.
  */
 
@@ -383,9 +383,9 @@ export function buildMentorReply({
   const intent = classifyMentorIntent(text, mode, { problem, code, actionType: selectedAction }, selectedAction)
   const context = { question: text, code, problem, result, language }
 
-  if (intent === "greeting") return `Hello! I'm your **SRH CodeVerse AI Mentor**. I can help you understand programming concepts, debug code, optimize solutions and prepare for interviews. What would you like to learn today?`
+  if (intent === "greeting") return `Hello! I'm your **Koding Tree AI Mentor**. I can help you understand programming concepts, debug code, optimize solutions and prepare for interviews. What would you like to learn today?`
   if (intent === "thanks") return `You're welcome! What would you like to work on next?`
-  if (intent === "identity") return `I'm your **SRH CodeVerse AI Mentor**, an in-app coding assistant for explanations, problem-specific hints, debugging, optimization, interview preparation + learning. I don't invent code execution results.`
+  if (intent === "identity") return `I'm your **Koding Tree AI Mentor**, an in-app coding assistant for explanations, problem-specific hints, debugging, optimization, interview preparation + learning. I don't invent code execution results.`
   if (intent === "capabilities") return `I can help you:
 
 - Explain **Java, DSA, SQL, Spring Boot, React + other programming concepts**.

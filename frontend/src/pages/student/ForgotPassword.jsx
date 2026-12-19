@@ -135,13 +135,7 @@ function ForgotPassword() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white shadow-lg">
-                {"</>"}
-              </span>
-              <span className="leading-none">
-                <b className="block">SRH</b>
-                <b className="cv-brand-gradient block">CodeVerse</b>
-              </span>
+              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo" />
             </Link>
             <span className="text-[13px] text-[var(--cv-muted)]">
               Remembered it?{" "}

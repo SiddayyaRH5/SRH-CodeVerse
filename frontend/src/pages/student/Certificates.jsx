@@ -57,7 +57,7 @@ function CertificatePreview({ certificate, onClose }) {
             <div className="cv-cert-sheet relative overflow-hidden rounded-[24px] border-[3px] border-violet-500/60 p-6 text-center sm:p-12">
               <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
-              <p className="text-sm font-black tracking-[.3em] text-violet-500">SRH CODEVERSE</p>
+              <p className="text-sm font-black tracking-[.3em] text-violet-500">KODING TREE</p>
               <p className="mt-2 text-sm tracking-[.25em] text-[var(--cv-muted)]">LEARN. PRACTICE. BUILD. GROW.</p>
               <h2 className="mt-8 text-2xl font-black sm:text-4xl">Certificate of Achievement</h2>
               <p className="mt-5 text-sm text-[var(--cv-muted)]">This certifies that</p>
