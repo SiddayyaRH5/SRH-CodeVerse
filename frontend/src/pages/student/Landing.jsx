@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext"
 import { getProblems } from "../../api/problemApi"
 import { getCourses } from "../../api/courseApi"
 import FloatingTechScene from "../../components/common/FloatingTechScene"
+import KodingTreePrograms from "../../components/common/KodingTreePrograms"
 import {
   ArrowRight,
   Boxes,
@@ -171,6 +172,8 @@ function Landing() {
       </div>
       <div className="h-20 sm:hidden" aria-hidden="true" />
     </section>
+
+    <KodingTreePrograms />
 
     <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 grid lg:grid-cols-[1.45fr_.75fr] gap-5">
       <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><p className="cv-kicker">WHY CHOOSE US</p><h2 className="text-3xl font-black mt-2">Why Choose <span className="cv-gradient-text">Koding Tree?</span></h2><p className="text-[var(--cv-muted)] mt-2">More than just courses — a complete platform to help you grow as a developer.</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">{features.map(([Icon,title,desc]) => <div key={title} className="rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><span className="w-10 h-10 rounded-xl grid place-items-center bg-violet-500/10 text-violet-600"><Icon size={18} strokeWidth={2} aria-hidden="true" /></span><h3 className="text-sm font-bold mt-4">{title}</h3><p className="text-sm leading-5 text-[var(--cv-muted)] mt-1">{desc}</p></div>)}</div></div>
