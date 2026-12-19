@@ -73,7 +73,7 @@ function Footer() {
           </Link>
 
           <p className="cv-footer-description">
-            Your space to learn, practice, and grow as a developer.
+            Software training, hands-on practice, and placement-focused learning to grow your career.
           </p>
 
           <p className="cv-footer-tagline">

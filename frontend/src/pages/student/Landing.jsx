@@ -44,7 +44,7 @@ function CodeWindow() {
         <div className="pl-5"><span className="text-violet-500">public static void</span> <span className="text-blue-500">main</span>(String[] args) {'{'}</div>
         <div className="pl-10">String goal = <span className="text-emerald-500">"Build. Learn. Repeat."</span>;</div>
         <div className="pl-10"><span className="text-blue-500">KodingTree</span>.practice(goal);</div>
-        <div className="pl-10"><span className="text-blue-500">Koding Tree</span>.levelUp(); <span className="text-violet-500 animate-pulse">▌</span></div>
+        <div className="pl-10"><span className="text-blue-500">KodingTree</span>.levelUp(); <span className="text-violet-500 animate-pulse">▌</span></div>
         <div className="pl-5">{'}'}</div><div>{'}'}</div>
         <div className="mt-7 rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)]/70 p-4 flex items-center justify-between font-sans">
           <div><p className="text-sm text-[var(--cv-muted)]">Practice space</p><p className="font-bold mt-1">Ready to code</p></div>
