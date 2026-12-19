@@ -19,9 +19,9 @@
 
   --color-text-secondary: var(--cv-muted);
 
-  --color-forge-500: #6d28d9;
+  --color-forge-500: #15803d;
 
-  --color-forge-600: #2563eb;
+  --color-forge-600: #166534;
 
   --color-success: #16a34a;
 
@@ -46,11 +46,11 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --cv-bg: #f8fafc;
+  --cv-bg: #f8fff9;
 
   --cv-surface: #ffffff;
 
-  --cv-surface-2: #f1f5f9;
+  --cv-surface-2: #f0faf2;
 
   --cv-text: #0f172a;
 
@@ -58,17 +58,17 @@
 
   --cv-subtle: #64748b;
 
-  --cv-border: #e2e8f0;
+  --cv-border: #dcefe0;
 
-  --cv-primary: #6d28d9;
+  --cv-primary: #15803d;
 
-  --cv-purple: #7c3aed;
+  --cv-purple: #16a34a;
 
-  --cv-blue: #2563eb;
+  --cv-blue: #15803d;
 
-  --cv-cyan: #06b6d4;
+  --cv-cyan: #84cc16;
 
-  --cv-pink: #ec4899;
+  --cv-pink: #65a30d;
 
   --cv-glass: rgba(255, 255, 255, 0.78);
 
@@ -80,11 +80,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --cv-bg: #050816;
+  --cv-bg: #06140b;
 
-  --cv-surface: #0b1225;
+  --cv-surface: #0b1d12;
 
-  --cv-surface-2: #111a33;
+  --cv-surface-2: #112719;
 
   --cv-text: #f8fafc;
 
@@ -92,17 +92,17 @@
 
   --cv-subtle: #aab6cc;
 
-  --cv-border: rgba(148, 163, 184, 0.18);
+  --cv-border: rgba(134, 239, 172, 0.16);
 
-  --cv-primary: #8b5cf6;
+  --cv-primary: #4ade80;
 
-  --cv-purple: #8b5cf6;
+  --cv-purple: #22c55e;
 
-  --cv-blue: #3b82f6;
+  --cv-blue: #34d399;
 
-  --cv-cyan: #22d3ee;
+  --cv-cyan: #a3e635;
 
-  --cv-pink: #ec4899;
+  --cv-pink: #86efac;
 
   --cv-glass: rgba(11, 18, 37, 0.76);
 
@@ -112,16 +112,16 @@
     radial-gradient(
       circle at 75% 22%,
 
-      rgba(124, 58, 237, 0.18),
+      rgba(34, 197, 94, 0.18),
       transparent 30%
     ),
     radial-gradient(
       circle at 20% 45%,
 
-      rgba(6, 182, 212, 0.12),
+      rgba(163, 230, 53, 0.10),
       transparent 28%
     ),
-    linear-gradient(135deg, #050816, #08112a 54%, #0b0920);
+    linear-gradient(135deg, #04130b, #071b10 54%, #10220d);
 }
 
 * {
@@ -161,7 +161,7 @@ button {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.22);
+  background: rgba(22, 163, 74, 0.18);
 }
 
 .cv-app-shell {
@@ -2332,15 +2332,68 @@ body {
   }
 }
 
-/* KODING TREE — botanical green brand palette */
-:root,:root[data-theme="light"]{--color-forge-500:#15803d;--color-forge-600:#166534;--cv-primary:#15803d;--cv-purple:#16a34a;--cv-blue:#0f766e;--cv-cyan:#84cc16;--cv-pink:#65a30d;--cv-hero:radial-gradient(circle at 78% 18%,rgba(34,197,94,.13),transparent 32%),linear-gradient(135deg,#f7fff8 0%,#effcf3 48%,#f7fee7 100%)}
-:root[data-theme="dark"]{--color-forge-500:#4ade80;--color-forge-600:#22c55e;--cv-primary:#4ade80;--cv-purple:#22c55e;--cv-blue:#34d399;--cv-cyan:#a3e635;--cv-pink:#86efac;--cv-hero:radial-gradient(circle at 78% 18%,rgba(34,197,94,.20),transparent 32%),radial-gradient(circle at 18% 75%,rgba(132,204,22,.10),transparent 30%),linear-gradient(135deg,#04130b 0%,#071b10 52%,#10220d 100%)}
-.cv-brand-gradient,.cv-gradient-text{background:linear-gradient(100deg,#15803d 0%,#16a34a 48%,#84cc16 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-[data-theme="dark"] .cv-brand-gradient,[data-theme="dark"] .cv-gradient-text{background:linear-gradient(100deg,#86efac 0%,#4ade80 48%,#bef264 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
-.cv-hero-orb.cv-orb-purple{background:#22c55e !important}.cv-hero-orb.cv-orb-cyan{background:#84cc16 !important}.cv-hero-orb.cv-orb-pink{background:#4ade80 !important}
-.cv-primary-btn{background:linear-gradient(120deg,#15803d,#16a34a 55%,#65a30d) !important;box-shadow:0 12px 32px rgba(22,163,74,.22) !important}.cv-primary-btn:hover{box-shadow:0 17px 42px rgba(22,163,74,.30) !important}.cv-live-dot{background:#22c55e !important;box-shadow:0 0 0 5px rgba(34,197,94,.14) !important}
-[class*="text-violet-"]{color:var(--cv-primary) !important}[class*="border-violet-"]{border-color:color-mix(in srgb,var(--cv-primary) 48%,transparent) !important}[class*="ring-violet-"]{--tw-ring-color:color-mix(in srgb,var(--cv-primary) 42%,transparent) !important}[class*="bg-violet-600"]{background-color:#15803d !important}[class*="bg-violet-500"]{background-color:color-mix(in srgb,var(--cv-primary) 13%,transparent) !important}[class*="from-violet-"]{--tw-gradient-from:#15803d var(--tw-gradient-from-position) !important;--tw-gradient-to:rgb(21 128 61 / 0) var(--tw-gradient-to-position) !important}[class*="to-cyan-"]{--tw-gradient-to:#84cc16 var(--tw-gradient-to-position) !important}[class*="via-blue-"]{--tw-gradient-via:#16a34a var(--tw-gradient-via-position) !important}
-.cv-navbar-logo{width:174px;height:54px;padding:3px 8px;border:1px solid rgba(34,197,94,.28);border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(22,163,74,.10);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.cv-navbar-logo:hover{transform:translateY(-1px);border-color:rgba(34,197,94,.65);box-shadow:0 8px 24px rgba(22,163,74,.18)}
-.cv-auth-brand-logo{display:block;width:min(210px,54vw);height:66px;object-fit:contain;object-position:left center;padding:4px 8px;border:1px solid rgba(34,197,94,.25);border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(22,163,74,.10)}
-@media(max-width:640px){.cv-navbar-logo{width:142px;height:48px}.cv-auth-brand-logo{width:min(178px,52vw);height:58px}}
-@media(prefers-reduced-motion:no-preference){.cv-hero-orb{animation:cvKodingTreeDrift 12s ease-in-out infinite alternate !important}@keyframes cvKodingTreeDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-12px,0) scale(1.06)}100%{transform:translate3d(-12px,16px,0) scale(.96)}}}
+
+/* =========================================================
+   KODING TREE DESIGN SYSTEM — site-wide green visual language
+   Shared by student, trainer, admin, auth, learning and tools.
+   ========================================================= */
+:root,:root[data-theme="light"]{
+ --cv-primary:#15803d;--cv-purple:#16a34a;--cv-blue:#15803d;--cv-cyan:#84cc16;--cv-pink:#65a30d;
+ --cv-hero:radial-gradient(ellipse at 78% 18%,rgba(74,222,128,.16),transparent 34%),radial-gradient(ellipse at 12% 78%,rgba(190,242,100,.13),transparent 34%),linear-gradient(135deg,#fff 0%,#f3fff5 52%,#f7fee7 100%);
+ --cv-brand-gradient:linear-gradient(100deg,#15803d 0%,#16a34a 52%,#84cc16 100%);
+ --cv-primary-soft:rgba(22,163,74,.09);--cv-primary-border:rgba(22,163,74,.24);
+ --cv-focus:rgba(22,163,74,.35);--cv-shadow-accent:0 14px 36px rgba(22,163,74,.12);
+ --color-forge-500:#15803d;--color-forge-600:#166534;
+}
+:root[data-theme="dark"]{
+ --cv-bg:#06140b;--cv-surface:#0b1d12;--cv-surface-2:#112719;--cv-text:#f0fdf4;--cv-muted:#a7c4ad;--cv-subtle:#c2d8c7;
+ --cv-border:rgba(134,239,172,.16);--cv-primary:#4ade80;--cv-purple:#22c55e;--cv-blue:#34d399;--cv-cyan:#a3e635;--cv-pink:#86efac;
+ --cv-glass:rgba(7,25,13,.82);--cv-shadow:0 22px 70px rgba(0,0,0,.34);
+ --cv-hero:radial-gradient(ellipse at 78% 18%,rgba(34,197,94,.20),transparent 34%),radial-gradient(ellipse at 12% 78%,rgba(163,230,53,.11),transparent 34%),linear-gradient(135deg,#04130b 0%,#071b10 54%,#10220d 100%);
+ --cv-brand-gradient:linear-gradient(100deg,#86efac 0%,#4ade80 52%,#bef264 100%);
+ --cv-primary-soft:rgba(74,222,128,.10);--cv-primary-border:rgba(134,239,172,.22);
+ --cv-focus:rgba(74,222,128,.4);--cv-shadow-accent:0 14px 36px rgba(34,197,94,.16);
+ --color-forge-500:#4ade80;--color-forge-600:#22c55e;
+}
+body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
+::selection{background:rgba(34,197,94,.24);color:var(--cv-text)}
+:focus-visible{outline-color:var(--cv-primary)}
+.cv-navbar{border-color:var(--cv-border);background:color-mix(in srgb,var(--cv-glass) 94%,transparent);box-shadow:0 1px 0 var(--cv-border),0 8px 28px rgba(15,60,28,.06)}
+.cv-hero{background:var(--cv-hero)}
+.cv-brand-gradient,.cv-gradient-text{background:var(--cv-brand-gradient)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.cv-pill{border-color:var(--cv-primary-border);background:var(--cv-primary-soft);color:var(--cv-primary)}
+.cv-live-dot{background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.13)}
+.cv-primary-btn{background:linear-gradient(115deg,#15803d,#16a34a 58%,#65a30d)!important;box-shadow:0 10px 28px rgba(22,163,74,.2)!important}
+.cv-primary-btn:hover{box-shadow:0 15px 36px rgba(22,163,74,.28)!important}
+.cv-secondary-btn:hover,.cv-icon-btn:hover,.cv-nav-link:hover{border-color:var(--cv-primary-border);color:var(--cv-primary)}
+.cv-section-panel,.cv-panel,.cv-card,.cv-stat-card,.cv-profile-card,.cv-path-card,.cv-roadmap-stage,.cv-analytics-chart,.cv-interview-category,.cv-interview-setup{border-color:var(--cv-border)}
+.cv-section-panel:hover,.cv-card:hover,.cv-stat-card:hover,.cv-profile-card:hover{border-color:var(--cv-primary-border);box-shadow:var(--cv-shadow-accent)}
+.cv-input:focus,.cv-interview-setup .cv-input:focus{border-color:var(--cv-primary)!important;box-shadow:0 0 0 3px var(--cv-primary-soft)!important;outline:0}
+.cv-premium-eyebrow,.cv-premium-header .cv-premium-eyebrow{color:var(--cv-primary)}
+.cv-premium-title,.cv-premium-lead{color:var(--cv-text)}
+.cv-auth-login,.cv-auth-register,.cv-auth-forgot{background:var(--cv-hero)}
+.cv-auth-form-side{border-color:var(--cv-border);background:var(--cv-glass)}
+.cv-auth-shell .cv-input:focus,.cv-auth-callback .cv-primary-btn:focus-visible{outline-color:var(--cv-focus)}
+.cv-avatar{box-shadow:0 0 0 3px var(--cv-primary-soft),0 18px 40px -20px rgba(22,163,74,.35)}
+.cv-path-stats .cv-stat-card,.cv-roadmap-card>div:first-child>div:first-child,.cv-cert-track,.cv-analytics-stat{background:var(--cv-primary-soft);border-color:var(--cv-primary-border)}
+.cv-cert-sheet{background:radial-gradient(circle at 12% 10%,rgba(34,197,94,.10),transparent 42%),radial-gradient(circle at 88% 88%,rgba(163,230,53,.10),transparent 42%),var(--cv-surface)}
+.cv-nav-premium .cv-nav-link.active::after{background:linear-gradient(90deg,#16a34a,#a3e635)}
+.cv-footer{--footer-bg:#06140c;--footer-surface:#0b1f12;--footer-text:#f0fdf4;--footer-muted:#a7c4ad;--footer-border:rgba(134,239,172,.16);--accent-cyan:#a3e635;--accent-purple:#22c55e}
+.cv-footer::before{background:linear-gradient(90deg,#14532d,#22c55e,#a3e635,#22c55e,#14532d)}
+.cv-footer-column h3::after{background:linear-gradient(90deg,#22c55e,#a3e635)}
+.cv-footer-column>a svg{color:#4ade80}
+.cv-footer-column>a:hover,.cv-footer-socials>a:hover,.cv-footer-back-to-top:hover{background:rgba(34,197,94,.09);border-color:rgba(74,222,128,.38)}
+.cv-footer-main .cv-footer-brand{border:1px solid rgba(34,197,94,.30);border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.10),rgba(163,230,53,.06));box-shadow:0 8px 24px rgba(22,163,74,.10)}
+.cv-footer-main .cv-footer-brand:hover{border-color:rgba(163,230,53,.7);box-shadow:0 12px 30px rgba(22,163,74,.18)}
+/* Convert decorative purple/blue/cyan Tailwind accents to the Koding Tree greens.
+   Semantic red, amber and difficulty-state colors are intentionally untouched. */
+[class*="text-violet-"],[class*="text-purple-"],[class*="text-blue-"],[class*="text-cyan-"]{color:var(--cv-primary)!important}
+[class*="border-violet-"],[class*="border-purple-"],[class*="border-blue-"],[class*="border-cyan-"]{border-color:var(--cv-primary-border)!important}
+[class*="ring-violet-"],[class*="ring-purple-"],[class*="ring-blue-"],[class*="ring-cyan-"]{--tw-ring-color:var(--cv-focus)!important}
+[class*="bg-violet-"],[class*="bg-purple-"],[class*="bg-blue-"],[class*="bg-cyan-"]{background-color:color-mix(in srgb,var(--cv-primary) 10%,var(--cv-surface))!important}
+[class*="from-violet-"],[class*="from-purple-"],[class*="from-blue-"]{--tw-gradient-from:#15803d var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(21 128 61 / 0) var(--tw-gradient-to-position)!important}
+[class*="via-violet-"],[class*="via-purple-"],[class*="via-blue-"]{--tw-gradient-via:#16a34a var(--tw-gradient-via-position)!important}
+[class*="to-violet-"],[class*="to-purple-"],[class*="to-blue-"],[class*="to-cyan-"]{--tw-gradient-to:#84cc16 var(--tw-gradient-to-position)!important}
+[class*="shadow-violet-"],[class*="shadow-purple-"],[class*="shadow-blue-"]{--tw-shadow-color:rgba(22,163,74,.18)!important}
+@media(prefers-reduced-motion:no-preference){.cv-hero-orb{animation:cvKodingTreeAmbient 14s ease-in-out infinite alternate}@keyframes cvKodingTreeAmbient{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,-10px,0) scale(1.045)}100%{transform:translate3d(-10px,12px,0) scale(.97)}}}
+@media(prefers-reduced-motion:reduce){.cv-hero-orb,.cv-footer::before{animation:none!important;transition:none!important}}
