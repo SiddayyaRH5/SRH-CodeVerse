@@ -64,10 +64,10 @@ function Footer() {
       <div className="cv-footer-inner">
         {/* Brand */}
         <div className="cv-footer-main">
-          <Link to="/" className="cv-footer-brand" aria-label="SRH CodeVerse home">
+          <Link to="/" className="cv-footer-brand" aria-label="Koding Tree home">
             <img
-              src="/srh-codeverse-logo.png"
-              alt="SRH CodeVerse"
+              src="/koding-tree-logo.webp"
+              alt="Koding Tree — Software Training & Placement Institute"
               className="cv-footer-logo"
             />
           </Link>
@@ -77,7 +77,7 @@ function Footer() {
           </p>
 
           <p className="cv-footer-tagline">
-            EDUCATE. <span>SOLVE.</span> SUBMIT.
+            LEARN. <span>BUILD.</span> GROW.
           </p>
 
           <div className="cv-footer-socials">
@@ -140,7 +140,7 @@ function Footer() {
 
       {/* Bottom */}
       <div className="cv-footer-bottom">
-        <p>© {year} SRH CodeVerse. All rights reserved.</p>
+        <p>© {year} Koding Tree. All rights reserved.</p>
 
         <button
           type="button"
