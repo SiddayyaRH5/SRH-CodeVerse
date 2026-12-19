@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowUp, BookOpen, BriefcaseBusiness, CalendarDays, Code2, ExternalLink,
-  GitBranch, HelpCircle, Instagram, Library, Linkedin, Mail, MapPin,
-  MessageCircle, Mic2, Phone, Route, Send, ShieldCheck, Trophy, Youtube,
+  GitBranch, HelpCircle, Library, Linkedin, Mail, MapPin,
+  MessageCircle, Mic2, Phone, Route, Send, ShieldCheck, Trophy,
 } from "lucide-react"
 
 const exploreLinks = [
