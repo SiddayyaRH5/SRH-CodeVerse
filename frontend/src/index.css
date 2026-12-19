@@ -5,6 +5,7 @@
 @import "./styles/otp.css";
 @import "./styles/analytics-dashboard.css";
 @import "./styles/practice-workspace.css"; /* SRH Practice page + integrated Mentor redesign — scoped */
+@import "./styles/koding-tree-theme.css"; /* Final site-wide Koding Tree design system */
 
 @theme {
   --color-bg-primary: var(--cv-bg);
