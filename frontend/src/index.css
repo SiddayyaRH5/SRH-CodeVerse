@@ -2397,3 +2397,7 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
 [class*="shadow-violet-"],[class*="shadow-purple-"],[class*="shadow-blue-"]{--tw-shadow-color:rgba(22,163,74,.18)!important}
 @media(prefers-reduced-motion:no-preference){.cv-hero-orb{animation:cvKodingTreeAmbient 14s ease-in-out infinite alternate}@keyframes cvKodingTreeAmbient{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,-10px,0) scale(1.045)}100%{transform:translate3d(-10px,12px,0) scale(.97)}}}
 @media(prefers-reduced-motion:reduce){.cv-hero-orb,.cv-footer::before{animation:none!important;transition:none!important}}
+
+/* Preserve readable contrast on solid CTA/status surfaces after utility recoloring. */
+[class*="bg-violet-600"],[class*="bg-violet-700"],[class*="bg-purple-600"],[class*="bg-purple-700"],[class*="bg-blue-600"],[class*="bg-blue-700"],[class*="bg-cyan-600"],[class*="bg-cyan-700"]{background-color:#15803d!important;color:#fff!important}
+[data-theme="dark"] [class*="bg-violet-600"],[data-theme="dark"] [class*="bg-violet-700"],[data-theme="dark"] [class*="bg-purple-600"],[data-theme="dark"] [class*="bg-purple-700"],[data-theme="dark"] [class*="bg-blue-600"],[data-theme="dark"] [class*="bg-blue-700"],[data-theme="dark"] [class*="bg-cyan-600"],[data-theme="dark"] [class*="bg-cyan-700"]{background-color:#16a34a!important;color:#fff!important}
