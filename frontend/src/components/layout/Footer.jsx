@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowUp, BookOpen, BriefcaseBusiness, CalendarDays, Code2, ExternalLink,
-  GitBranch, HelpCircle, Library, Linkedin, Mail, MapPin,
+  GitBranch, HelpCircle, Library, Mail, MapPin,
   MessageCircle, Mic2, Phone, Route, Send, ShieldCheck, Trophy,
 } from "lucide-react"
 
@@ -34,7 +34,7 @@ const supportLinks = [
 ]
 
 const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/siddayyahiremath/", icon: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/siddayyahiremath/", icon: BriefcaseBusiness },
   { label: "GitHub", href: "https://github.com/SiddayyaRH5", icon: GitBranch },
   { label: "WhatsApp", href: "https://wa.me/918088285205", icon: MessageCircle },
   { label: "Telegram", href: "https://t.me/siddusrh", icon: Send },
