@@ -1,0 +1,669 @@
+/* =========================================================
+   KodingTree homepage hero — animated Knowledge Tree
+   Scoped to the homepage hero (.kt-hero) and tree stage.
+   Green / white theme system only; supports light + dark.
+   ========================================================= */
+
+.cv-hero.kt-hero {
+  --kt-green: #16a34a;
+  --kt-green-deep: #15803d;
+  --kt-forest: #166534;
+  --kt-lime: #84cc16;
+  --kt-mint: #dcfce7;
+  --kt-ink: #111827;
+  --kt-muted: #4b5b52;
+  --kt-avatar-ring: #ffffff;
+  --cv-muted: var(--kt-muted);
+  position: relative;
+  isolation: isolate;
+  color: var(--kt-ink);
+  background:
+    radial-gradient(
+      circle at 76% 40%,
+      rgba(220, 252, 231, 0.92) 0%,
+      rgba(240, 253, 244, 0.55) 34%,
+      rgba(255, 255, 255, 0) 62%
+    ),
+    radial-gradient(
+      circle at 10% 14%,
+      rgba(220, 252, 231, 0.52) 0%,
+      rgba(255, 255, 255, 0) 40%
+    ),
+    linear-gradient(135deg, #ffffff 0%, #f4fbf7 48%, #ebfaf1 100%);
+  border-bottom: 1px solid rgba(22, 101, 52, 0.07);
+}
+
+.cv-hero.kt-hero::before {
+  background-image:
+    linear-gradient(rgba(22, 101, 52, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 101, 52, 0.065) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.35) 62%, transparent 96%);
+  opacity: 0.85;
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero {
+  --kt-ink: #f3f7f5;
+  --kt-muted: #b9c9c0;
+  --kt-avatar-ring: #07130d;
+  --cv-muted: var(--kt-muted);
+  color: var(--kt-ink);
+  background:
+    radial-gradient(
+      circle at 76% 42%,
+      rgba(22, 163, 74, 0.3) 0%,
+      rgba(22, 101, 52, 0.12) 36%,
+      rgba(6, 17, 11, 0) 64%
+    ),
+    radial-gradient(
+      circle at 12% 14%,
+      rgba(22, 101, 52, 0.34) 0%,
+      rgba(6, 17, 11, 0) 44%
+    ),
+    linear-gradient(135deg, #06110b 0%, #08160f 52%, #07130d 100%);
+  border-bottom-color: rgba(134, 239, 172, 0.1);
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero::before {
+  background-image:
+    linear-gradient(rgba(134, 239, 172, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134, 239, 172, 0.055) 1px, transparent 1px);
+}
+
+/* Ambient green light behind the hero */
+.kt-hero-glow {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.kt-hero-glow--a {
+  width: clamp(280px, 36vw, 520px);
+  aspect-ratio: 1;
+  right: -6%;
+  top: 0%;
+  background: rgba(187, 247, 208, 0.75);
+  opacity: 0.75;
+  animation: ktGlowDrift 15s ease-in-out infinite alternate;
+}
+
+.kt-hero-glow--b {
+  width: clamp(220px, 28vw, 420px);
+  aspect-ratio: 1;
+  left: -8%;
+  bottom: -10%;
+  background: rgba(220, 252, 231, 0.9);
+  opacity: 0.65;
+  animation: ktGlowDrift 19s ease-in-out infinite alternate-reverse;
+}
+
+:root[data-theme="dark"] .kt-hero-glow--a {
+  background: rgba(22, 163, 74, 0.3);
+  opacity: 0.7;
+}
+
+:root[data-theme="dark"] .kt-hero-glow--b {
+  background: rgba(22, 101, 52, 0.36);
+  opacity: 0.6;
+}
+
+@keyframes ktGlowDrift {
+  to {
+    transform: translate3d(-26px, 22px, 0) scale(1.08);
+  }
+}
+
+/* Two-column desktop hero, single-column tablet/mobile */
+.kt-hero-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  row-gap: 28px;
+  padding-top: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
+@media (min-width: 1024px) {
+  .kt-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(16px, 2vw, 28px);
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .cv-hero.kt-hero .kt-hero-copy h1 {
+    font-size: clamp(54px, 4.8vw, 70px);
+  }
+}
+
+.kt-hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.kt-hero-visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero-scoped green accents for existing left-side content */
+.cv-hero.kt-hero .cv-pill {
+  max-width: 100%;
+  border-color: rgba(22, 163, 74, 0.24);
+  background: rgba(240, 253, 244, 0.88);
+  color: var(--kt-green-deep);
+  box-shadow: 0 6px 18px rgba(22, 101, 52, 0.06);
+}
+
+.cv-hero.kt-hero .cv-live-dot {
+  background: var(--kt-green);
+  box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.14);
+}
+
+.cv-hero.kt-hero .cv-gradient-text {
+  background: linear-gradient(100deg, #15803d 0%, #16a34a 48%, #84cc16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cv-hero.kt-hero .cv-primary-btn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 14px 30px -12px rgba(22, 163, 74, 0.55);
+}
+
+.cv-hero.kt-hero .cv-primary-btn:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 18px 36px -12px rgba(22, 163, 74, 0.6);
+}
+
+.cv-hero.kt-hero .cv-secondary-btn {
+  color: var(--kt-ink);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(22, 101, 52, 0.16);
+  box-shadow: 0 10px 26px -16px rgba(22, 101, 52, 0.28);
+}
+
+.cv-hero.kt-hero .cv-secondary-btn:hover {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: #f0fdf4;
+}
+
+.cv-hero.kt-hero .cv-primary-btn:focus-visible,
+.cv-hero.kt-hero .cv-secondary-btn:focus-visible {
+  outline: 2px solid var(--kt-green);
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero .cv-pill {
+  border-color: rgba(134, 239, 172, 0.22);
+  background: rgba(22, 101, 52, 0.22);
+  color: #bbf7d0;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero .cv-live-dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.16);
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero .cv-gradient-text {
+  background: linear-gradient(100deg, #86efac 0%, #4ade80 46%, #bef264 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero .cv-secondary-btn {
+  color: #f3f7f5;
+  background: rgba(6, 26, 16, 0.62);
+  border-color: rgba(134, 239, 172, 0.2);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .cv-hero.kt-hero .cv-secondary-btn:hover {
+  border-color: rgba(134, 239, 172, 0.45);
+  background: rgba(22, 101, 52, 0.32);
+}
+
+/* Developer avatars, green-only palette */
+.kt-avatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kt-avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--kt-avatar-ring);
+  box-shadow: 0 3px 10px rgba(22, 101, 52, 0.18);
+}
+
+.kt-avatar--1 {
+  background: linear-gradient(135deg, #16a34a, #166534);
+}
+
+.kt-avatar--2 {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.kt-avatar--3 {
+  background: linear-gradient(135deg, #65a30d, #15803d);
+}
+
+.kt-avatar--4 {
+  background: linear-gradient(135deg, #84cc16, #16a34a);
+}
+
+/* ----------------------------- Stage ----------------------------- */
+.kt-stage {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  aspect-ratio: 1 / 1.04;
+  margin-inline: auto;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kt-stage-backdrop {
+  position: absolute;
+  inset: -4% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 54% 50% at 50% 44%,
+      rgba(220, 252, 231, 0.95) 0%,
+      rgba(187, 247, 208, 0.42) 42%,
+      rgba(240, 253, 244, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 48% 26% at 50% 88%,
+      rgba(134, 239, 172, 0.32) 0%,
+      rgba(220, 252, 231, 0) 100%
+    );
+}
+
+:root[data-theme="dark"] .kt-stage-backdrop {
+  background:
+    radial-gradient(
+      ellipse 54% 50% at 50% 44%,
+      rgba(22, 163, 74, 0.3) 0%,
+      rgba(22, 101, 52, 0.16) 42%,
+      rgba(6, 17, 11, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 48% 26% at 50% 88%,
+      rgba(132, 204, 22, 0.18) 0%,
+      rgba(6, 17, 11, 0) 100%
+    );
+}
+
+.kt-tree-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.kt-tree-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.kt-fallback-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kt-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.kt-stage-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--cv-muted);
+}
+
+.kt-stage-spinner {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid rgba(22, 163, 74, 0.16);
+  border-top-color: #16a34a;
+  border-right-color: #84cc16;
+  box-shadow: 0 0 30px rgba(22, 163, 74, 0.18);
+  animation: ktSpin 1.1s linear infinite;
+}
+
+:root[data-theme="dark"] .kt-stage-spinner {
+  border-color: rgba(134, 239, 172, 0.16);
+  border-top-color: #4ade80;
+  border-right-color: #a3e635;
+}
+
+.kt-stage-loading-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cv-muted);
+}
+
+@keyframes ktSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------- Responsive -------------------------- */
+@media (max-width: 1023px) {
+  .kt-hero-visual {
+    margin-top: 4px;
+  }
+
+  .kt-stage {
+    max-width: 540px;
+    aspect-ratio: 1 / 1.02;
+  }
+}
+
+@media (max-width: 640px) {
+  .kt-hero-grid {
+    row-gap: 20px;
+    padding-top: 36px;
+    padding-bottom: 32px;
+  }
+
+  .kt-stage {
+    max-width: 420px;
+    aspect-ratio: 1 / 1.03;
+  }
+
+  .kt-hero-glow--a {
+    right: -22%;
+    top: 4%;
+  }
+
+  .kt-hero-glow--b {
+    left: -18%;
+    bottom: -4%;
+  }
+}
+
+/* --------------------- SVG fallback animations ------------------- */
+.kt-fallback .kt-svg-tree {
+  animation: ktSvgFloat 9s ease-in-out infinite;
+}
+
+@keyframes ktSvgFloat {
+  0%,
+  100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.kt-fallback .kt-svg-cluster {
+  animation: ktSvgSway 7s ease-in-out infinite alternate;
+  animation-delay: var(--kt-delay, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ktSvgSway {
+  from {
+    transform: rotate(-1.6deg) translateY(0);
+  }
+  to {
+    transform: rotate(1.6deg) translateY(-2px);
+  }
+}
+
+.kt-fallback .kt-svg-node {
+  animation: ktSvgNode 3.8s ease-in-out infinite;
+  animation-delay: var(--kt-d, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ktSvgNode {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.kt-fallback .kt-svg-spark {
+  animation: ktSvgTwinkle 4.6s ease-in-out infinite;
+  animation-delay: var(--kt-delay, 0s);
+}
+
+@keyframes ktSvgTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.kt-fallback .kt-svg-flow {
+  stroke-dasharray: 18 190;
+  animation: ktSvgFlow 5.6s linear infinite;
+}
+
+.kt-fallback .kt-svg-flow--b1 {
+  animation-delay: -0.9s;
+}
+
+.kt-fallback .kt-svg-flow--b2 {
+  animation-delay: -1.8s;
+}
+
+.kt-fallback .kt-svg-flow--b3 {
+  animation-delay: -2.7s;
+}
+
+.kt-fallback .kt-svg-flow--b4 {
+  animation-delay: -3.6s;
+}
+
+.kt-fallback .kt-svg-flow--b5 {
+  animation-delay: -4.5s;
+}
+
+@keyframes ktSvgFlow {
+  to {
+    stroke-dashoffset: -416;
+  }
+}
+
+.kt-fallback .kt-svg-ring-dash {
+  animation: ktSvgRing 16s linear infinite;
+}
+
+.kt-fallback .kt-svg-ring-dash--slow {
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+@keyframes ktSvgRing {
+  to {
+    stroke-dashoffset: -620;
+  }
+}
+
+.kt-fallback .kt-svg-platform-pulse {
+  animation: ktSvgPlatformPulse 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ktSvgPlatformPulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.018);
+  }
+}
+
+.kt-fallback .kt-svg-platform-ring {
+  animation: ktSvgPlatformRing 8s linear infinite;
+}
+
+@keyframes ktSvgPlatformRing {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+
+.kt-fallback .kt-svg-code-badge {
+  animation: ktSvgBadge 4.2s ease-in-out infinite;
+}
+
+@keyframes ktSvgBadge {
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.kt-fallback .kt-svg-glyph {
+  animation: ktSvgGlyph 5.2s ease-in-out infinite;
+  animation-delay: var(--kt-delay, 0s);
+}
+
+@keyframes ktSvgGlyph {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+.kt-fallback .kt-svg-leaf {
+  animation: ktSvgLeaf var(--kt-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--kt-delay, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ktSvgLeaf {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(6px, -8px) rotate(8deg);
+  }
+  50% {
+    transform: translate(-4px, -14px) rotate(-6deg);
+  }
+  75% {
+    transform: translate(-8px, -4px) rotate(5deg);
+  }
+}
+
+.kt-fallback .kt-svg-particle {
+  animation: ktSvgParticle var(--kt-dur, 9s) linear infinite;
+  animation-delay: var(--kt-delay, 0s);
+}
+
+@keyframes ktSvgParticle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.7);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--kt-x, 8px), -46px) scale(1.05);
+  }
+}
+
+/* ------------------------- Reduced motion ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .kt-hero-glow,
+  .kt-stage-spinner,
+  .kt-fallback .kt-svg-tree,
+  .kt-fallback .kt-svg-cluster,
+  .kt-fallback .kt-svg-node,
+  .kt-fallback .kt-svg-spark,
+  .kt-fallback .kt-svg-flow,
+  .kt-fallback .kt-svg-ring-dash,
+  .kt-fallback .kt-svg-platform-pulse,
+  .kt-fallback .kt-svg-platform-ring,
+  .kt-fallback .kt-svg-code-badge,
+  .kt-fallback .kt-svg-glyph,
+  .kt-fallback .kt-svg-leaf,
+  .kt-fallback .kt-svg-particle {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .kt-fallback .kt-svg-tree,
+  .kt-fallback .kt-svg-cluster,
+  .kt-fallback .kt-svg-node,
+  .kt-fallback .kt-svg-platform-pulse,
+  .kt-fallback .kt-svg-leaf {
+    transform: none !important;
+  }
+
+  .kt-stage-spinner {
+    border-color: rgba(22, 163, 74, 0.28);
+  }
+}
