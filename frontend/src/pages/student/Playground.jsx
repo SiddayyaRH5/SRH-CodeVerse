@@ -3,7 +3,7 @@ import CodeEditor from "../../components/editor/CodeEditor"
 
 const starter = `public class Main {
     public static void main(String[] args) {
-        System.out.println("Welcome to SRH CodeVerse!");
+        System.out.println("Welcome to Koding Tree!");
     }
 }`
 

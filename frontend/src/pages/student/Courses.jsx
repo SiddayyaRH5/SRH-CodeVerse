@@ -221,7 +221,7 @@ function Courses() {
   return (
     <main className="cv-premium-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-8">
-        <p className="cv-kicker">SRH CODEVERSE ACADEMY</p>
+        <p className="cv-kicker">KODING TREE ACADEMY</p>
 
         <div className="mt-3 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
@@ -440,7 +440,7 @@ function Courses() {
                   </h2>
 
                   <p className="mt-2 text-sm font-semibold text-[var(--cv-muted)]">
-                    By {course.instructor || "SRH CodeVerse"}
+                    By {course.instructor || "Koding Tree"}
                   </p>
 
                   <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-[var(--cv-muted)]">

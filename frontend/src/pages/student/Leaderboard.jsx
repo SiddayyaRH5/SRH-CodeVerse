@@ -88,7 +88,7 @@ function Leaderboard() {
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--color-text-secondary)]">
               Celebrate your progress, stay consistent, and see how you rank
-              among fellow CodeVerse learners.
+              among fellow Koding Tree learners.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ function Leaderboard() {
               <div className="mb-4">
                 <h2 className="text-lg font-bold">Top performers</h2>
                 <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                  The current leaders of the CodeVerse community.
+                  The current leaders of the Koding Tree community.
                 </p>
               </div>
 

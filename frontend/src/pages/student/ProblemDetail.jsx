@@ -396,7 +396,7 @@ function ProblemDetail() {
 
           {showPasteWarning && (
             <div className="cv-practice-paste-warning">
-              Pasting is disabled in SRH CodeVerse. Write every line yourself. Keep forging. 🔥
+              Pasting is disabled in Koding Tree. Write every line yourself. Keep forging. 🔥
             </div>
           )}
 

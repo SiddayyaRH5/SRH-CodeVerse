@@ -328,7 +328,7 @@ export default function CourseLessonDetail() {
         rel="noopener noreferrer"
         className="group rounded-2xl border border-[var(--cv-border)] overflow-hidden hover:border-violet-500 transition-all"
       >
-        {/* Dynamic SRH CodeVerse thumbnail */}
+        {/* Dynamic Koding Tree thumbnail */}
         <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#071b46] via-[#160b48] to-[#080d20] p-4 sm:p-5">
           <div className="absolute inset-0 opacity-30"
             style={{
@@ -339,7 +339,7 @@ export default function CourseLessonDetail() {
           <div className="relative h-full flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm sm:text-sm font-bold text-white">
-                <span className="text-sky-400">◆</span> SRH CodeVerse
+                <span className="text-sky-400">◆</span> Koding Tree
               </span>
               <span className="text-sm text-violet-300 font-bold">
                 {videoIndex === 0 ? "LEARN" : "PRACTICE"}

@@ -190,7 +190,7 @@ function CourseDetail() {
           key: order.keyId,
           amount: amountPaise,
           currency: order.currency || 'INR',
-          name: 'SRH CodeVerse',
+          name: 'Koding Tree',
           description: course.title,
           order_id: order.orderId,
           prefill: { name: user.username },
@@ -348,7 +348,7 @@ function CourseDetail() {
             </div>
 
             <p className="text-sm text-[var(--cv-muted)] mt-3">
-              By {course.instructor || 'SRH CodeVerse'}
+              By {course.instructor || 'Koding Tree'}
             </p>
 
             <p className="text-sm text-[var(--cv-muted)] mt-3">
@@ -681,7 +681,7 @@ function CourseDetail() {
                       <div className="relative h-full flex flex-col justify-between">
                         <div className="flex justify-between items-center gap-2">
                           <span className="text-sm font-bold text-white">
-                            <span className="text-sky-400">◆</span> SRH CodeVerse
+                            <span className="text-sky-400">◆</span> Koding Tree
                           </span>
                           <span className="text-sm font-bold text-violet-300">
                             {videoIndex === 0 ? "BUILD" : "IMPLEMENT"}

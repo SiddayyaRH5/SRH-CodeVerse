@@ -137,7 +137,7 @@ function Dashboard() {
       <section className="cv-dashboard-stats" aria-label="Your coding statistics">
         <div className="cv-dashboard-stat-card"><div className="cv-dashboard-stat-icon cv-stat-purple">⌘</div><div className="cv-dashboard-stat-content"><p>Problems solved</p><strong>{data?.problemsSolved ?? 0}</strong><span className="cv-dashboard-stat-foot">Every solution counts</span></div><span className="cv-dashboard-stat-mark">↗</span></div>
         <div className="cv-dashboard-stat-card"><div className="cv-dashboard-stat-icon cv-stat-orange">🔥</div><div className="cv-dashboard-stat-content"><p>Current streak</p><strong>{data?.forgeStreakCurrent ?? 0}<small> days</small></strong><span className="cv-dashboard-stat-foot">Keep the streak alive</span></div><span className="cv-dashboard-stat-mark">✦</span></div>
-        <div className="cv-dashboard-stat-card"><div className="cv-dashboard-stat-icon cv-stat-cyan">♛</div><div className="cv-dashboard-stat-content"><p>Community rank</p><strong>#{data?.rank ?? "—"}</strong><span className="cv-dashboard-stat-foot">Your place in CodeVerse</span></div><span className="cv-dashboard-stat-mark">↗</span></div>
+        <div className="cv-dashboard-stat-card"><div className="cv-dashboard-stat-icon cv-stat-cyan">♛</div><div className="cv-dashboard-stat-content"><p>Community rank</p><strong>#{data?.rank ?? "—"}</strong><span className="cv-dashboard-stat-foot">Your place in Koding Tree</span></div><span className="cv-dashboard-stat-mark">↗</span></div>
       </section>
 
       <div className="cv-dashboard-section-label"><span>YOUR NEXT MOVE</span><span className="cv-dashboard-section-line" /></div>
