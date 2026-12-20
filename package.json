@@ -2,8 +2,8 @@
   "name": "srh-codeverse",
   "private": true,
   "scripts": {
-    "dev": "node frontend/node_modules/vite/bin/vite.js build --config frontend/vite.config.js && node frontend/node_modules/vite/bin/vite.js preview --config frontend/vite.config.js --host 0.0.0.0 --port 3000",
-    "build": "npm --prefix frontend run build",
+    "dev": "([ -f frontend/node_modules/vite/bin/vite.js ] || npm --prefix frontend install --no-audit --no-fund) && npm --prefix frontend run build && npm --prefix frontend run preview -- --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "([ -f frontend/node_modules/vite/bin/vite.js ] || npm --prefix frontend install --no-audit --no-fund) && npm --prefix frontend run build",
     "preview": "npm --prefix frontend run preview",
     "test": "npm --prefix frontend run test",
     "lint": "npm --prefix frontend run lint"

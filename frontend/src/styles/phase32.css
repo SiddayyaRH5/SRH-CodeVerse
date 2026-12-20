@@ -925,6 +925,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   flex: 0 0 auto;
 }
 
@@ -961,81 +962,195 @@
   outline-offset: 2px;
 }
 
-/* Expanded links animate inline on wide desktops and become a compact panel
-   at intermediate widths. Nothing is clipped or horizontally scrolled. */
+/* Expanded More links stay strictly horizontal inline across every desktop
+   width. When expanded, font size, gaps, logo height and search width scale
+   down gracefully so all 11 links + controls fit on one clean row. */
 .cv-nav-inline-links {
+  position: static;
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   overflow: hidden;
+  pointer-events: none;
   white-space: nowrap;
+  transform: none;
   transition:
-    max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 180ms ease,
-    visibility 320ms;
+    visibility 280ms;
 }
 
 .cv-nav-inline-links.is-open {
-  max-width: 860px;
+  max-width: 960px;
   opacity: 1;
   visibility: visible;
   overflow: visible;
+  pointer-events: auto;
 }
 
 .cv-nav-inline-link {
-  padding-block: 8px;
+  justify-content: center;
+  padding: 0 5px;
+  min-height: 36px;
+  border-radius: 8px;
+}
+
+/* Auto-scale spacing & typography smoothly whenever More is expanded */
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) {
+  gap: 8px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-navbar-logo {
+  height: 32px !important;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-primary {
+  gap: 2px;
+  overflow: visible;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-links {
+  gap: 2px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-link,
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-link {
+  font-size: 11.5px;
+  padding: 0 5px;
+  min-height: 34px;
+  letter-spacing: -0.01em;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-navbar-actions {
+  gap: 6px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search:not(.cv-nav-search--mobile) {
+  min-width: 0 !important;
+  flex: 0 1 132px;
+  width: 132px;
+  max-width: 132px;
+  height: 36px;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search .cv-nav-search-input,
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search .cv-nav-search-input::placeholder {
+  font-size: 11.5px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-icon-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-auth-btn {
+  padding: 0 12px !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  font-size: 12px !important;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-profile-trigger {
+  min-height: 34px;
+  height: 34px;
+  padding: 2px 9px 2px 3px;
+  gap: 6px !important;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-profile-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+
+.cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-profile-name {
+  font-size: 12px;
+}
+
+/* Generous scaling on wider desktops */
+@media (min-width: 1440px) {
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) {
+    gap: 12px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-navbar-logo {
+    height: 36px !important;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-primary,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-links {
+    gap: 4px;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-link,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-link {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search:not(.cv-nav-search--mobile) {
+    flex-basis: 170px;
+    width: 170px;
+    max-width: 170px;
+  }
 }
 
 @media (min-width: 1600px) {
   .cv-navbar-row { gap: 14px; }
-  .cv-nav-primary,
-  .cv-nav-inline-links { gap: 14px; }
-  .cv-nav-inline-links.is-open { max-width: 940px; }
+  .cv-nav-primary { gap: 14px; }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-navbar-logo {
+    height: 40px !important;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-primary,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-links {
+    gap: 8px;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-link,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-link {
+    font-size: 12.5px;
+    padding: 0 7px;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search:not(.cv-nav-search--mobile) {
+    flex-basis: 210px;
+    width: 210px;
+    max-width: 210px;
+  }
 }
 
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .cv-nav-inline-links {
-    position: absolute;
-    top: calc(100% + 9px);
-    left: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    width: 232px;
-    max-width: 0;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background: var(--cv-surface);
-    box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.55);
-    transform: translateY(-6px);
-    transition:
-      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 180ms ease,
-      visibility 280ms,
-      transform 220ms ease,
-      padding 280ms ease;
+/* Tighter laptops (1024px–1279px): crisp smaller links + compact icon actions */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) {
+    gap: 6px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
   }
-
-  .cv-nav-inline-links.is-open {
-    max-width: 232px;
-    padding: 8px;
-    border-color: var(--cv-border);
-    transform: translateY(0);
-    overflow-y: auto;
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-navbar-logo {
+    height: 28px !important;
   }
-
-  .cv-nav-inline-link {
-    padding: 7px 9px;
-    border-radius: 9px;
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-primary,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-links {
+    gap: 1px;
   }
-
-  .cv-nav-inline-link:hover,
-  .cv-nav-inline-link.active {
-    background: rgba(22, 163, 74, 0.1);
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-link,
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-inline-link {
+    font-size: 10.5px;
+    padding: 0 4px;
+  }
+  .cv-navbar .cv-navbar-row:has(.cv-nav-primary[aria-expanded="true"]) .cv-nav-search:not(.cv-nav-search--mobile) {
+    display: none;
   }
 }
 
