@@ -46,9 +46,11 @@ function MySubmissions() {
   const [statusFilter, setStatusFilter] = useState("ALL")
   const { user } = useAuth()
 
-  const loadSubmissions = useCallback(async () => {
-    setLoading(true)
-    setError("")
+  const loadSubmissions = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true)
+      setError("")
+    }
 
     try {
       const response = await getMySubmissions()
@@ -63,7 +65,9 @@ function MySubmissions() {
             : []
 
       setSubmissions(records)
+      if (!silent) setError("")
     } catch (err) {
+      if (silent) return
       const status = err.response?.status
 
       if (status === 401 || status === 403) {
@@ -75,15 +79,16 @@ function MySubmissions() {
         )
       }
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [user?.username])
 
   useEffect(() => {
-    loadSubmissions()
-    // Refresh submissions every 30 seconds to pick up new submissions
+    loadSubmissions({ silent: false })
+    // Silently refresh submissions every 30s only while the tab is visible.
     const interval = setInterval(() => {
-      loadSubmissions()
+      if (typeof document !== "undefined" && document.hidden) return
+      loadSubmissions({ silent: true })
     }, 30000)
     return () => clearInterval(interval)
   }, [loadSubmissions])

@@ -1,47 +1,48 @@
-import { Suspense, lazy } from "react"
-import { Routes, Route } from "react-router-dom"
+import { Suspense, lazy, useEffect } from "react"
+import { Routes, Route, useLocation } from "react-router-dom"
 import PageLayout from "../components/layout/PageLayout"
 import ProtectedRoute from "./ProtectedRoute"
 // Workspace portal routes removed; Student/Trainer platform only.
 import Landing from "../pages/student/Landing"
-import ForgotPassword from "../pages/student/ForgotPassword"
-import MySubmissions from "../pages/student/MySubmissions"
-import Notifications from "../pages/student/Notifications"
 import NotFound from "../pages/student/NotFound"
+import { getRouteLoader } from "./routeLoaders"
 
+const ForgotPassword = lazy(getRouteLoader("/forgot-password"))
+const MySubmissions = lazy(getRouteLoader("/my-submissions"))
+const Notifications = lazy(getRouteLoader("/notifications"))
 const CourseLessonDetail = lazy(() => import("../pages/student/CourseLessonDetail"))
-const Login = lazy(() => import("../pages/student/Login"))
+const Login = lazy(getRouteLoader("/login"))
 const OAuthCallback = lazy(() => import("../pages/student/OAuthCallback"))
-const Register = lazy(() => import("../pages/student/Register"))
-const Problems = lazy(() => import("../pages/student/Problems"))
-const Dashboard = lazy(() => import("../pages/student/Dashboard"))
-const TrainerDashboard = lazy(() => import("../pages/trainer/TrainerDashboard"))
+const Register = lazy(getRouteLoader("/register"))
+const Problems = lazy(getRouteLoader("/problems"))
+const Dashboard = lazy(getRouteLoader("/dashboard"))
+const TrainerDashboard = lazy(getRouteLoader("/trainer/dashboard"))
 const TrainerProblems = lazy(() => import("../pages/trainer/TrainerProblems"))
 const ProblemForm = lazy(() => import("../pages/trainer/ProblemForm"))
 const ProblemDetail = lazy(() => import("../pages/student/ProblemDetail"))
-const Leaderboard = lazy(() => import("../pages/student/Leaderboard"))
-const Profile = lazy(() => import("../pages/student/Profile"))
-const Settings = lazy(() => import("../pages/student/Settings"))
+const Leaderboard = lazy(getRouteLoader("/leaderboard"))
+const Profile = lazy(getRouteLoader("/profile"))
+const Settings = lazy(getRouteLoader("/settings"))
 const Students = lazy(() => import("../pages/trainer/Students"))
 const Achievements = lazy(() => import("../pages/student/Achievements"))
 const StudentDetail = lazy(() => import("../pages/trainer/StudentDetail"))
-const StudyHub = lazy(() => import("../pages/student/StudyHub"))
-const InterviewArena = lazy(() => import("../pages/student/InterviewArena"))
-const Roadmap = lazy(() => import("../pages/student/Roadmap"))
-const Playground = lazy(() => import("../pages/student/Playground"))
-const LiveCodingArena = lazy(() => import("../pages/student/LiveCodingArena"))
+const StudyHub = lazy(getRouteLoader("/study-hub"))
+const InterviewArena = lazy(getRouteLoader("/interview-arena"))
+const Roadmap = lazy(getRouteLoader("/roadmap"))
+const Playground = lazy(getRouteLoader("/playground"))
+const LiveCodingArena = lazy(getRouteLoader("/live-coding"))
 const MockInterview = lazy(() => import("../pages/student/MockInterview"))
-const Analytics = lazy(() => import("../pages/student/Analytics"))
-const LearningPath = lazy(() => import("../pages/student/LearningPath"))
-const CourseOverview = lazy(() => import("../pages/student/LearningPath").then((m) => ({ default: m.CourseOverview })))
-const LessonView = lazy(() => import("../pages/student/LearningPath").then((m) => ({ default: m.LessonView })))
-const Certificates = lazy(() => import("../pages/student/Certificates"))
+const Analytics = lazy(getRouteLoader("/analytics"))
+const LearningPath = lazy(getRouteLoader("/learning-path"))
+const CourseOverview = lazy(() => getRouteLoader("/learning-path")().then((m) => ({ default: m.CourseOverview })))
+const LessonView = lazy(() => getRouteLoader("/learning-path")().then((m) => ({ default: m.LessonView })))
+const Certificates = lazy(getRouteLoader("/certificates"))
 const CertificateVerify = lazy(() => import("../pages/student/CertificateVerify"))
-const Courses = lazy(() => import("../pages/student/Courses"))
+const Courses = lazy(getRouteLoader("/courses"))
 const CourseDetail = lazy(() => import("../pages/student/CourseDetail"))
 const CourseProblemDetail = lazy(() => import("../pages/student/CourseProblemDetail"))
-const Announcements = lazy(() => import("../pages/student/Announcements"))
-const Calendar = lazy(() => import("../pages/student/Calendar"))
+const Announcements = lazy(getRouteLoader("/announcements"))
+const Calendar = lazy(getRouteLoader("/calendar"))
 const TrainerProfile = lazy(() => import("../pages/trainer/Profile"))
 const TrainerCourses = lazy(() => import("../pages/trainer/TrainerCourses"))
 const TrainerCourseForm = lazy(() => import("../pages/trainer/TrainerCourseForm"))
@@ -67,14 +68,38 @@ const AdminJobForm = lazy(() => import("../pages/admin/jobs/AdminJobForm"))
 const AdminApplications = lazy(() => import("../pages/admin/jobs/AdminApplications"))
 const AdminJobIngestion = lazy(() => import("../pages/admin/jobs/AdminJobIngestion"))
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash || typeof window === "undefined" || typeof window.scrollTo !== "function") return
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" in window ? "instant" : "auto" })
+  }, [pathname, hash])
+
+  return null
+}
+
 function RouteFallback() {
   return (
     <div
-      className="min-h-[50vh] flex items-center justify-center"
+      className="max-w-[1280px] mx-auto w-full px-5 sm:px-8 py-10 min-h-[62vh]"
       role="status"
       aria-live="polite"
+      aria-busy="true"
     >
-      <span className="h-8 w-8 rounded-full border-2 border-emerald-500/25 border-t-emerald-600 dark:border-t-emerald-400 animate-spin" />
+      <div className="space-y-4">
+        <div className="h-3.5 w-28 rounded-full bg-emerald-500/15 animate-pulse" />
+        <div className="h-9 w-72 max-w-[75%] rounded-xl bg-[var(--cv-surface-2)] animate-pulse" />
+        <div className="h-4 w-[520px] max-w-full rounded-lg bg-[var(--cv-surface-2)] animate-pulse" />
+      </div>
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[0, 1, 2].map((item) => (
+          <div
+            key={item}
+            className="h-40 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] animate-pulse"
+          />
+        ))}
+      </div>
       <span className="sr-only">Loading page...</span>
     </div>
   )
@@ -84,6 +109,7 @@ function RouteFallback() {
 function AppRoutes() {
   return (
     <PageLayout>
+      <ScrollToTop />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
         {/* Enterprise routes removed. */}

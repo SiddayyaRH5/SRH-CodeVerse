@@ -1,6 +1,6 @@
 import Navbar from "./Navbar"
 import Footer from "./Footer"
-import AIMentorDrawer from "../common/AIMentorDrawer"
+import AIMentorLazy from "../common/AIMentorLazy"
 import { MentorProvider } from "../../context/MentorContext"
 
 function PageLayout({ children }) {
@@ -10,7 +10,7 @@ function PageLayout({ children }) {
         <Navbar />
         <main className="cv-main">{children}</main>
         <Footer />
-        <AIMentorDrawer />
+        <AIMentorLazy />
       </div>
     </MentorProvider>
   )

@@ -2430,9 +2430,9 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
 .cv-navbar{
  position:sticky;top:0;z-index:100;
  min-height:68px;
- backdrop-filter:saturate(150%) blur(18px);
- -webkit-backdrop-filter:saturate(150%) blur(18px);
- transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+ backdrop-filter:saturate(135%) blur(10px);
+ -webkit-backdrop-filter:saturate(135%) blur(10px);
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
 }
 .cv-navbar-row{min-height:68px;gap:clamp(10px,1.15vw,20px)!important}
 .cv-navbar-logo{width:auto!important;height:46px!important;max-width:none!important;object-fit:contain;display:block;mix-blend-mode:multiply}
@@ -2528,4 +2528,15 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
 }
 @media(prefers-reduced-motion:reduce){
  .cv-navbar,.cv-navbar *{transition:none!important}
+}
+
+/* Performance: pause decorative CSS animations while tab is hidden and defer offscreen below-the-fold layout */
+:root[data-tab-hidden="true"] *,
+:root[data-tab-hidden="true"] *::before,
+:root[data-tab-hidden="true"] *::after{
+ animation-play-state:paused!important;
+}
+.cv-defer-section{
+ content-visibility:auto;
+ contain-intrinsic-size:auto 420px;
 }

@@ -36,6 +36,8 @@ const EXISTING_POPULAR_COURSES = [
   { slug: "python-programming", icon: "PY", title: "Python", description: "From basics to real-world applications", lessonsLabel: "Python track", accent: "#0B6B3A" },
   { slug: "javascript", icon: "JS", title: "JavaScript", description: "Modern JavaScript for web development", lessonsLabel: "JavaScript track", accent: "#16A34A" },
   { slug: "react-js", icon: "RE", title: "React", description: "Frontend development with real projects", lessonsLabel: "React track", accent: "#15803D" },
+  { slug: "manual-testing-with-ai", icon: "MT", title: "Manual Testing with AI", description: "AI-powered manual testing and QA workflows", lessonsLabel: "Testing track", accent: "#16A34A" },
+  { slug: "selenium-automation-testing", icon: "SA", title: "Selenium Automation Testing", description: "Web automation with Selenium, Java & TestNG", lessonsLabel: "Automation track", accent: "#15803D" },
   { slug: "spring-boot", icon: "SB", title: "Spring Boot", description: "Build powerful backend applications", lessonsLabel: "Backend track", accent: "#22C55E" },
   { slug: "html-css", icon: "WD", title: "Web Development", description: "HTML, CSS, Tailwind CSS and more", lessonsLabel: "Web track", accent: "#65A30D" },
 ]
@@ -140,6 +142,10 @@ function Landing() {
   }
 
   const popularCourses = useMemo(() => buildPopularCourses(catalog), [catalog])
+  const totalLessons = useMemo(
+    () => (catalog?.reduce((n, c) => n + (Number(c.lessonCount) || 0), 0) || "—"),
+    [catalog],
+  )
 
   return <main className="cv-premium-page">
     <HeroSection user={user} dashboard={dashboard} />
@@ -149,7 +155,7 @@ function Landing() {
           {[
             [Braces, problems?.length ?? "—", "Coding Problems"],
             [Boxes, catalog?.length ?? "—", "Courses"],
-            [Terminal, catalog?.reduce((n, c) => n + (Number(c.lessonCount) || 0), 0) || "—", "Lessons"],
+            [Terminal, totalLessons, "Lessons"],
             [Code2, "4", "Learning Tracks"],
           ].map(([Icon, num, label]) => (
             <div className="cv-premium-surface rounded-2xl p-5 flex items-center gap-4" key={label}>
@@ -160,7 +166,7 @@ function Landing() {
         </div>
       </section>
 
-    <section className="cv-premium-section cv-home-courses max-w-[1280px] mx-auto w-full">
+    <section className="cv-premium-section cv-home-courses cv-defer-section max-w-[1280px] mx-auto w-full">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6 sm:mb-8">
         <div className="min-w-0">
           <p className="cv-kicker">LEARN WITH STRUCTURE</p>
@@ -169,8 +175,8 @@ function Landing() {
         </div>
         <Link to="/courses" className="self-start sm:self-end shrink-0 text-[13px] font-semibold text-emerald-700 dark:text-emerald-300 hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">View All Courses <ArrowRight size={15} strokeWidth={2} aria-hidden="true" /></Link>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
-        {popularCourses.map((course) => <Link to={`/courses/${course.slug}`} key={course.slug} className="cv-course-card cv-home-course-card flex h-full min-h-[178px] flex-col rounded-2xl p-4 sm:p-5 group">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {popularCourses.map((course) => <Link to={`/courses/${course.slug}`} key={course.slug} className="cv-course-card cv-home-course-card flex h-full min-h-[188px] flex-col rounded-2xl p-4 sm:p-5 group">
           <span className="w-10 h-10 rounded-xl grid place-items-center text-xs font-bold tracking-tight" style={{color: course.accent, background:`color-mix(in srgb, ${course.accent} 12%, var(--cv-surface))`}}>{course.icon}</span>
           <h3 className="font-semibold mt-3 text-[var(--cv-text)]">{course.title}</h3>
           <p className="text-[13px] leading-5 text-[var(--cv-muted)] mt-1.5">{course.description}</p>
@@ -183,12 +189,12 @@ function Landing() {
       <div className="h-20 sm:hidden" aria-hidden="true" />
     </section>
 
-    <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 grid lg:grid-cols-[1.45fr_.75fr] gap-5">
+    <section className="cv-defer-section max-w-[1280px] mx-auto px-5 sm:px-8 pb-20 grid lg:grid-cols-[1.45fr_.75fr] gap-5">
       <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><p className="cv-kicker">WHY CHOOSE US</p><h2 className="text-3xl font-bold mt-2">Why Choose <span className="cv-gradient-text">KodingTree?</span></h2><p className="text-[var(--cv-muted)] mt-2">More than just courses — a complete platform to help you grow as a developer.</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">{features.map(([Icon,title,desc]) => <div key={title} className="rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><span className="w-10 h-10 rounded-xl grid place-items-center bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><Icon size={18} strokeWidth={2} aria-hidden="true" /></span><h3 className="text-sm font-semibold mt-4">{title}</h3><p className="text-sm leading-5 text-[var(--cv-muted)] mt-1">{desc}</p></div>)}</div></div>
       <div className="cv-section-panel rounded-3xl p-6 sm:p-8"><div className="flex items-start justify-between"><div><p className="cv-kicker">PRACTICE</p><h2 className="text-2xl font-bold mt-2">Practice Problems</h2><p className="text-sm text-[var(--cv-muted)] mt-1">Sharpen your skills with coding challenges.</p></div><Link to="/problems" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">View All →</Link></div><div className="space-y-3 mt-7">{[["Easy","EASY","#16a34a"],["Medium","MEDIUM","#d97706"],["Hard","HARD","#dc2626"]].map(([name,difficulty,color]) => <Link to={`/problems?difficulty=${difficulty}`} key={name} className="flex items-center justify-between rounded-2xl p-4 bg-[var(--cv-surface-2)] border border-[var(--cv-border)] hover:-translate-y-1 transition"><div className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl grid place-items-center font-bold" style={{color,background:`color-mix(in srgb, ${color} 12%, var(--cv-surface))`}}>◆</span><div><b className="text-sm font-semibold">{name}</b><p className="text-sm text-[var(--cv-muted)] tabular-nums">{problemCountLabel(difficulty)}</p></div></div><span className="text-[var(--cv-muted)]">→</span></Link>)}</div></div>
     </section>
 
-    <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-24"><div className="rounded-[28px] overflow-hidden relative p-8 sm:p-12 bg-gradient-to-r from-[#064E32] via-[#0B6B3A] to-[#16A34A] text-white shadow-xl"><div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-lime-300/15 blur-3xl"/><div className="relative z-10 max-w-2xl"><p className="text-sm font-semibold tracking-[.16em] text-lime-200">LEARN. PRACTICE. BUILD.</p><h2 className="text-3xl sm:text-4xl font-bold mt-3">Your next level starts with one solved problem.</h2><p className="mt-3 text-sm sm:text-base text-white/85">Build consistent habits, create real projects and get interview-ready with KodingTree.</p><div className="mt-7"><Link to={user ? dashboard : "/register"} className="inline-flex items-center gap-2 rounded-xl bg-white text-[#064E32] px-5 py-3 font-semibold hover:-translate-y-0.5 transition">{user ? "Open Dashboard" : "Join KodingTree"} →</Link></div></div></div></section>
+    <section className="cv-defer-section max-w-[1280px] mx-auto px-5 sm:px-8 pb-24"><div className="rounded-[28px] overflow-hidden relative p-8 sm:p-12 bg-gradient-to-r from-[#064E32] via-[#0B6B3A] to-[#16A34A] text-white shadow-xl"><div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-lime-300/15 blur-3xl"/><div className="relative z-10 max-w-2xl"><p className="text-sm font-semibold tracking-[.16em] text-lime-200">LEARN. PRACTICE. BUILD.</p><h2 className="text-3xl sm:text-4xl font-bold mt-3">Your next level starts with one solved problem.</h2><p className="mt-3 text-sm sm:text-base text-white/85">Build consistent habits, create real projects and get interview-ready with KodingTree.</p><div className="mt-7"><Link to={user ? dashboard : "/register"} className="inline-flex items-center gap-2 rounded-xl bg-white text-[#064E32] px-5 py-3 font-semibold hover:-translate-y-0.5 transition">{user ? "Open Dashboard" : "Join KodingTree"} →</Link></div></div></div></section>
   </main>
 }
 

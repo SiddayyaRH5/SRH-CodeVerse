@@ -1,16 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
-import {
-  AreaChart,
-  Area,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  CartesianGrid,
-} from "recharts"
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   CalendarDays,
   CircleCheck,
@@ -23,12 +11,17 @@ import {
 } from "lucide-react"
 import { getAnalytics } from "../../api/analyticsApi"
 
-const TOOLTIP_STYLE = {
-  background: "var(--cv-surface)",
-  border: "1px solid var(--cv-border)",
-  borderRadius: 10,
-  color: "var(--cv-text)",
-  fontSize: 12,
+const ActivityAreaChart = lazy(() =>
+  import("../../components/analytics/AnalyticsCharts").then((m) => ({ default: m.ActivityAreaChart })),
+)
+const CoverageDonutChart = lazy(() =>
+  import("../../components/analytics/AnalyticsCharts").then((m) => ({ default: m.CoverageDonutChart })),
+)
+
+const FOCUS_REFRESH_COOLDOWN_MS = 30000
+
+function ChartPlaceholder() {
+  return <div className="h-full w-full rounded-xl bg-[var(--cv-surface-2)] animate-pulse" aria-hidden="true" />
 }
 
 export default function Analytics() {
@@ -36,23 +29,35 @@ export default function Analytics() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
-  const loadAnalytics = useCallback(async () => {
-    setLoading(true)
-    setError("")
+  const lastFetchRef = useRef(0)
+
+  const loadAnalytics = useCallback(async ({ silent = false } = {}) => {
+    lastFetchRef.current = Date.now()
+    if (!silent) {
+      setLoading(true)
+      setError("")
+    }
     try {
       const response = await getAnalytics()
       setAnalytics(response.data)
+      if (!silent) setError("")
     } catch (err) {
-      setError(err.response?.data?.message || "Could not load your analytics. Please try again.")
+      if (!silent) {
+        setError(err.response?.data?.message || "Could not load your analytics. Please try again.")
+      }
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [])
 
   useEffect(() => {
-    loadAnalytics()
-    window.addEventListener("focus", loadAnalytics)
-    return () => window.removeEventListener("focus", loadAnalytics)
+    loadAnalytics({ silent: false })
+    const onFocus = () => {
+      if (Date.now() - lastFetchRef.current < FOCUS_REFRESH_COOLDOWN_MS) return
+      loadAnalytics({ silent: true })
+    }
+    window.addEventListener("focus", onFocus)
+    return () => window.removeEventListener("focus", onFocus)
   }, [loadAnalytics])
 
   const last14 = useMemo(
@@ -172,30 +177,9 @@ export default function Analytics() {
             <div className="cv-ad-empty">No submissions in the last 14 days yet. Solve a problem to start your activity streak.</div>
           ) : (
             <div className="cv-ad-chart-body">
-              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                <AreaChart data={last14} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#16A34A" stopOpacity={0.36} />
-                      <stop offset="95%" stopColor="#84CC16" stopOpacity={0.03} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--cv-border)" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fill: "var(--cv-muted)", fontSize: 12 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-                  <YAxis allowDecimals={false} tick={{ fill: "var(--cv-muted)", fontSize: 12 }} tickLine={false} axisLine={false} width={36} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--cv-text)" }} />
-                  <Area
-                    type="monotone"
-                    dataKey="submissions"
-                    name="Submissions"
-                    stroke="#16A34A"
-                    strokeWidth={2.5}
-                    fill="url(#activityFill)"
-                    dot={{ r: 2.5, fill: "#84CC16", strokeWidth: 0 }}
-                    activeDot={{ r: 5, fill: "#16A34A", stroke: "#fff", strokeWidth: 1.5 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              <Suspense fallback={<ChartPlaceholder />}>
+                <ActivityAreaChart data={last14} />
+              </Suspense>
             </div>
           )}
         </section>
@@ -216,26 +200,9 @@ export default function Analytics() {
           ) : (
             <>
               <div className="cv-ad-donut-wrap">
-                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                  <PieChart>
-                    <Pie
-                      data={donutData}
-                      dataKey="value"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={58}
-                      outerRadius={80}
-                      paddingAngle={3}
-                      startAngle={90}
-                      endAngle={-270}
-                      stroke="none"
-                    >
-                      {donutData.map((item) => <Cell key={item.name} fill={item.color} />)}
-                    </Pie>
-                    <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  </PieChart>
-                </ResponsiveContainer>
+                <Suspense fallback={<ChartPlaceholder />}>
+                  <CoverageDonutChart data={donutData} />
+                </Suspense>
                 <div className="cv-ad-donut-center">
                   <strong>{solved}</strong>
                   <span>solved of {available}</span>

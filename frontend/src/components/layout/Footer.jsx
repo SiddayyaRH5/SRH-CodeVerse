@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
+import { useTheme } from "../../context/ThemeContext"
 import {
   ArrowRight,
   ArrowUp,
@@ -188,6 +189,7 @@ function FooterWaves() {
 }
 
 function Footer() {
+  const { theme } = useTheme()
   const year = new Date().getFullYear()
   const footerRef = useRef(null)
   const [visible, setVisible] = useState(false)
@@ -244,15 +246,12 @@ function Footer() {
         <section className="kt-footer-brand-col" aria-label="KodingTree">
           <Link to="/" className="kt-footer-brand-link" aria-label="KodingTree home">
             <img
-              src="/koding-tree-logo.webp"
+              src={theme === "dark" ? "/koding-tree-logo-dark.png" : "/koding-tree-logo.webp"}
               alt="Koding Tree — Software Training and Placement Institute"
-              className="kt-footer-logo kt-theme-light-only"
-              loading="lazy"
-            />
-            <img
-              src="/koding-tree-logo-dark.png"
-              alt="Koding Tree — Software Training and Placement Institute"
-              className="kt-footer-logo kt-theme-dark-only"
+              width={theme === "dark" ? 395 : 420}
+              height={theme === "dark" ? 91 : 145}
+              decoding="async"
+              className={`kt-footer-logo ${theme === "dark" ? "kt-theme-dark-only" : "kt-theme-light-only"}`}
               loading="lazy"
             />
           </Link>

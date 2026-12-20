@@ -61,6 +61,14 @@ async function renderApp(path) {
     await Promise.resolve()
   })
 
+  // Flush React.lazy dynamic imports when rendering lazy-split routes.
+  for (let i = 0; i < 6; i += 1) {
+    if (!container.querySelector('[aria-busy="true"]')) break
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 25))
+    })
+  }
+
   return container
 }
 

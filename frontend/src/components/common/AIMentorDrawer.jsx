@@ -39,10 +39,10 @@ function inferMentorAction(question) {
   return "general"
 }
 
-export default function AIMentorDrawer() {
+export default function AIMentorDrawer({ defaultOpen = false }) {
   const { user } = useAuth()
   const { context } = useMentorContext()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
   const [input, setInput] = useState("")
   const [messages, setMessages] = useState([
     { id: "welcome", role: "mentor", source: "faq", label: "Built-in answer", text: WELCOME },

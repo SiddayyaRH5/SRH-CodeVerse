@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowRight, Rocket } from "lucide-react"
+import { useTheme } from "../../context/ThemeContext"
 import "../../styles/knowledge-tree.css"
 
 function HeroWaves() {
@@ -36,6 +37,9 @@ function HeroWaves() {
  * the glowing cropped knowledge tree illustration on the right.
  */
 export default function HeroSection({ user, dashboard }) {
+  const { theme } = useTheme()
+  const isDark = theme === "dark"
+
   return (
     <section className="cv-hero kt-hero">
       <div className="kt-hero-glow kt-hero-glow--a" aria-hidden="true" />
@@ -119,14 +123,17 @@ export default function HeroSection({ user, dashboard }) {
           <div className="kt-hero-art-wrap">
             <div className="kt-hero-art-halo" aria-hidden="true" />
             <img
-              src="/assets/aistudio/kodingtree-hero-tree.webp"
+              src={
+                isDark
+                  ? "/assets/aistudio/kodingtree-hero-tree-dark.webp"
+                  : "/assets/aistudio/kodingtree-hero-tree.webp"
+              }
               alt="KodingTree glowing knowledge tree with coding symbol"
-              className="kt-hero-art-img kt-hero-crop-img kt-theme-light-only"
-            />
-            <img
-              src="/assets/aistudio/kodingtree-hero-tree-dark.webp"
-              alt="KodingTree glowing knowledge tree with coding symbol"
-              className="kt-hero-art-img kt-hero-crop-img kt-theme-dark-only"
+              width={1021}
+              height={778}
+              decoding="async"
+              fetchPriority="high"
+              className={`kt-hero-art-img kt-hero-crop-img ${isDark ? "kt-theme-dark-only" : "kt-theme-light-only"}`}
             />
           </div>
         </div>

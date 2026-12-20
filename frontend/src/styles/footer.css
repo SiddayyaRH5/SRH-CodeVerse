@@ -32,6 +32,8 @@
     radial-gradient(ellipse 40% 54% at 96% 12%, rgba(217, 249, 157, 0.35), transparent 58%),
     linear-gradient(180deg, var(--ktf-bg-top) 0%, var(--ktf-bg-mid) 36%, var(--ktf-bg-bot) 100%);
   border-top: 1px solid rgba(22, 163, 74, 0.1);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
 }
 
 :root[data-theme="dark"] .kt-footer {
@@ -73,6 +75,9 @@
   right: 1%;
   width: clamp(110px, 10vw, 155px);
   height: auto;
+}
+
+.kt-footer.is-visible .kt-footer-deco--tr {
   animation: ktFooterLeafDrift 9s ease-in-out infinite alternate;
 }
 

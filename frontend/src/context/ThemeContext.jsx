@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import { safeGetItem, safeSetItem } from "../utils/storage"
 
 const ThemeContext = createContext(null)
@@ -24,10 +24,11 @@ export function ThemeProvider({ children }) {
     safeSetItem("srh-codeverse-theme", theme)
   }, [theme])
 
-  const value = useMemo(() => ({
-    theme,
-    toggleTheme: () => setTheme((current) => current === "dark" ? "light" : "dark"),
-  }), [theme])
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"))
+  }, [])
+
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

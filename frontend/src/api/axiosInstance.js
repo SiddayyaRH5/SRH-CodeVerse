@@ -57,6 +57,8 @@ axiosInstance.interceptors.request.use((config) => {
   return config
 })
 
+const VOLATILE_GET_ENDPOINT = /\/(?:auth|my-code|payments?|orders?|enrollments?|verify|seats?|availability)(?:[/?#]|$)/i
+
 axiosInstance.get = (url, config = {}) => {
   const token = safeGetItem("srhcodeverse_token")
   syncCacheUser(token)
@@ -65,8 +67,7 @@ axiosInstance.get = (url, config = {}) => {
     config.skipCache
     || config.signal
     || config.cancelToken
-    || /\/auth(?:\/|$)/i.test(url)
-    || /\/my-code(?:[/?#]|$)/i.test(url)
+    || VOLATILE_GET_ENDPOINT.test(url)
 
   if (cacheDisabled) return originalGet(url, config)
 

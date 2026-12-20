@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { useParams } from "react-router-dom"
 import CodeEditor from "../../components/editor/CodeEditor"
-import confetti from "canvas-confetti"
 import { getProblemDetail, getHint, runCode, submitCode, getMyLastCode, getImportedProblemData } from "../../api/problemApi"
 import DifficultyBadge from "../../components/common/DifficultyBadge"
 import ProtectedContent from "../../components/common/ProtectedContent"
@@ -42,12 +41,16 @@ function getLanguageStarter(language, problem, importedStarterCodes = {}) {
 }
 
 function fireConfetti() {
-  confetti({
-    particleCount: 120,
-    spread: 80,
-    origin: { y: 0.6 },
-    colors: ["#f97316", "#ea580c", "#4ade80", "#ffffff"],
-  })
+  import("canvas-confetti")
+    .then(({ default: confetti }) => {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ["#f97316", "#ea580c", "#4ade80", "#ffffff"],
+      })
+    })
+    .catch(() => {})
 }
 
 function ProblemDetail() {

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
 import { useTheme } from "../../context/ThemeContext"
+import { prefetchRoute } from "../../routes/routeLoaders"
 import {
   Award,
   BarChart3,
@@ -233,14 +234,12 @@ function Navbar() {
       <div className="max-w-[1600px] mx-auto h-[68px] px-3 sm:px-5 flex items-center cv-navbar-row">
         <Link to="/" className="shrink-0 flex items-center" aria-label="Koding Tree home" onClick={() => setMoreOpen(false)}>
           <img
-            src="/koding-tree-logo.webp"
+            src={theme === "dark" ? "/koding-tree-logo-dark.png" : "/koding-tree-logo.webp"}
             alt="Koding Tree"
-            className="cv-navbar-logo shrink-0 object-contain kt-theme-light-only"
-          />
-          <img
-            src="/koding-tree-logo-dark.png"
-            alt="Koding Tree"
-            className="cv-navbar-logo shrink-0 object-contain kt-theme-dark-only"
+            width={theme === "dark" ? 395 : 420}
+            height={theme === "dark" ? 91 : 145}
+            decoding="async"
+            className={`cv-navbar-logo shrink-0 object-contain ${theme === "dark" ? "kt-theme-dark-only" : "kt-theme-light-only"}`}
           />
         </Link>
 
@@ -254,7 +253,15 @@ function Navbar() {
           }}
         >
           {PRIMARY_LINKS.map(({ label, to }) => (
-            <Link key={to} to={to} className={navLinkClass(to)}>{label}</Link>
+            <Link
+              key={to}
+              to={to}
+              className={navLinkClass(to)}
+              onMouseEnter={() => prefetchRoute(to)}
+              onFocus={() => prefetchRoute(to)}
+            >
+              {label}
+            </Link>
           ))}
 
           <div className="cv-nav-more-wrap" ref={moreRef}>
@@ -283,6 +290,8 @@ function Navbar() {
                   to={to}
                   className={navLinkClass(to, "cv-nav-inline-link")}
                   tabIndex={moreOpen ? 0 : -1}
+                  onMouseEnter={() => prefetchRoute(to)}
+                  onFocus={() => prefetchRoute(to)}
                   onClick={() => setMoreOpen(false)}
                 >
                   {label}

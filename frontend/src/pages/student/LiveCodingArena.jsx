@@ -3,6 +3,7 @@ import CodeEditor from "../../components/editor/CodeEditor"
 import { getProblemDetail, getProblems, runCode, submitCode } from "../../api/problemApi"
 import { getMySubmissions } from "../../api/submissionApi"
 import { useToast } from "../../context/ToastContext"
+import { useTheme } from "../../context/ThemeContext"
 
 const START_SECONDS = 45 * 60
 const LANGUAGES = [
@@ -116,19 +117,9 @@ function detectDark() {
 }
 
 function useIsDark() {
-  const [isDark, setIsDark] = useState(() => (typeof document === "undefined" ? true : detectDark()))
-  useEffect(() => {
-    const update = () => setIsDark(detectDark())
-    const obs = new MutationObserver(update)
-    const opts = { attributes: true }
-    obs.observe(document.documentElement, opts)
-    obs.observe(document.body, opts)
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)")
-    mq?.addEventListener?.("change", update)
-    update()
-    return () => { obs.disconnect(); mq?.removeEventListener?.("change", update) }
-  }, [])
-  return isDark
+  const themeCtx = useTheme()
+  if (themeCtx?.theme) return themeCtx.theme === "dark"
+  return typeof document === "undefined" ? true : detectDark()
 }
 
 const Icon = ({ d, className = "w-4 h-4" }) => (

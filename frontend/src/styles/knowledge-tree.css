@@ -66,41 +66,41 @@
   border-bottom-color: #1D4932;
 }
 
-/* Soft ambient atmospheric glows */
+/* Soft ambient atmospheric glows (radial gradients avoid costly blur filter passes) */
 .kt-hero-glow {
   position: absolute;
   z-index: 0;
   border-radius: 999px;
-  filter: blur(92px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .kt-hero-glow--a {
-  width: clamp(320px, 42vw, 620px);
+  width: clamp(460px, 54vw, 760px);
   aspect-ratio: 1;
-  right: 5%;
-  top: -8%;
-  background: rgba(187, 247, 208, 0.65);
-  opacity: 0.78;
+  right: 0;
+  top: -14%;
+  background: radial-gradient(circle, rgba(187, 247, 208, 0.52) 0%, rgba(187, 247, 208, 0.18) 42%, transparent 70%);
+  opacity: 0.9;
   animation: ktGlowDrift 18s ease-in-out infinite alternate;
 }
 
 .kt-hero-glow--b {
-  width: clamp(220px, 28vw, 420px);
+  width: clamp(320px, 38vw, 560px);
   aspect-ratio: 1;
-  left: -8%;
-  bottom: -12%;
-  background: rgba(209, 250, 229, 0.72);
-  opacity: 0.56;
+  left: -10%;
+  bottom: -18%;
+  background: radial-gradient(circle, rgba(209, 250, 229, 0.55) 0%, rgba(209, 250, 229, 0.18) 42%, transparent 70%);
+  opacity: 0.72;
   animation: ktGlowDrift 22s ease-in-out infinite alternate-reverse;
 }
 
 :root[data-theme="dark"] .kt-hero-glow--a {
-  background: rgba(22, 163, 74, 0.3);
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.24) 0%, rgba(22, 163, 74, 0.08) 45%, transparent 72%);
 }
 
 :root[data-theme="dark"] .kt-hero-glow--b {
-  background: rgba(4, 120, 87, 0.26);
+  background: radial-gradient(circle, rgba(4, 120, 87, 0.22) 0%, rgba(4, 120, 87, 0.07) 45%, transparent 72%);
 }
 
 @keyframes ktGlowDrift {

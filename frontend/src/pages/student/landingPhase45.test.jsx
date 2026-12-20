@@ -56,9 +56,9 @@ describe("Mobile homepage Popular Courses", () => {
     expect(viewAll?.getAttribute("href")).toBe("/courses")
   })
 
-  it("renders six compact course cards with grouped content and aligned actions", () => {
+  it("renders eight compact course cards with grouped content and aligned actions", () => {
     const cards = container.querySelectorAll(".cv-home-course-card")
-    expect(cards.length).toBe(6)
+    expect(cards.length).toBe(8)
     for (const card of cards) {
       expect(card.className).toContain("flex")
       expect(card.className).toContain("flex-col")

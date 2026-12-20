@@ -76,39 +76,31 @@ function Problems() {
   }, [difficultyFromUrl])
 
   useEffect(() => {
-    // Debounced search for suggestions
-    const timeoutId = setTimeout(async () => {
-      if (searchQuery.trim().length < 2) {
-        setSearchSuggestions([])
-        setIsSearching(false)
-        return
-      }
-      setIsSearching(true)
-      try {
-        const res = await getProblems()
-        const data = res.data
-        const problems = Array.isArray(data) ? data : []
-        const query = searchQuery.trim().toLowerCase()
-        const suggestions = problems
-          .filter(
-            (p) =>
-              String(p.title || "").toLowerCase().includes(query) ||
-              String(p.topic || "").toLowerCase().includes(query) ||
-              String(p.problemNumber).includes(searchQuery)
-          )
-          .slice(0, 5)
-          .map((p) => ({
-            label: p.title || `Problem #${p.problemNumber}`,
-            value: p.id,
-            difficulty: p.difficulty,
-          }))
-        setSearchSuggestions(suggestions)
-      } catch (err) {
-        setSearchSuggestions([])
-      } finally {
-        setIsSearching(false)
-      }
-    }, 300)
+    const trimmed = searchQuery.trim().toLowerCase()
+    if (trimmed.length < 2) {
+      setSearchSuggestions([])
+      setIsSearching(false)
+      return undefined
+    }
+
+    setIsSearching(true)
+    const timeoutId = setTimeout(() => {
+      const suggestions = problems
+        .filter(
+          (p) =>
+            String(p.title || "").toLowerCase().includes(trimmed) ||
+            String(p.topic || "").toLowerCase().includes(trimmed) ||
+            String(p.problemNumber ?? p.id ?? "").includes(trimmed)
+        )
+        .slice(0, 5)
+        .map((p) => ({
+          label: p.title || `Problem #${p.problemNumber ?? p.id}`,
+          value: p.id,
+          difficulty: p.difficulty,
+        }))
+      setSearchSuggestions(suggestions)
+      setIsSearching(false)
+    }, 180)
     return () => clearTimeout(timeoutId)
   }, [searchQuery, problems])
 
