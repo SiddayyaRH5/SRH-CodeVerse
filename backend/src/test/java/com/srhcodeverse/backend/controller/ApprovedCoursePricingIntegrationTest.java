@@ -5,10 +5,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.srhcodeverse.backend.entity.Course;
 import com.srhcodeverse.backend.entity.Role;
 import com.srhcodeverse.backend.entity.User;
+import com.srhcodeverse.backend.repository.CourseModuleRepository;
 import com.srhcodeverse.backend.repository.CourseRepository;
 import com.srhcodeverse.backend.repository.RoleRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
 import com.srhcodeverse.backend.security.JwtUtil;
+import com.srhcodeverse.backend.service.CourseTestingCatalogSyncRunner;
 import com.srhcodeverse.backend.service.RazorpayGateway;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +65,8 @@ class ApprovedCoursePricingIntegrationTest {
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
     @Autowired private CourseRepository courseRepository;
+    @Autowired private CourseModuleRepository courseModuleRepository;
+    @Autowired private CourseTestingCatalogSyncRunner testingCatalogSyncRunner;
     @Autowired private RoleRepository roleRepository;
     @Autowired private UserRepository userRepository;
     @Autowired private JwtUtil jwtUtil;
@@ -167,6 +171,8 @@ class ApprovedCoursePricingIntegrationTest {
             JsonNode detail = objectMapper.readTree(body);
 
             assertEquals(entry.getValue(), detail.get("lessons").size(), slug + " lesson count");
+            Course persisted = courseRepository.findBySlug(slug).orElseThrow();
+            assertEquals(7, courseModuleRepository.countByCourse(persisted), slug + " module count");
             assertEquals(3, detail.get("projects").size(), slug + " projects");
             assertEquals(4, detail.get("resources").size(), slug + " resources");
             assertTrue(detail.get("thumbnail").asText().endsWith(slug + ".svg"));
@@ -187,5 +193,8 @@ class ApprovedCoursePricingIntegrationTest {
                             .content("{\"lessonId\":" + lessonId + ",\"completed\":true}"))
                     .andExpect(status().isOk());
         }
+
+        // Repeat sync must be a strict no-op with zero duplicate records.
+        assertEquals(0, testingCatalogSyncRunner.syncMissingTestingCourses());
     }
 }
