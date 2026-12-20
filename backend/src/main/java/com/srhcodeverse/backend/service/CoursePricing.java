@@ -31,7 +31,9 @@ public class CoursePricing {
             Map.entry("react-frontend", "/course-thumbnails/react-js.svg"),
             Map.entry("spring-boot-backend", "/course-thumbnails/spring-boot.svg"),
             Map.entry("fullstack-projects", "/course-thumbnails/full-stack-web-development.svg"),
-            Map.entry("job-preparation", "/course-thumbnails/git-github.svg"));
+            Map.entry("job-preparation", "/course-thumbnails/git-github.svg"),
+            Map.entry("manual-testing-with-ai", "/course-thumbnails/manual-testing-with-ai.svg"),
+            Map.entry("selenium-automation-testing", "/course-thumbnails/selenium-automation-testing.svg"));
 
     private static final String DEFAULT_THUMBNAIL = "/course-thumbnails/html-css.svg";
 

@@ -58,7 +58,7 @@ class ApprovedCoursePricingIntegrationTest {
             "sql-mastery", "react-frontend", "job-preparation",
             "java-programming", "python-programming", "javascript", "html-css", "react-js",
             "sql-mysql", "spring-boot", "data-structures-algorithms", "git-github",
-            "full-stack-web-development");
+            "full-stack-web-development", "manual-testing-with-ai", "selenium-automation-testing");
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
@@ -145,5 +145,47 @@ class ApprovedCoursePricingIntegrationTest {
         assertEquals(29900, order.get("amountPaise").asInt());
         assertEquals("INR", order.get("currency").asText());
         assertEquals("rzp_test_local", order.get("keyId").asText());
+    }
+
+    @Test
+    void testingCoursesSeedWithCompleteCurriculumAndSupportEnrollment() throws Exception {
+        String token = studentToken();
+        Map<String, Integer> expectedLessons = Map.of(
+                "manual-testing-with-ai", 37,
+                "selenium-automation-testing", 47);
+
+        for (Map.Entry<String, Integer> entry : expectedLessons.entrySet()) {
+            String slug = entry.getKey();
+            assertEquals(1, courseRepository.findAll().stream()
+                    .filter(c -> slug.equals(c.getSlug())).count(), "Duplicate slug: " + slug);
+
+            mockMvc.perform(post("/api/courses/" + slug + "/enroll").header("Authorization", token))
+                    .andExpect(status().isOk());
+
+            String body = mockMvc.perform(get("/api/courses/" + slug).header("Authorization", token))
+                    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            JsonNode detail = objectMapper.readTree(body);
+
+            assertEquals(entry.getValue(), detail.get("lessons").size(), slug + " lesson count");
+            assertEquals(3, detail.get("projects").size(), slug + " projects");
+            assertEquals(4, detail.get("resources").size(), slug + " resources");
+            assertTrue(detail.get("thumbnail").asText().endsWith(slug + ".svg"));
+            assertFalse(detail.get("lessons").get(0).get("lessonContent").asText().isBlank());
+            assertFalse(detail.get("lessons").get(0).get("codeExample").asText().isBlank());
+            assertFalse(detail.get("lessons").get(0).get("exercise").asText().isBlank());
+            assertFalse(detail.get("lessons").get(0).get("quiz").asText().isBlank());
+
+            String problemsBody = mockMvc.perform(get("/api/courses/" + slug + "/problems")
+                            .header("Authorization", token))
+                    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertEquals(14, objectMapper.readTree(problemsBody).size(), slug + " problems");
+
+            long lessonId = detail.get("lessons").get(0).get("id").asLong();
+            mockMvc.perform(post("/api/courses/" + slug + "/progress")
+                            .header("Authorization", token)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"lessonId\":" + lessonId + ",\"completed\":true}"))
+                    .andExpect(status().isOk());
+        }
     }
 }

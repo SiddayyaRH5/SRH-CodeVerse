@@ -56,9 +56,23 @@ describe("Mobile homepage Popular Courses", () => {
     expect(viewAll?.getAttribute("href")).toBe("/courses")
   })
 
-  it("renders eight compact course cards with grouped content and aligned actions", () => {
-    const cards = container.querySelectorAll(".cv-home-course-card")
+  it("renders eight compact course cards in exact order with grouped content and aligned actions", () => {
+    const cards = [...container.querySelectorAll(".cv-home-course-card")]
     expect(cards.length).toBe(8)
+    expect(cards.map((c) => c.querySelector("h3").textContent)).toEqual([
+      "Java",
+      "Python",
+      "JavaScript",
+      "React",
+      "Manual Testing with AI",
+      "Selenium Automation Testing",
+      "Spring Boot",
+      "Web Development",
+    ])
+    expect(cards[4].getAttribute("href")).toBe("/courses/manual-testing-with-ai")
+    expect(cards[4].textContent).toContain("Testing track")
+    expect(cards[5].getAttribute("href")).toBe("/courses/selenium-automation-testing")
+    expect(cards[5].textContent).toContain("Automation track")
     for (const card of cards) {
       expect(card.className).toContain("flex")
       expect(card.className).toContain("flex-col")

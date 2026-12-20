@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Selenium Automation Testing course thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052e16"/><stop offset="1" stop-color="#0f2f24"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#84cc16"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4ade80" stop-opacity=".32"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1005" cy="355" r="360" fill="url(#glow)"/>
+  <path d="M0 610 Q320 540 640 640 T1280 600 V720 H0 Z" fill="#ffffff" opacity=".04"/>
+  <rect x="72" y="66" width="10" height="48" rx="5" fill="url(#accent)"/>
+  <text x="102" y="102" fill="#86efac" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="4">KODING TREE</text>
+  <text x="70" y="280" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800">Selenium</text>
+  <text x="70" y="358" fill="#86efac" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800">Automation Testing</text>
+  <text x="74" y="422" fill="#bbf7d0" font-family="Arial, Helvetica, sans-serif" font-size="28">Java · WebDriver · TestNG · POM Frameworks</text>
+  <text x="74" y="644" fill="#6ee7b7" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">LEARN - PRACTICE - BUILD - GROW</text>
+  <g transform="translate(845 190)">
+    <rect x="0" y="28" width="320" height="230" rx="22" fill="#064e32" fill-opacity=".68" stroke="url(#accent)" stroke-width="6"/>
+    <line x1="0" y1="80" x2="320" y2="80" stroke="url(#accent)" stroke-width="4"/>
+    <circle cx="34" cy="54" r="8" fill="#4ade80"/>
+    <circle cx="62" cy="54" r="8" fill="#a3e635"/>
+    <circle cx="90" cy="54" r="8" fill="#bbf7d0"/>
+    <text x="34" y="152" fill="#a3e635" font-family="monospace" font-size="36" font-weight="700">Se</text>
+    <rect x="108" y="128" width="172" height="14" rx="7" fill="#d1fae5" opacity=".82"/>
+    <rect x="108" y="158" width="126" height="14" rx="7" fill="#86efac" opacity=".6"/>
+    <path d="M40 214 l16 16 l30 -32" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="108" y="206" width="144" height="14" rx="7" fill="#bbf7d0" opacity=".72"/>
+    <circle cx="288" cy="248" r="38" fill="#15803d" stroke="#bef264" stroke-width="5"/>
+    <path d="M276 232 l28 16 l-28 16 z" fill="#ecfccb"/>
+  </g>
+</svg>

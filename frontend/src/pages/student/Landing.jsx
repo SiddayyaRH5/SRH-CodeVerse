@@ -13,11 +13,9 @@ import {
   TrendingUp,
 } from "lucide-react"
 
-const POPULAR_IMPORTED_SLUGS = [
+const EXTRA_IMPORTED_SLUGS = [
   "java-full-stack-development-with-gen-ai",
   "python-full-stack-development-with-gen-ai",
-  "manual-testing-with-ai",
-  "selenium-automation-testing",
   "playwright-with-ai",
   "advanced-selenium-rest-assured-with-devops-tools",
 ]
@@ -36,8 +34,8 @@ const EXISTING_POPULAR_COURSES = [
   { slug: "python-programming", icon: "PY", title: "Python", description: "From basics to real-world applications", lessonsLabel: "Python track", accent: "#0B6B3A" },
   { slug: "javascript", icon: "JS", title: "JavaScript", description: "Modern JavaScript for web development", lessonsLabel: "JavaScript track", accent: "#16A34A" },
   { slug: "react-js", icon: "RE", title: "React", description: "Frontend development with real projects", lessonsLabel: "React track", accent: "#15803D" },
-  { slug: "manual-testing-with-ai", icon: "MT", title: "Manual Testing with AI", description: "AI-powered manual testing and QA workflows", lessonsLabel: "Testing track", accent: "#16A34A" },
-  { slug: "selenium-automation-testing", icon: "SA", title: "Selenium Automation Testing", description: "Web automation with Selenium, Java & TestNG", lessonsLabel: "Automation track", accent: "#15803D" },
+  { slug: "manual-testing-with-ai", icon: "MT", title: "Manual Testing with AI", description: "Master software testing fundamentals and use AI tools to improve test planning, test cases, and defect reporting.", lessonsLabel: "Testing track", accent: "#16A34A" },
+  { slug: "selenium-automation-testing", icon: "SA", title: "Selenium Automation Testing", description: "Learn browser automation with Selenium, Java, TestNG, and real-world automation frameworks.", lessonsLabel: "Automation track", accent: "#15803D" },
   { slug: "spring-boot", icon: "SB", title: "Spring Boot", description: "Build powerful backend applications", lessonsLabel: "Backend track", accent: "#22C55E" },
   { slug: "html-css", icon: "WD", title: "Web Development", description: "HTML, CSS, Tailwind CSS and more", lessonsLabel: "Web track", accent: "#65A30D" },
 ]
@@ -52,7 +50,14 @@ function buildPopularCourses(catalog) {
   const items = []
   const seen = new Set()
 
-  for (const slug of POPULAR_IMPORTED_SLUGS) {
+  // Always preserve the exact 8-course Popular Courses order first.
+  for (const course of EXISTING_POPULAR_COURSES) {
+    if (seen.has(course.slug) || !bySlug.has(course.slug)) continue
+    seen.add(course.slug)
+    items.push({ ...course })
+  }
+
+  for (const slug of EXTRA_IMPORTED_SLUGS) {
     const course = bySlug.get(slug)
     if (!course || seen.has(slug)) continue
     const style = IMPORTED_CARD_STYLES[slug] || { icon: "KT", accent: "#22c55e" }
@@ -65,12 +70,6 @@ function buildPopularCourses(catalog) {
       lessonsLabel: course.lessonCount ? `${course.lessonCount} lessons` : "Course track",
       accent: style.accent,
     })
-  }
-
-  for (const course of EXISTING_POPULAR_COURSES) {
-    if (seen.has(course.slug) || !bySlug.has(course.slug)) continue
-    seen.add(course.slug)
-    items.push({ ...course })
   }
 
   return items.length > 0 ? items : fallback

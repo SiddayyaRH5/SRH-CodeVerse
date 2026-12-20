@@ -107,6 +107,15 @@ public class CourseContentSyncRunner implements CommandLineRunner {
                     item.setLessonOrder(l.path("lessonOrder").asInt());
                     item.setTitle(text(l, "title"));
                     item.setDescription(text(l, "description"));
+                    setIfPresent(l, "lessonContent", item::setLessonContent);
+                    setIfPresent(l, "videoUrl", item::setVideoUrl);
+                    setIfPresent(l, "codeExample", item::setCodeExample);
+                    setIfPresent(l, "exercise", item::setExercise);
+                    setIfPresent(l, "quiz", item::setQuiz);
+                    setIfPresent(l, "learningObjectives", item::setLearningObjectives);
+                    setIfPresent(l, "commonMistakes", item::setCommonMistakes);
+                    setIfPresent(l, "expectedOutput", item::setExpectedOutput);
+                    setIfPresent(l, "resources", item::setResources);
                     item.setEstimatedMinutes(l.path("estimatedMinutes").asInt());
 
                     if (added) counts[1]++;
@@ -211,6 +220,16 @@ public class CourseContentSyncRunner implements CommandLineRunner {
 
     private String text(JsonNode n, String field) {
         return n.path(field).asText("");
+    }
+
+    private void setIfPresent(JsonNode n, String field, java.util.function.Consumer<String> setter) {
+        JsonNode value = n.path(field);
+        if (!value.isMissingNode() && !value.isNull()) {
+            String text = value.asText();
+            if (text != null && !text.isBlank()) {
+                setter.accept(text);
+            }
+        }
     }
 
     private String join(JsonNode n) {

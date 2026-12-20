@@ -287,6 +287,15 @@ public class CourseContentService {
                                 .moduleName(l.path("moduleName").asText()).moduleOrder(l.path("moduleOrder").asInt())
                                 .lessonOrder(l.path("lessonOrder").asInt()).title(l.path("title").asText())
                                 .description(l.path("description").asText())
+                                .lessonContent(optionalText(l, "lessonContent"))
+                                .videoUrl(optionalText(l, "videoUrl"))
+                                .codeExample(optionalText(l, "codeExample"))
+                                .exercise(optionalText(l, "exercise"))
+                                .quiz(optionalText(l, "quiz"))
+                                .learningObjectives(optionalText(l, "learningObjectives"))
+                                .commonMistakes(optionalText(l, "commonMistakes"))
+                                .expectedOutput(optionalText(l, "expectedOutput"))
+                                .resources(optionalText(l, "resources"))
                                 .estimatedMinutes(l.path("estimatedMinutes").asInt()).build());
                 }
                 if (problemRepository.findByCourseOrderByIdAsc(c).isEmpty()) {
@@ -333,6 +342,14 @@ public class CourseContentService {
         if (node != null && node.isArray())
             node.forEach(v -> values.add(v.asText()));
         return String.join("\n", values);
+    }
+
+    private String optionalText(JsonNode node, String field) {
+        JsonNode value = node.path(field);
+        if (value.isMissingNode() || value.isNull())
+            return null;
+        String text = value.asText();
+        return text == null || text.isBlank() ? null : text;
     }
 
 }

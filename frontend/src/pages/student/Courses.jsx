@@ -5,6 +5,7 @@ import { getCourses } from "../../api/courseApi"
 import {
   Atom,
   BookOpen,
+  Bot,
   Braces,
   Code2,
   Coffee,
@@ -12,6 +13,7 @@ import {
   FileCode2,
   Leaf,
   Palette,
+  ShieldCheck,
   Star,
 } from "lucide-react"
 
@@ -26,6 +28,11 @@ const SORTS = [
 ]
 
 const COURSE_ICONS = {
+  selenium: Bot,
+  automation: Bot,
+  testing: ShieldCheck,
+  manual: ShieldCheck,
+  qa: ShieldCheck,
   java: Coffee,
   python: Code2,
   javascript: Braces,

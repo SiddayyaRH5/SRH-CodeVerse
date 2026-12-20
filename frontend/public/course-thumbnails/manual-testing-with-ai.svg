@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Manual Testing with AI course thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052e16"/><stop offset="1" stop-color="#0b3d28"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#a3e635"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22c55e" stop-opacity=".35"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1010" cy="360" r="360" fill="url(#glow)"/>
+  <path d="M0 610 Q320 540 640 640 T1280 600 V720 H0 Z" fill="#ffffff" opacity=".04"/>
+  <rect x="72" y="66" width="10" height="48" rx="5" fill="url(#accent)"/>
+  <text x="102" y="102" fill="#86efac" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="4">KODING TREE</text>
+  <text x="70" y="280" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800">Manual Testing</text>
+  <text x="70" y="358" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800">with AI</text>
+  <text x="74" y="422" fill="#bbf7d0" font-family="Arial, Helvetica, sans-serif" font-size="28">Test Planning · Defect Management · AI QA</text>
+  <text x="74" y="644" fill="#6ee7b7" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">LEARN - PRACTICE - BUILD - GROW</text>
+  <g transform="translate(860 190)">
+    <rect x="20" y="20" width="240" height="300" rx="28" fill="#064e32" fill-opacity=".65" stroke="url(#accent)" stroke-width="6"/>
+    <rect x="85" y="0" width="110" height="42" rx="14" fill="url(#accent)"/>
+    <path d="M72 126 l18 18 l34 -36" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="148" y="118" width="76" height="14" rx="7" fill="#d1fae5" opacity=".85"/>
+    <path d="M72 198 l18 18 l34 -36" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="148" y="190" width="76" height="14" rx="7" fill="#d1fae5" opacity=".7"/>
+    <path d="M72 268 l18 18 l34 -36" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="148" y="260" width="58" height="14" rx="7" fill="#d1fae5" opacity=".55"/>
+    <path d="M250 30 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 l26 -10 z" fill="#bef264"/>
+  </g>
+</svg>

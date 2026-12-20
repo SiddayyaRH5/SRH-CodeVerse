@@ -105,12 +105,22 @@ describe("Imported training programs integration", () => {
     expect(cards.length).toBe(12)
 
     const hrefs = cards.map((card) => card.getAttribute("href"))
-    IMPORTED.forEach((course, index) => {
-      expect(cards[index].querySelector("h3").textContent).toBe(course.title)
-      expect(hrefs[index]).toBe(`/courses/${course.slug}`)
+    const expectedCoreOrder = [
+      ["java-programming", "Java"],
+      ["python-programming", "Python"],
+      ["javascript", "JavaScript"],
+      ["react-js", "React"],
+      ["manual-testing-with-ai", "Manual Testing with AI"],
+      ["selenium-automation-testing", "Selenium Automation Testing"],
+      ["spring-boot", "Spring Boot"],
+      ["html-css", "Web Development"],
+    ]
+    expectedCoreOrder.forEach(([slug, title], index) => {
+      expect(cards[index].querySelector("h3").textContent).toBe(title)
+      expect(hrefs[index]).toBe(`/courses/${slug}`)
     })
-    for (const title of ["Java", "Python", "JavaScript", "React", "Spring Boot", "Web Development"]) {
-      expect(cards.some((card) => card.querySelector("h3").textContent === title)).toBe(true)
+    for (const course of IMPORTED) {
+      expect(hrefs).toContain(`/courses/${course.slug}`)
     }
     expect(new Set(hrefs).size).toBe(hrefs.length)
     for (const card of cards) {
