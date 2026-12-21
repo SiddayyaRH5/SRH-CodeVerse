@@ -158,7 +158,7 @@ describe("Compact navigation and inline More expansion", () => {
     expect(c.querySelector('[aria-label="Notifications"]')).toBeTruthy()
     expect(c.querySelector(".cv-profile-trigger")).toBeTruthy()
     act(() => c.querySelector(".cv-profile-trigger").click())
-    expect(c.textContent).toContain("Workspaces")
+    expect(c.textContent).not.toContain("Workspaces")
   })
 
   it("shows the complete profile name without truncation and compact menu items", async () => {
@@ -173,7 +173,7 @@ describe("Compact navigation and inline More expansion", () => {
     expect(items.map((item) => item.textContent.trim())).toEqual([
       "Dashboard", "Career Dashboard", "Saved Jobs", "My Resumes", "Career Profile",
       "Profile", "My Submissions", "Notifications",
-      "Workspaces", "Developer Analytics", "Settings", "Logout",
+      "Developer Analytics", "Settings", "Logout",
     ])
     for (const item of items) expect(item.querySelector("svg")).toBeTruthy()
   })
@@ -212,7 +212,7 @@ describe("Compact navigation and inline More expansion", () => {
     expect(labels).toContain("Interview Arena")
     expect(labels).toContain("Leaderboard")
     expect(labels).toContain("My Submissions")
-    expect(labels).toContain("Workspaces")
+    expect(labels).not.toContain("Workspaces")
     const headings = [...menu.querySelectorAll(".cv-mobile-nav-heading")].map((h) => h.textContent.trim())
     expect(headings).toEqual(["Explore", "More"])
     expect(document.body.style.overflow).toBe("hidden")
