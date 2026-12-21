@@ -115,7 +115,7 @@ function Footer() {
   ]
   const socialLinks = [
     { label: "Instagram", href: "https://www.instagram.com/koding_tree/", Icon: InstagramIcon },
-    { label: "Facebook", href: "https://www.facebook.com/people/Koding-Tree/", Icon: FacebookIcon },
+    { label: "Facebook", href: "https://www.facebook.com/people/Koding-Tree/pfbid02TBun9Sn7hkXVHgKAL9b615znmqTUZdaS4ZBCDaSDrvBepJFriBiJC9tnjrMEsb2el/", Icon: FacebookIcon },
     { label: "YouTube", href: "https://www.youtube.com/watch?v=J5JfmpFn6zA", Icon: YouTubeIcon },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/kodingtree/", Icon: LinkedInIcon },
   ]
