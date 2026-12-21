@@ -206,7 +206,6 @@ function Navbar() {
             ["/profile", "Profile", UserRound],
             ["/my-submissions", "My Submissions", ClipboardList],
             ["/notifications", "Notifications", Bell],
-            ["/workspace/select", "Workspaces", BookOpen],
             ["/analytics", "Developer Analytics", BarChart3],
             ["/settings", "Settings", Settings],
           ].map(([to, label, Icon]) => (
@@ -350,7 +349,6 @@ function Navbar() {
               <Link to={user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard"} className="cv-secondary-btn flex-1 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>
                 Dashboard
               </Link>
-              <Link to="/workspace/select" className="cv-secondary-btn !py-2" tabIndex={mobileNavOpen ? 0 : -1}>Workspaces</Link>
               <button onClick={handleLogout} className="cv-secondary-btn !text-red-500 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>Logout</button>
             </>
           ) : (
