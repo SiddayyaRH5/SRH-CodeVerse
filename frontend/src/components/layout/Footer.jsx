@@ -41,10 +41,26 @@ const supportLinks = [
 
 const newsletterPerks = ["Learning tips", "New courses", "Platform updates"]
 
-function GitHubIcon() {
+function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+      <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" />
+    </svg>
+  )
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.72V4.14A22.5 22.5 0 0 0 14.3 4c-2.5 0-4.2 1.52-4.2 4.32v2.28H7.3v3.2h2.8V22h3.4Z" />
+    </svg>
+  )
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
     </svg>
   )
 }
@@ -52,33 +68,16 @@ function GitHubIcon() {
 function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
-      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.36-1.79-4.92-4.18-4.92-1.93 0-2.79 1.06-3.27 1.8V8.5H9.62c.04.9 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52v5.86h3.37l.18-6.48Z" />
-    </svg>
-  )
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-      <path d="M9.5 9.2c.2-.3.5-.3.7-.2l1 .9c.2.2.2.5.1.7l-.4.6c.4.8 1.1 1.5 1.9 1.9l.6-.4c.2-.1.5-.1.7.1l.9 1c.1.2.1.5-.2.7-.6.5-1.4.7-2.2.4-2.1-.8-3.8-2.5-4.6-4.6-.3-.8-.1-1.6.5-2.1Z" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-function TelegramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
-      <path d="M21.8 4.4 18.6 19.6c-.24 1.07-.88 1.33-1.78.83l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.99.48l.35-5 9.1-8.22c.4-.35-.09-.55-.62-.2L6.15 13.23 1.3 11.71c-1.05-.33-1.07-1.05.22-1.56L20.47 2.86c.88-.32 1.64.21 1.33 1.54Z" />
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125ZM3.56 20.452h3.556V9H3.56v11.452Z" />
     </svg>
   )
 }
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/SiddayyaRH5", Icon: GitHubIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/siddayyahiremath/", Icon: LinkedInIcon },
-  { label: "WhatsApp", href: "https://wa.me/918088285205", Icon: WhatsAppIcon },
-  { label: "Telegram", href: "https://t.me/siddusrh", Icon: TelegramIcon },
+  { label: "Instagram", href: "https://www.instagram.com/koding_tree/", Icon: InstagramIcon },
+  { label: "Facebook", href: "https://www.facebook.com/people/Koding-Tree/pfbid02TBun9Sn7hkXVHgKAL9b615znmqTUZdaS4ZBCDaSDrvBepJFriBiJC9tnjrMEsb2el/", Icon: FacebookIcon },
+  { label: "YouTube", href: "https://www.youtube.com/watch?v=J5JfmpFn6zA", Icon: YouTubeIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/kodingtree/", Icon: LinkedInIcon },
 ]
 
 function LeafSprigTopLeft() {
