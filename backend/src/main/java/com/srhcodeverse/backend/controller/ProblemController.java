@@ -49,7 +49,7 @@ public class ProblemController {
 
     // ---------- TRAINER endpoints ----------
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @PostMapping("/trainer/problems")
     public ResponseEntity<ProblemResponse> createProblem(
             @Valid @RequestBody ProblemRequest request) {
@@ -61,42 +61,42 @@ public class ProblemController {
         );
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @GetMapping("/trainer/problems")
     public ResponseEntity<List<ProblemResponse>> getAllProblemsForTrainer() {
 
         return ResponseEntity.ok(
-                problemService.getAllProblemsForTrainer()
+                problemService.getAllProblemsForTrainer(getCurrentUsername())
         );
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @GetMapping("/trainer/problems/{id}")
     public ResponseEntity<ProblemResponse> getProblemForTrainer(
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                problemService.getProblemForTrainer(id)
+                problemService.getProblemForTrainer(id, getCurrentUsername())
         );
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @PutMapping("/trainer/problems/{id}")
     public ResponseEntity<ProblemResponse> updateProblem(
             @PathVariable Long id,
             @Valid @RequestBody ProblemRequest request) {
 
         return ResponseEntity.ok(
-                problemService.updateProblem(id, request)
+                problemService.updateProblem(id, request, getCurrentUsername())
         );
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @DeleteMapping("/trainer/problems/{id}")
     public ResponseEntity<Void> deleteProblem(
             @PathVariable Long id) {
 
-        problemService.deleteProblem(id);
+        problemService.deleteProblem(id, getCurrentUsername());
 
         return ResponseEntity.noContent().build();
     }

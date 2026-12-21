@@ -7,11 +7,13 @@ import com.srhcodeverse.backend.entity.TestCase;
 import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.ProblemRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.srhcodeverse.backend.repository.SubmissionRepository;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -120,16 +122,20 @@ public class ProblemService {
 
     // ---------- READ (trainer - full detail) ----------
     @Transactional(readOnly = true)
-    public ProblemResponse getProblemForTrainer(Long id) {
-        Problem problem = problemRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+    public ProblemResponse getProblemForTrainer(Long id, String actorUsername) {
+        Problem problem = requireOwnedOrAdmin(id, actorUsername);
         return toProblemResponse(problem);
     }
 
     // ---------- READ (trainer - list) ----------
     @Transactional(readOnly = true)
-    public List<ProblemResponse> getAllProblemsForTrainer() {
-        return problemRepository.findAll().stream()
+    public List<ProblemResponse> getAllProblemsForTrainer(String actorUsername) {
+        User actor = userRepository.findByUsername(actorUsername)
+                .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
+        List<Problem> problems = TrainerPermissionService.isAdminRole(actor)
+                ? problemRepository.findAll()
+                : problemRepository.findByCreatedBy(actor);
+        return problems.stream()
                 .map(this::toProblemResponse)
                 .collect(Collectors.toList());
     }
@@ -159,9 +165,8 @@ public class ProblemService {
 
     // ---------- UPDATE ----------
     @Transactional
-    public ProblemResponse updateProblem(Long id, ProblemRequest request) {
-        Problem problem = problemRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+    public ProblemResponse updateProblem(Long id, ProblemRequest request, String actorUsername) {
+        Problem problem = requireOwnedOrAdmin(id, actorUsername);
 
         problem.setTitle(request.getTitle());
         problem.setDescription(request.getDescription());
@@ -195,11 +200,21 @@ public class ProblemService {
 
     // ---------- DELETE ----------
     @Transactional
-    public void deleteProblem(Long id) {
-        if (!problemRepository.existsById(id)) {
-            throw new IllegalArgumentException("Problem not found");
+    public void deleteProblem(Long id, String actorUsername) {
+        Problem problem = requireOwnedOrAdmin(id, actorUsername);
+        problemRepository.delete(problem);
+    }
+
+    private Problem requireOwnedOrAdmin(Long id, String actorUsername) {
+        User actor = userRepository.findByUsername(actorUsername)
+                .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
+        Problem problem = problemRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+        if (!TrainerPermissionService.isAdminRole(actor)
+                && (problem.getCreatedBy() == null || !Objects.equals(problem.getCreatedBy().getId(), actor.getId()))) {
+            throw new AccessDeniedException("You do not have permission to access this problem");
         }
-        problemRepository.deleteById(id);
+        return problem;
     }
 
     // ---------- Mapping helper ----------

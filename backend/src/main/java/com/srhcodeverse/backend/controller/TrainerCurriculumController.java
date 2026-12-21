@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/trainer/courses/{slug}/curriculum")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
 public class TrainerCurriculumController {
 
     private final CurriculumService service;
@@ -75,6 +75,20 @@ public class TrainerCurriculumController {
                                              Authentication authentication) {
         service.deleteLesson(slug, lessonId, authentication.getName());
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/lessons/{lessonId}/video")
+    public CurriculumResponse.LessonView updateLessonVideo(@PathVariable String slug,
+                                                           @PathVariable Long lessonId,
+                                                           @RequestBody java.util.Map<String, Object> body,
+                                                           Authentication authentication) {
+        String videoUrl = body == null || body.get("videoUrl") == null ? null : String.valueOf(body.get("videoUrl"));
+        String thumbnailUrl = body == null || body.get("videoThumbnailUrl") == null ? null : String.valueOf(body.get("videoThumbnailUrl"));
+        Integer durationSeconds = null;
+        if (body != null && body.get("videoDurationSeconds") != null && !String.valueOf(body.get("videoDurationSeconds")).isBlank()) {
+            durationSeconds = Integer.valueOf(String.valueOf(body.get("videoDurationSeconds")).trim());
+        }
+        return service.updateLessonVideo(slug, lessonId, videoUrl, thumbnailUrl, durationSeconds, authentication.getName());
     }
 
     @PutMapping("/reorder")

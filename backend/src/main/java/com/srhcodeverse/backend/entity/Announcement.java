@@ -28,6 +28,10 @@ public class Announcement {
     @Column(nullable = false, length = 100)
     private String author;
 
+    /** Optional course slug; null means platform-wide announcement. */
+    @Column(name = "course_slug", length = 255)
+    private String courseSlug;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 

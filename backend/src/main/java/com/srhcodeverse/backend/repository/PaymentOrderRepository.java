@@ -29,4 +29,9 @@ public interface PaymentOrderRepository extends JpaRepository<PaymentOrder, Long
 
     Optional<PaymentOrder> findFirstByUserAndCourseAndStatusOrderByCreatedAtDesc(
             User user, Course course, String status);
+
+    long countByStatus(String status);
+
+    @Query("select coalesce(sum(o.amountPaise), 0) from PaymentOrder o where o.status in ('CAPTURED', 'PAID')")
+    Long sumCapturedRevenuePaise();
 }

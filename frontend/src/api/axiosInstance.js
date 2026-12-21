@@ -57,7 +57,11 @@ axiosInstance.interceptors.request.use((config) => {
   return config
 })
 
-const VOLATILE_GET_ENDPOINT = /\/(?:auth|my-code|payments?|orders?|enrollments?|verify|seats?|availability)(?:[/?#]|$)/i
+const VOLATILE_GET_ENDPOINT = /\/(?:auth|my-code|payments?|orders?|enrollments?|verify|seats?|availability|admin|trainer|permissions?|audit-logs?|invitations?|announcements?)(?:[/?#]|$)/i
+
+export function isVolatileGetRequest(url = "") {
+  return VOLATILE_GET_ENDPOINT.test(String(url))
+}
 
 axiosInstance.get = (url, config = {}) => {
   const token = safeGetItem("srhcodeverse_token")
@@ -67,7 +71,7 @@ axiosInstance.get = (url, config = {}) => {
     config.skipCache
     || config.signal
     || config.cancelToken
-    || VOLATILE_GET_ENDPOINT.test(url)
+    || isVolatileGetRequest(url)
 
   if (cacheDisabled) return originalGet(url, config)
 
@@ -98,6 +102,7 @@ const PUBLIC_AUTH_PATHS = [
   "/auth/register",
   "/auth/oauth/exchange-code",
   "/auth/login/oauth2/",
+  "/auth/trainer-invitations",
 ]
 
 let unauthorizedHandler = null

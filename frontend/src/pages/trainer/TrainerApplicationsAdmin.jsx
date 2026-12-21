@@ -5,6 +5,7 @@ import {
   rejectTrainerApplication,
 } from "../../api/trainerApplicationApi"
 import { useToast } from "../../context/ToastContext"
+import ManagementShell from "../../components/management/ManagementShell"
 
 const STATUS_FILTERS = ["PENDING_APPROVAL", "APPROVED", "REJECTED", "ALL"]
 
@@ -66,18 +67,12 @@ function TrainerApplicationsAdmin() {
   }
 
   return (
-    <main className="cv-premium-page relative overflow-hidden">
-      <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
-      <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
-      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 py-10">
-        <p className="cv-kicker">ADMIN REVIEW</p>
-        <h1 className="mt-2 text-[30px] font-black tracking-tight">
-          Trainer <span className="cv-gradient-text">applications.</span>
-        </h1>
-        <p className="mt-2 text-[13px] leading-5 text-[var(--cv-muted)]">
-          Approve or reject trainer applications. Approving creates a TRAINER account; it never
-          overwrites an existing account or changes an existing user's role.
-        </p>
+    <ManagementShell
+      mode="admin"
+      title="Trainer Applications"
+      subtitle="Approve or reject trainer applications. Approving creates a TRAINER account safely without overwriting existing users."
+    >
+      <section className="relative z-10 w-full">
 
         <div className="mt-4 flex flex-wrap gap-2">
           {STATUS_FILTERS.map((filter) => (
@@ -196,7 +191,7 @@ function TrainerApplicationsAdmin() {
           </div>
         </div>
       </section>
-    </main>
+    </ManagementShell>
   )
 }
 

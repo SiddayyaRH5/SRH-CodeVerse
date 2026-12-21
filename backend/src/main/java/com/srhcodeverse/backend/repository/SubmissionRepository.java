@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,7 +17,11 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 
     long countByStudent(User student);
 
+    long countByStudentIn(Collection<User> students);
+
     long countByStudentAndStatus(User student, Submission.Status status);
+
+    long countByStudentInAndStatus(Collection<User> students, Submission.Status status);
 
     long countByStatus(Submission.Status status);
 
@@ -25,6 +30,8 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
     List<Submission> findTop15ByStudentOrderBySubmittedAtDesc(User student);
 
     List<Submission> findTop10ByOrderBySubmittedAtDesc();
+
+    List<Submission> findTop10ByStudentInOrderBySubmittedAtDesc(Collection<User> students);
 
     Optional<Submission> findFirstByStudentAndProblemIdOrderBySubmittedAtDesc(
             User student, Long problemId);
@@ -43,6 +50,9 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 
     long countByStatusAndSubmittedAtAfter(
             Submission.Status status, LocalDateTime submittedAt);
+
+    long countByStudentInAndStatusAndSubmittedAtAfter(
+            Collection<User> students, Submission.Status status, LocalDateTime submittedAt);
 
     @Query("SELECT COUNT(DISTINCT s.problem.id) FROM Submission s " +
            "WHERE s.student = :student AND s.status = 'PASSED'")
@@ -73,12 +83,26 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
            "WHERE s.submittedAt >= :since")
     long countActiveStudents(@Param("since") LocalDateTime since);
 
+    @Query("SELECT COUNT(DISTINCT s.student.id) FROM Submission s " +
+           "WHERE s.student IN :students AND s.submittedAt >= :since")
+    long countActiveStudentsIn(@Param("students") Collection<User> students, @Param("since") LocalDateTime since);
+
     @Query("SELECT COUNT(s) FROM Submission s " +
            "WHERE s.submittedAt >= :since")
     long countTodaysSubmissions(@Param("since") LocalDateTime since);
 
-    @Query("SELECT s.problem.id, COUNT(s), " +
+    @Query("SELECT COUNT(s) FROM Submission s " +
+           "WHERE s.student IN :students AND s.submittedAt >= :since")
+    long countTodaysSubmissionsForStudents(@Param("students") Collection<User> students, @Param("since") LocalDateTime since);
+
+    @Query("SELECT s.problem.title, COUNT(s), " +
            "SUM(CASE WHEN s.status = 'PASSED' THEN 1 ELSE 0 END) " +
-           "FROM Submission s GROUP BY s.problem.id")
+           "FROM Submission s GROUP BY s.problem.id, s.problem.title")
     List<Object[]> getAttemptsAndPassesByProblem();
+
+    @Query("SELECT s.problem.title, COUNT(s), " +
+           "SUM(CASE WHEN s.status = 'PASSED' THEN 1 ELSE 0 END) " +
+           "FROM Submission s WHERE s.student IN :students " +
+           "GROUP BY s.problem.id, s.problem.title")
+    List<Object[]> getAttemptsAndPassesByProblemForStudents(@Param("students") Collection<User> students);
 }

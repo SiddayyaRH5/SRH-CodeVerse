@@ -19,7 +19,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/trainer/courses/{slug}/assignments")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
 public class TrainerAssignmentController {
 
     private final AssignmentService service;

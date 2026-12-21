@@ -60,4 +60,29 @@ public class Course {
     @Builder.Default
     @Column(columnDefinition="boolean default false")
     private Boolean archived = Boolean.FALSE;
+
+    @Builder.Default
+    @Column(length=64, columnDefinition="varchar(64) default 'English'")
+    private String language = "English";
+
+    @Column(columnDefinition="TEXT")
+    private String tags;
+
+    /** APPROVED, PENDING_REVIEW, or REJECTED. Existing courses default to APPROVED. */
+    @Builder.Default
+    @Column(name="approval_status", length=24, columnDefinition="varchar(24) default 'APPROVED'")
+    private String approvalStatus = "APPROVED";
+
+    @Column(name="review_note", columnDefinition="TEXT")
+    private String reviewNote;
+
+    @Column(name="reviewed_by", length=120)
+    private String reviewedBy;
+
+    @Column(name="reviewed_at")
+    private java.time.LocalDateTime reviewedAt;
+
+    @Builder.Default
+    @Column(name="featured_popular", columnDefinition="boolean default false")
+    private Boolean featuredPopular = Boolean.FALSE;
 }

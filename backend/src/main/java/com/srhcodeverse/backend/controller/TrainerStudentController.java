@@ -6,6 +6,7 @@ import com.srhcodeverse.backend.dto.StudentSummaryResponse;
 import com.srhcodeverse.backend.service.DashboardService;
 import com.srhcodeverse.backend.service.TrainerStudentService;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,21 +24,22 @@ public class TrainerStudentController {
         this.dashboardService = dashboardService;
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @GetMapping("/api/trainer/students")
-    public List<StudentSummaryResponse> getAllStudents() {
-        return trainerStudentService.getAllStudents();
+    public List<StudentSummaryResponse> getAllStudents(Authentication authentication) {
+        return trainerStudentService.getStudentsForActor(authentication.getName());
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @GetMapping("/api/trainer/students/{username}")
-    public StudentDetailResponse getStudentDetail(@PathVariable String username) {
-        return trainerStudentService.getStudentDetail(username);
+    public StudentDetailResponse getStudentDetail(@PathVariable String username, Authentication authentication) {
+        return trainerStudentService.getStudentDetailForActor(username, authentication.getName());
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     @GetMapping("/api/trainer/students/{username}/activity")
-    public ActivityHeatmapResponse getStudentActivity(@PathVariable String username) {
+    public ActivityHeatmapResponse getStudentActivity(@PathVariable String username, Authentication authentication) {
+        trainerStudentService.assertCanViewStudent(username, authentication.getName());
         return dashboardService.getActivityHeatmap(username);
     }
 }

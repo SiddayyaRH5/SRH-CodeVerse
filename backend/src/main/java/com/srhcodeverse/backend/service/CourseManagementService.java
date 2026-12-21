@@ -2,9 +2,12 @@ package com.srhcodeverse.backend.service;
 
 import com.srhcodeverse.backend.dto.CourseAdminRequest;
 import com.srhcodeverse.backend.entity.Course;
+import com.srhcodeverse.backend.entity.CourseTrainerAssignment;
+import com.srhcodeverse.backend.entity.TrainerPermission;
 import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.CourseProgressRepository;
 import com.srhcodeverse.backend.repository.CourseRepository;
+import com.srhcodeverse.backend.repository.CourseTrainerAssignmentRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
@@ -13,21 +16,24 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
- * Trainer course management backed by the existing Course entity.
+ * Course management backed by the existing Course entity.
  *
- * Ownership rules:
- * - A course is owned by the trainer who created it ({@code Course.owner}).
- * - Legacy courses with no owner are manageable only by administrators; they are
- *   never assigned to a trainer automatically.
- * - The owner always comes from the authenticated principal, never from the request.
- * - Administrators keep full management access.
+ * Ownership & assignment rules:
+ * - A course can be managed by an Administrator, its owner ({@code Course.owner}),
+ *   or any trainer explicitly assigned via {@code CourseTrainerAssignment}.
+ * - Legacy courses with no owner are manageable only by administrators until
+ *   explicitly assigned to a trainer.
+ * - The acting user always comes from the authenticated principal.
  */
 @Service
 public class CourseManagementService {
@@ -38,22 +44,47 @@ public class CourseManagementService {
     private final CoursePricing pricing;
     private final UserRepository userRepository;
     private final CourseProgressRepository progressRepository;
+    private final CourseTrainerAssignmentRepository assignmentRepository;
+    private final TrainerPermissionService permissionService;
+    private final AuditLogService auditLogService;
 
-    public CourseManagementService(CourseRepository courseRepository, CoursePricing pricing,
-                                   UserRepository userRepository, CourseProgressRepository progressRepository) {
+    public CourseManagementService(CourseRepository courseRepository,
+                                   CoursePricing pricing,
+                                   UserRepository userRepository,
+                                   CourseProgressRepository progressRepository,
+                                   CourseTrainerAssignmentRepository assignmentRepository,
+                                   TrainerPermissionService permissionService,
+                                   AuditLogService auditLogService) {
         this.courseRepository = courseRepository;
         this.pricing = pricing;
         this.userRepository = userRepository;
         this.progressRepository = progressRepository;
+        this.assignmentRepository = assignmentRepository;
+        this.permissionService = permissionService;
+        this.auditLogService = auditLogService;
     }
 
     @Transactional
     public Map<String, Object> create(CourseAdminRequest request, String actorUsername) {
         User actor = actor(actorUsername);
-        if (courseRepository.findBySlug(request.slug()).isPresent())
+        boolean admin = isCourseAdmin(actor);
+        TrainerPermission perms = permissionService.effectivePermissions(actor);
+        if (!admin && !perms.isCanCreateCourses()) {
+            throw new AccessDeniedException("You do not have permission to create courses");
+        }
+        String slug = request.slug().trim();
+        if (courseRepository.findBySlug(slug).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A course with this slug already exists");
+        }
+        String safeThumbnail = VideoUrlValidator.validateOptionalHttpUrl(request.thumbnail(), "Thumbnail URL");
+        boolean wantPublished = request.published() == null || request.published();
+        boolean publishNow = wantPublished && (admin || perms.isCanPublishDirectly());
+        String approvalStatus = admin
+                ? "APPROVED"
+                : (wantPublished && !perms.isCanPublishDirectly() ? "PENDING_REVIEW" : "APPROVED");
+
         Course course = Course.builder()
-                .slug(request.slug().trim())
+                .slug(slug)
                 .title(request.title().trim())
                 .shortDescription(request.shortDescription().trim())
                 .detailedDescription(request.detailedDescription() == null ? "" : request.detailedDescription())
@@ -62,54 +93,109 @@ public class CourseManagementService {
                         ? "BEGINNER" : request.difficulty().trim())
                 .level(request.level() == null || request.level().isBlank()
                         ? "Beginner" : request.level().trim())
-                .thumbnail(request.thumbnail())
+                .thumbnail(safeThumbnail)
                 .instructor(request.instructor())
                 .estimatedDurationMinutes(request.estimatedDurationMinutes())
+                .language(request.language() == null || request.language().isBlank()
+                        ? "English" : request.language().trim())
+                .tags(request.tags())
+                .learningObjectives(request.learningObjectives())
+                .prerequisites(request.prerequisites())
+                .skillsGained(request.skillsGained())
                 .lessonCount(0)
                 .problemCount(0)
-                .published(request.published() == null || request.published())
+                .published(publishNow)
+                .approvalStatus(approvalStatus)
+                .featuredPopular(admin && Boolean.TRUE.equals(request.featuredPopular()))
                 .enrollmentEnabled(request.enrollmentEnabled() == null || request.enrollmentEnabled())
                 .owner(actor)
                 .archived(false)
                 .build();
         applyPricing(course, request.courseType(), request.price(), request.currency());
         courseRepository.save(course);
+        auditLogService.record("COURSE_CREATED", actorUsername, course.getSlug(),
+                "status=" + courseStatus(course) + ", approval=" + course.getApprovalStatus());
         return courseView(course);
     }
 
     @Transactional
     public Map<String, Object> update(String slug, CourseAdminRequest request, String actorUsername) {
-        Course course = ownedCourse(slug, actor(actorUsername));
+        User actor = actor(actorUsername);
+        boolean admin = isCourseAdmin(actor);
+        TrainerPermission perms = permissionService.effectivePermissions(actor);
+        Course course = ownedCourse(slug, actor);
+
         if (request.title() != null && !request.title().isBlank()) course.setTitle(request.title().trim());
-        if (request.shortDescription() != null && !request.shortDescription().isBlank())
+        if (request.shortDescription() != null && !request.shortDescription().isBlank()) {
             course.setShortDescription(request.shortDescription().trim());
+        }
         if (request.detailedDescription() != null) course.setDetailedDescription(request.detailedDescription());
         if (request.category() != null && !request.category().isBlank()) course.setCategory(request.category().trim());
         if (request.difficulty() != null && !request.difficulty().isBlank()) course.setDifficulty(request.difficulty().trim());
         if (request.level() != null && !request.level().isBlank()) course.setLevel(request.level().trim());
-        if (request.thumbnail() != null) course.setThumbnail(request.thumbnail());
+        if (request.thumbnail() != null) {
+            course.setThumbnail(VideoUrlValidator.validateOptionalHttpUrl(request.thumbnail(), "Thumbnail URL"));
+        }
         if (request.instructor() != null) course.setInstructor(request.instructor());
-        if (request.estimatedDurationMinutes() != null)
+        if (request.estimatedDurationMinutes() != null) {
             course.setEstimatedDurationMinutes(request.estimatedDurationMinutes());
+        }
+        if (request.language() != null && !request.language().isBlank()) course.setLanguage(request.language().trim());
+        if (request.tags() != null) course.setTags(request.tags());
+        if (request.learningObjectives() != null) course.setLearningObjectives(request.learningObjectives());
+        if (request.prerequisites() != null) course.setPrerequisites(request.prerequisites());
+        if (request.skillsGained() != null) course.setSkillsGained(request.skillsGained());
+        if (admin && request.featuredPopular() != null) course.setFeaturedPopular(request.featuredPopular());
+
         if (request.published() != null) {
-            if (request.published() && Boolean.TRUE.equals(course.getArchived()))
+            if (request.published() && Boolean.TRUE.equals(course.getArchived())) {
                 throw new IllegalArgumentException("This course is archived. Restore it before publishing.");
-            course.setPublished(request.published());
+            }
+            if (request.published() && !admin && !perms.isCanPublishDirectly()) {
+                course.setPublished(false);
+                course.setApprovalStatus("PENDING_REVIEW");
+            } else {
+                course.setPublished(request.published());
+                if (request.published() && admin) {
+                    course.setApprovalStatus("APPROVED");
+                }
+            }
         }
         if (request.enrollmentEnabled() != null) course.setEnrollmentEnabled(request.enrollmentEnabled());
-        if (request.courseType() != null || request.price() != null || request.currency() != null)
+        if (request.courseType() != null || request.price() != null || request.currency() != null) {
             applyPricing(course, request.courseType(), request.price(), request.currency());
+        }
         courseRepository.save(course);
+        auditLogService.record("COURSE_UPDATED", actorUsername, course.getSlug(),
+                "status=" + courseStatus(course) + ", approval=" + course.getApprovalStatus());
         return courseView(course);
     }
 
     @Transactional
     public Map<String, Object> setPublished(String slug, boolean published, String actorUsername) {
-        Course course = ownedCourse(slug, actor(actorUsername));
-        if (published && Boolean.TRUE.equals(course.getArchived()))
+        User actor = actor(actorUsername);
+        boolean admin = isCourseAdmin(actor);
+        TrainerPermission perms = permissionService.effectivePermissions(actor);
+        Course course = ownedCourse(slug, actor);
+        if (published && Boolean.TRUE.equals(course.getArchived())) {
             throw new IllegalArgumentException("This course is archived. Restore it before publishing.");
+        }
+        if (published && !admin && !perms.isCanPublishDirectly()) {
+            course.setPublished(false);
+            course.setApprovalStatus("PENDING_REVIEW");
+            courseRepository.save(course);
+            auditLogService.record("COURSE_SUBMITTED_FOR_REVIEW", actorUsername, course.getSlug(),
+                    "Trainer does not have direct publish permission");
+            return courseView(course);
+        }
         course.setPublished(published);
+        if (published && admin) {
+            course.setApprovalStatus("APPROVED");
+            course.setReviewedBy(actorUsername);
+            course.setReviewedAt(LocalDateTime.now());
+        }
         courseRepository.save(course);
+        auditLogService.record(published ? "COURSE_PUBLISHED" : "COURSE_UNPUBLISHED", actorUsername, course.getSlug(), null);
         return courseView(course);
     }
 
@@ -119,6 +205,7 @@ public class CourseManagementService {
         course.setArchived(archived);
         if (archived) course.setPublished(false);
         courseRepository.save(course);
+        auditLogService.record(archived ? "COURSE_ARCHIVED" : "COURSE_RESTORED", actorUsername, course.getSlug(), null);
         return courseView(course);
     }
 
@@ -132,6 +219,7 @@ public class CourseManagementService {
         course.setArchived(true);
         course.setPublished(false);
         courseRepository.save(course);
+        auditLogService.record("COURSE_SOFT_DELETED", actorUsername, course.getSlug(), "Archived safely");
         Map<String, Object> out = courseView(course);
         out.put("action", "archived (soft delete)");
         return out;
@@ -140,17 +228,22 @@ public class CourseManagementService {
     @Transactional(readOnly = true)
     public Map<String, Object> listForActor(String actorUsername, String status, Integer page, Integer size) {
         User actor = actor(actorUsername);
-        List<Course> courses = isCourseAdmin(actor)
-                ? courseRepository.findAllByOrderByIdAsc()
-                : courseRepository.findByOwnerOrderByIdAsc(actor);
+        List<Course> courses = coursesManagedBy(actor);
         String filter = status == null || status.isBlank() ? "ALL" : status.trim().toUpperCase(Locale.ROOT);
-        if (!List.of("ALL", "DRAFT", "PUBLISHED", "ARCHIVED").contains(filter))
-            throw new IllegalArgumentException("Status must be ALL, DRAFT, PUBLISHED or ARCHIVED");
+        if (!List.of("ALL", "DRAFT", "PUBLISHED", "ARCHIVED", "PENDING_REVIEW", "REJECTED").contains(filter)) {
+            throw new IllegalArgumentException("Status must be ALL, DRAFT, PUBLISHED, ARCHIVED, PENDING_REVIEW or REJECTED");
+        }
         List<Course> filtered = courses.stream()
-                .filter(course -> "ALL".equals(filter) || filter.equals(courseStatus(course)))
+                .filter(course -> {
+                    if ("ALL".equals(filter)) return true;
+                    if ("PENDING_REVIEW".equals(filter) || "REJECTED".equals(filter)) {
+                        return filter.equalsIgnoreCase(course.getApprovalStatus());
+                    }
+                    return filter.equals(courseStatus(course));
+                })
                 .toList();
 
-        int safeSize = size == null ? filtered.size() : Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+        int safeSize = size == null ? Math.max(1, filtered.size()) : Math.max(1, Math.min(size, MAX_PAGE_SIZE));
         int safePage = page == null ? 0 : Math.max(0, page);
         int from = Math.min(safePage * safeSize, filtered.size());
         int to = Math.min(from + safeSize, filtered.size());
@@ -164,15 +257,29 @@ public class CourseManagementService {
         return out;
     }
 
+    /** Returns every course an actor may manage (owned + assigned, or all for admins). */
+    @Transactional(readOnly = true)
+    public List<Course> coursesManagedBy(User actor) {
+        if (isCourseAdmin(actor)) {
+            return courseRepository.findAllByOrderByIdAsc();
+        }
+        Map<Long, Course> byId = new LinkedHashMap<>();
+        for (Course c : courseRepository.findByOwnerOrderByIdAsc(actor)) {
+            byId.put(c.getId(), c);
+        }
+        for (Course c : assignmentRepository.findCoursesByTrainer(actor)) {
+            byId.putIfAbsent(c.getId(), c);
+        }
+        return List.copyOf(byId.values());
+    }
+
     @Transactional(readOnly = true)
     public Map<String, Object> getForActor(String slug, String actorUsername) {
         return courseView(ownedCourse(slug, actor(actorUsername)));
     }
 
     /**
-     * Locks the course row and verifies the actor may manage it. Used by the
-     * curriculum service so every curriculum operation is ownership-checked and
-     * serialized against concurrent edits.
+     * Locks the course row and verifies the actor may manage it.
      */
     @Transactional
     public Course requireManageableCourseForUpdate(String slug, String actorUsername) {
@@ -183,54 +290,27 @@ public class CourseManagementService {
         return course;
     }
 
-    /** Read-only ownership check for course-scoped trainer views. */
+    /** Read-only ownership/assignment check for course-scoped trainer views. */
     @Transactional(readOnly = true)
     public Course requireManageableCourse(String slug, String actorUsername) {
         return ownedCourse(slug, actor(actorUsername));
     }
 
-    private Course ownedCourse(String slug, User actor) {
-        Course course = courseRepository.findBySlug(slug)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
-        assertCanManage(course, actor);
-        return course;
-    }
-
-    private void assertCanManage(Course course, User actor) {
-        if (isCourseAdmin(actor)) return;
-        if (course.getOwner() == null || !Objects.equals(course.getOwner().getId(), actor.getId())) {
-            throw new AccessDeniedException("You do not have access to this course");
+    public boolean canManageCourse(Course course, User actor) {
+        if (isCourseAdmin(actor)) return true;
+        if (course.getOwner() != null && Objects.equals(course.getOwner().getId(), actor.getId())) {
+            return true;
         }
+        return assignmentRepository.existsByCourseAndTrainer(course, actor);
     }
 
-    private User actor(String username) {
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
-    }
-
-    private boolean isCourseAdmin(User user) {
-        String role = user.getRole() == null || user.getRole().getName() == null
-                ? "" : user.getRole().getName().trim().toUpperCase(Locale.ROOT);
-        return "ADMIN".equals(role) || "ORG_ADMIN".equals(role) || "SUPER_ADMIN".equals(role);
-    }
-
-    private String courseStatus(Course course) {
-        if (Boolean.TRUE.equals(course.getArchived())) return "ARCHIVED";
-        return pricing.published(course) ? "PUBLISHED" : "DRAFT";
-    }
-
-    private void applyPricing(Course course, String type, BigDecimal price, String currency) {
-        String resolvedType = type == null || type.isBlank() ? pricing.type(course) : type.trim().toUpperCase();
-        if (!"FREE".equals(resolvedType) && !"PAID".equals(resolvedType))
-            throw new IllegalArgumentException("courseType must be FREE or PAID");
-        if ("PAID".equals(resolvedType) && (price == null || price.signum() <= 0))
-            throw new IllegalArgumentException("A PAID course requires a positive price");
-        course.setCourseType(resolvedType);
-        course.setPrice("PAID".equals(resolvedType) ? price : BigDecimal.ZERO);
-        course.setCurrency(currency == null || currency.isBlank() ? "INR" : currency.trim().toUpperCase());
-    }
-
-    private Map<String, Object> courseView(Course course) {
+    public Map<String, Object> courseView(Course course) {
+        Set<String> assigned = new LinkedHashSet<>();
+        for (CourseTrainerAssignment cta : assignmentRepository.findByCourseOrderByAssignedAtAsc(course)) {
+            if (cta.getTrainer() != null) {
+                assigned.add(cta.getTrainer().getUsername());
+            }
+        }
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("id", course.getId());
         out.put("slug", course.getSlug());
@@ -248,6 +328,13 @@ public class CourseManagementService {
         out.put("learningObjectives", course.getLearningObjectives());
         out.put("prerequisites", course.getPrerequisites());
         out.put("skillsGained", course.getSkillsGained());
+        out.put("language", course.getLanguage() == null ? "English" : course.getLanguage());
+        out.put("tags", course.getTags());
+        out.put("approvalStatus", course.getApprovalStatus() == null ? "APPROVED" : course.getApprovalStatus());
+        out.put("reviewNote", course.getReviewNote());
+        out.put("reviewedBy", course.getReviewedBy());
+        out.put("reviewedAt", course.getReviewedAt());
+        out.put("featuredPopular", Boolean.TRUE.equals(course.getFeaturedPopular()));
         out.put("courseType", pricing.type(course));
         out.put("price", pricing.price(course));
         out.put("currency", pricing.currency(course));
@@ -256,7 +343,48 @@ public class CourseManagementService {
         out.put("archived", Boolean.TRUE.equals(course.getArchived()));
         out.put("status", courseStatus(course));
         out.put("owner", course.getOwner() == null ? null : course.getOwner().getUsername());
+        out.put("assignedTrainers", assigned);
         out.put("enrolledStudents", progressRepository.countByCourse(course));
         return out;
+    }
+
+    private Course ownedCourse(String slug, User actor) {
+        Course course = courseRepository.findBySlug(slug)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
+        assertCanManage(course, actor);
+        return course;
+    }
+
+    private void assertCanManage(Course course, User actor) {
+        if (!canManageCourse(course, actor)) {
+            throw new AccessDeniedException("You do not have access to this course");
+        }
+    }
+
+    private User actor(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
+    }
+
+    private boolean isCourseAdmin(User user) {
+        return TrainerPermissionService.isAdminRole(user);
+    }
+
+    private String courseStatus(Course course) {
+        if (Boolean.TRUE.equals(course.getArchived())) return "ARCHIVED";
+        return pricing.published(course) ? "PUBLISHED" : "DRAFT";
+    }
+
+    private void applyPricing(Course course, String type, BigDecimal price, String currency) {
+        String resolvedType = type == null || type.isBlank() ? pricing.type(course) : type.trim().toUpperCase();
+        if (!"FREE".equals(resolvedType) && !"PAID".equals(resolvedType)) {
+            throw new IllegalArgumentException("courseType must be FREE or PAID");
+        }
+        if ("PAID".equals(resolvedType) && (price == null || price.signum() <= 0)) {
+            throw new IllegalArgumentException("A PAID course requires a positive price");
+        }
+        course.setCourseType(resolvedType);
+        course.setPrice("PAID".equals(resolvedType) ? price : BigDecimal.ZERO);
+        course.setCurrency(currency == null || currency.isBlank() ? "INR" : currency.trim().toUpperCase());
     }
 }

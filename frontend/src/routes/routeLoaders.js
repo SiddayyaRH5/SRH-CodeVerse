@@ -27,6 +27,18 @@ const loaders = {
   "/study-hub": () => import("../pages/student/StudyHub"),
   "/announcements": () => import("../pages/student/Announcements"),
   "/calendar": () => import("../pages/student/Calendar"),
+  "/admin/dashboard": () => import("../pages/admin/AdminDashboard"),
+  "/admin/analytics": () => import("../pages/admin/AdminAnalytics"),
+  "/admin/students": () => import("../pages/admin/AdminStudents"),
+  "/admin/trainers": () => import("../pages/admin/AdminTrainers"),
+  "/admin/courses": () => import("../pages/admin/AdminCourses"),
+  "/admin/categories": () => import("../pages/admin/AdminCategories"),
+  "/admin/companies": () => import("../pages/admin/AdminCompanies"),
+  "/admin/announcements": () => import("../pages/admin/AdminAnnouncements"),
+  "/admin/audit-logs": () => import("../pages/admin/AdminAuditLogs"),
+  "/admin/settings": () => import("../pages/admin/AdminSettings"),
+  "/trainer/jobs": () => import("../pages/trainer/TrainerJobs"),
+  "/trainer/accept-invite": () => import("../pages/trainer/TrainerAcceptInvite"),
 }
 
 export function getRouteLoader(path) {

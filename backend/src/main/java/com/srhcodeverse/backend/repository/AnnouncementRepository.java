@@ -11,4 +11,6 @@ public interface AnnouncementRepository extends JpaRepository<Announcement, Long
     List<Announcement> findAllByOrderByCreatedAtDesc();
 
     List<Announcement> findByAudienceInOrderByCreatedAtDesc(Collection<String> audiences);
+
+    List<Announcement> findByCourseSlugOrderByCreatedAtDesc(String courseSlug);
 }

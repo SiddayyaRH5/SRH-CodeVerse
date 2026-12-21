@@ -124,6 +124,7 @@ public class CurriculumService {
         Course course = courseManagement.requireManageableCourseForUpdate(slug, actor);
         materializeLegacyModules(course);
         CourseModule module = moduleOf(course, request.moduleId());
+        VideoUrlValidator.ValidatedVideo validatedVideo = VideoUrlValidator.validateVideoUrl(request.videoUrl());
         CourseLesson lesson = CourseLesson.builder()
                 .course(course)
                 .module(module)
@@ -133,7 +134,8 @@ public class CurriculumService {
                 .title(request.title().trim())
                 .description(request.description().trim())
                 .lessonContent(trimToNull(request.lessonContent()))
-                .videoUrl(trimToNull(request.videoUrl()))
+                .videoUrl(validatedVideo.url())
+                .videoProvider(validatedVideo.provider())
                 .codeExample(trimToNull(request.codeExample()))
                 .exercise(trimToNull(request.exercise()))
                 .quiz(trimToNull(request.quiz()))
@@ -168,10 +170,12 @@ public class CurriculumService {
             }
         }
 
+        VideoUrlValidator.ValidatedVideo validatedVideo = VideoUrlValidator.validateVideoUrl(request.videoUrl());
         lesson.setTitle(request.title().trim());
         lesson.setDescription(request.description().trim());
         lesson.setLessonContent(trimToNull(request.lessonContent()));
-        lesson.setVideoUrl(trimToNull(request.videoUrl()));
+        lesson.setVideoUrl(validatedVideo.url());
+        lesson.setVideoProvider(validatedVideo.provider());
         lesson.setCodeExample(trimToNull(request.codeExample()));
         lesson.setExercise(trimToNull(request.exercise()));
         lesson.setQuiz(trimToNull(request.quiz()));
@@ -180,6 +184,26 @@ public class CurriculumService {
         lesson.setExpectedOutput(trimToNull(request.expectedOutput()));
         lesson.setResources(trimToNull(request.resources()));
         lesson.setEstimatedMinutes(request.estimatedMinutes());
+        lessonRepository.save(lesson);
+        return lessonView(lesson);
+    }
+
+    @Transactional
+    public CurriculumResponse.LessonView updateLessonVideo(String slug, Long lessonId,
+                                                           String videoUrl, String thumbnailUrl,
+                                                           Integer durationSeconds, String actor) {
+        Course course = courseManagement.requireManageableCourseForUpdate(slug, actor);
+        CourseLesson lesson = lessonRepository.findByIdAndCourse(lessonId, course)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Lesson not found in this course"));
+        VideoUrlValidator.ValidatedVideo validated = VideoUrlValidator.validateVideoUrl(videoUrl);
+        String safeThumb = VideoUrlValidator.validateOptionalHttpUrl(thumbnailUrl, "Video thumbnail URL");
+        if (durationSeconds != null && durationSeconds < 0) {
+            throw new IllegalArgumentException("Video duration must not be negative");
+        }
+        lesson.setVideoUrl(validated.url());
+        lesson.setVideoProvider(validated.provider());
+        lesson.setVideoThumbnailUrl(safeThumb);
+        lesson.setVideoDurationSeconds(durationSeconds);
         lessonRepository.save(lesson);
         return lessonView(lesson);
     }

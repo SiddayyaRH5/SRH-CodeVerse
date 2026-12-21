@@ -13,6 +13,7 @@ import com.srhcodeverse.backend.repository.IssuedCertificateRepository;
 import com.srhcodeverse.backend.repository.PaymentOrderRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -55,6 +56,7 @@ public class TrainerCourseStudentService {
     private final PaymentOrderRepository paymentOrderRepository;
     private final IssuedCertificateRepository issuedCertificateRepository;
     private final CoursePricing pricing;
+    private final TrainerPermissionService permissionService;
 
     public TrainerCourseStudentService(CourseManagementService courseManagement,
                                        CourseProgressRepository progressRepository,
@@ -63,7 +65,8 @@ public class TrainerCourseStudentService {
                                        UserRepository userRepository,
                                        PaymentOrderRepository paymentOrderRepository,
                                        IssuedCertificateRepository issuedCertificateRepository,
-                                       CoursePricing pricing) {
+                                       CoursePricing pricing,
+                                       TrainerPermissionService permissionService) {
         this.courseManagement = courseManagement;
         this.progressRepository = progressRepository;
         this.lessonRepository = lessonRepository;
@@ -72,6 +75,7 @@ public class TrainerCourseStudentService {
         this.paymentOrderRepository = paymentOrderRepository;
         this.issuedCertificateRepository = issuedCertificateRepository;
         this.pricing = pricing;
+        this.permissionService = permissionService;
     }
 
     // ------------------------------------------------------------- directory
@@ -180,6 +184,9 @@ public class TrainerCourseStudentService {
         if (student.getRole() == null || !"STUDENT".equalsIgnoreCase(student.getRole().getName())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only student accounts can be enrolled");
         }
+        if (student.getAccountStatus() != null && !"ACTIVE".equalsIgnoreCase(student.getAccountStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Only active student accounts can be enrolled");
+        }
         if (Boolean.TRUE.equals(course.getArchived())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Archived courses cannot receive students");
         }
@@ -237,6 +244,11 @@ public class TrainerCourseStudentService {
 
     @Transactional(readOnly = true)
     public String exportCsv(String slug, String actor) {
+        User actorUser = userRepository.findByUsername(actor)
+                .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
+        if (!permissionService.effectivePermissions(actorUser).isCanExportStudents()) {
+            throw new AccessDeniedException("You do not have permission to export student data");
+        }
         Course course = courseManagement.requireManageableCourse(slug, actor);
         List<CourseLesson> lessons = lessonsOf(course);
         Map<Long, CourseLesson> lessonById = lessons.stream()

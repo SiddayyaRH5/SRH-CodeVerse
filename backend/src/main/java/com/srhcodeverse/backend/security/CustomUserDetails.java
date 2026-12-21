@@ -51,7 +51,8 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-        return true;
+        String status = user.getAccountStatus();
+        return status == null || !"SUSPENDED".equalsIgnoreCase(status);
     }
 
     @Override
@@ -61,6 +62,7 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        String status = user.getAccountStatus();
+        return status == null || "ACTIVE".equalsIgnoreCase(status);
     }
 }

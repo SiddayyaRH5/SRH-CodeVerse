@@ -315,9 +315,10 @@ public class AssignmentService {
             throw new IllegalArgumentException("Code is required for a CODE submission");
         }
         if ("LINK".equals(type)) {
-            if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) {
+            if (url == null) {
                 throw new IllegalArgumentException("A valid http(s) link is required for a LINK submission");
             }
+            url = VideoUrlValidator.validateOptionalHttpUrl(url, "External link");
         }
 
         AssignmentSubmission submission = submissionRepository.save(AssignmentSubmission.builder()

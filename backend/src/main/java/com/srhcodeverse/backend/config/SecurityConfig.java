@@ -5,7 +5,10 @@ import com.srhcodeverse.backend.security.JwtAuthFilter;
 import com.srhcodeverse.backend.service.CustomOAuth2UserService;
 import com.srhcodeverse.backend.service.OAuth2LoginSuccessHandler;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -31,6 +34,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -44,6 +48,9 @@ public class SecurityConfig {
         private final JwtAuthFilter jwtAuthFilter;
         private final CustomOAuth2UserService customOAuth2UserService;
         private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
+
+        @Value("${ALLOWED_ORIGINS:}")
+        private String extraAllowedOrigins;
 
         public SecurityConfig(
                         JwtAuthFilter jwtAuthFilter,
@@ -138,14 +145,22 @@ public class SecurityConfig {
         public CorsConfigurationSource corsConfigurationSource() {
                 CorsConfiguration configuration = new CorsConfiguration();
 
-                configuration.setAllowedOrigins(List.of(
+                Set<String> origins = new LinkedHashSet<>(List.of(
                                 "https://srh-codeverse.vercel.app",
                                 "https://srh-codeverse-5eo3ol4jh-sidus-projects-0ae5cf1a.vercel.app",
+                                "http://localhost:3000",
                                 "http://localhost:5173",
                                 "http://localhost:5174",
                                 "https://frontend-git-main-siddus-projects-0ae5cf1a.vercel.app",
                                 "https://frontend-ct11gap11-siddus-projects-0ae5cf1a.vercel.app",
                                 "https://frontend-cpt6iyad4-siddus-projects-0ae5cf1a.vercel.app"));
+                if (extraAllowedOrigins != null && !extraAllowedOrigins.isBlank()) {
+                        Arrays.stream(extraAllowedOrigins.split(","))
+                                        .map(String::trim)
+                                        .filter(s -> !s.isEmpty())
+                                        .forEach(origins::add);
+                }
+                configuration.setAllowedOrigins(new ArrayList<>(origins));
 
                 configuration.setAllowedMethods(List.of(
                                 "GET", "POST", "PUT", "PATCH",
@@ -173,6 +188,9 @@ public SecurityFilterChain securityFilterChain(
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .headers(headers -> headers
+                        .referrerPolicy(referrer -> referrer
+                                .policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
                 .exceptionHandling(ex -> ex
                         .defaultAuthenticationEntryPointFor(
                                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
@@ -183,8 +201,12 @@ public SecurityFilterChain securityFilterChain(
                         .requestMatchers("/api/payments/webhook").permitAll()
                         .requestMatchers("/api/courses/*/progress", "/api/courses/*/enroll").authenticated()
                         .requestMatchers("/api/courses/**").permitAll()
+                        .requestMatchers("/api/admin/**")
+                                .hasAnyRole("ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
+                        .requestMatchers("/api/trainer/**")
+                                .hasAnyRole("TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
                         .requestMatchers("/api/problems/*/imported-data")
-                                .hasAnyRole("STUDENT", "TRAINER", "ADMIN")
+                                .hasAnyRole("STUDENT", "TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
                         .userInfoEndpoint(userInfo ->

@@ -8,11 +8,13 @@ import {
   getCurriculum,
   reorderCurriculum,
   updateLesson,
+  updateLessonVideo,
   updateModule,
 } from "../../api/curriculumApi"
 import ConfirmModal from "../../components/common/ConfirmModal"
 import EmptyState from "../../components/common/EmptyState"
 import { SkeletonTable } from "../../components/common/Skeleton"
+import VideoEmbedPreview from "../../components/management/VideoEmbedPreview"
 import { useToast } from "../../context/ToastContext"
 
 const LABEL = "mb-1 block text-[12px] font-medium text-[var(--cv-muted)]"
@@ -79,6 +81,8 @@ function CurriculumBuilder() {
   const [lessonEditor, setLessonEditor] = useState(null) // { mode: "create" | "edit", lessonId, moduleId, form }
   const [pendingDelete, setPendingDelete] = useState(null) // { type: "module" | "lesson", id, title }
   const [working, setWorking] = useState(false)
+  const [dragModuleIdx, setDragModuleIdx] = useState(null)
+  const [dragLessonIdx, setDragLessonIdx] = useState(null)
 
   const load = useCallback(async (options = {}) => {
     if (!options.silent) setLoading(true)
@@ -151,6 +155,34 @@ function CurriculumBuilder() {
       ;[lessons[lessonIndex], lessons[target]] = [lessons[target], lessons[lessonIndex]]
       return { ...candidate, lessons }
     })
+    applyReorder(next, "Lesson reordered.")
+  }
+
+  const dropModule = (targetIdx) => {
+    if (dragModuleIdx === null || dragModuleIdx === targetIdx) {
+      setDragModuleIdx(null)
+      return
+    }
+    const next = [...modules]
+    const [moved] = next.splice(dragModuleIdx, 1)
+    next.splice(targetIdx, 0, moved)
+    setDragModuleIdx(null)
+    applyReorder(next, "Module reordered.")
+  }
+
+  const dropLesson = (module, targetIdx) => {
+    if (dragLessonIdx === null || dragLessonIdx === targetIdx) {
+      setDragLessonIdx(null)
+      return
+    }
+    const next = modules.map((candidate) => {
+      if (candidate.id !== module.id) return candidate
+      const lessons = [...candidate.lessons]
+      const [moved] = lessons.splice(dragLessonIdx, 1)
+      lessons.splice(targetIdx, 0, moved)
+      return { ...candidate, lessons }
+    })
+    setDragLessonIdx(null)
     applyReorder(next, "Lesson reordered.")
   }
 
@@ -251,14 +283,22 @@ function CurriculumBuilder() {
               </div>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => load()}
-            disabled={loading || working}
-            className="cv-secondary-btn !px-4 !py-2 text-sm disabled:opacity-60"
-          >
-            Refresh
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/trainer/courses/${slug}/content`} className="cv-secondary-btn !px-4 !py-2 text-sm">
+              Content &amp; Cohorts
+            </Link>
+            <Link to={`/trainer/courses/${slug}/preview`} className="cv-secondary-btn !px-4 !py-2 text-sm">
+              Preview
+            </Link>
+            <button
+              type="button"
+              onClick={() => load()}
+              disabled={loading || working}
+              className="cv-secondary-btn !px-4 !py-2 text-sm disabled:opacity-60"
+            >
+              Refresh
+            </button>
+          </div>
         </div>
 
         {error && (
@@ -297,7 +337,12 @@ function CurriculumBuilder() {
                   {modules.map((module, index) => (
                     <li
                       key={module.id}
-                      className={`rounded-xl border p-2.5 transition ${
+                      draggable={!working}
+                      onDragStart={() => setDragModuleIdx(index)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => dropModule(index)}
+                      onDragEnd={() => setDragModuleIdx(null)}
+                      className={`rounded-xl border p-2.5 transition cursor-grab active:cursor-grabbing ${
                         module.id === selectedModuleId
                           ? "border-emerald-500/60 bg-emerald-500/10"
                           : "border-[var(--cv-border)] hover:border-emerald-400/40"
@@ -429,7 +474,15 @@ function CurriculumBuilder() {
                   ) : (
                     <ul className="mt-3 divide-y divide-[var(--cv-border)]">
                       {selectedModule.lessons.map((lesson, index) => (
-                        <li key={lesson.id} className="flex flex-wrap items-center gap-2 py-2.5">
+                        <li
+                          key={lesson.id}
+                          draggable={!working}
+                          onDragStart={() => setDragLessonIdx(index)}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={() => dropLesson(selectedModule, index)}
+                          onDragEnd={() => setDragLessonIdx(null)}
+                          className="flex flex-wrap items-center gap-2 py-2.5 cursor-grab active:cursor-grabbing"
+                        >
                           <span className="w-6 text-[11px] text-[var(--cv-muted)]">{index + 1}.</span>
                           <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${TYPE_STYLES[lesson.type] || ""}`}>
                             {lesson.type}
@@ -568,6 +621,35 @@ function CurriculumBuilder() {
                       )}
                     </div>
                   ))}
+                  {lessonEditor.form.videoUrl && (
+                    <div className="space-y-2 pt-1">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--cv-muted)]">Video Preview</p>
+                      <div className="max-w-lg">
+                        <VideoEmbedPreview url={lessonEditor.form.videoUrl} title={lessonEditor.form.title || "Lesson video"} />
+                      </div>
+                      {lessonEditor.mode === "edit" && (
+                        <button
+                          type="button"
+                          disabled={working}
+                          onClick={() =>
+                            runMutation(
+                              () =>
+                                updateLessonVideo(slug, lessonEditor.lessonId, {
+                                  videoUrl: lessonEditor.form.videoUrl,
+                                  videoDurationSeconds: lessonEditor.form.estimatedMinutes
+                                    ? Number(lessonEditor.form.estimatedMinutes) * 60
+                                    : null,
+                                }),
+                              "Video metadata updated."
+                            )
+                          }
+                          className="cv-secondary-btn !px-3 !py-1.5 text-[11px]"
+                        >
+                          Save video link only
+                        </button>
+                      )}
+                    </div>
+                  )}
                   <div className="flex gap-2 pt-1">
                     <button type="submit" disabled={working} className="cv-primary-btn !px-4 !py-2 text-[12px] disabled:opacity-60">
                       {working ? "Saving…" : "Save lesson"}

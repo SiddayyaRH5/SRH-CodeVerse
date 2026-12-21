@@ -67,6 +67,23 @@ const AdminJobs = lazy(() => import("../pages/admin/jobs/AdminJobs"))
 const AdminJobForm = lazy(() => import("../pages/admin/jobs/AdminJobForm"))
 const AdminApplications = lazy(() => import("../pages/admin/jobs/AdminApplications"))
 const AdminJobIngestion = lazy(() => import("../pages/admin/jobs/AdminJobIngestion"))
+const AdminDashboard = lazy(getRouteLoader("/admin/dashboard"))
+const AdminAnalytics = lazy(getRouteLoader("/admin/analytics"))
+const AdminStudents = lazy(getRouteLoader("/admin/students"))
+const AdminTrainers = lazy(getRouteLoader("/admin/trainers"))
+const AdminCourses = lazy(getRouteLoader("/admin/courses"))
+const AdminCategories = lazy(getRouteLoader("/admin/categories"))
+const AdminCompanies = lazy(getRouteLoader("/admin/companies"))
+const AdminAnnouncements = lazy(getRouteLoader("/admin/announcements"))
+const AdminAuditLogs = lazy(getRouteLoader("/admin/audit-logs"))
+const AdminSettings = lazy(getRouteLoader("/admin/settings"))
+const TrainerCourseContent = lazy(() => import("../pages/trainer/TrainerCourseContent"))
+const TrainerCoursePreview = lazy(() => import("../pages/trainer/TrainerCoursePreview"))
+const TrainerJobs = lazy(getRouteLoader("/trainer/jobs"))
+const TrainerAcceptInvite = lazy(getRouteLoader("/trainer/accept-invite"))
+
+const ADMIN_ROLES = ["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]
+const TRAINER_AND_ADMIN_ROLES = ["TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -119,6 +136,7 @@ function AppRoutes() {
         <Route path="/oauth/callback" element={<OAuthCallback />} />
         <Route path="/register" element={<Register />} />
         <Route path="/trainer/application" element={<TrainerApplicationStatus />} />
+        <Route path="/trainer/accept-invite" element={<TrainerAcceptInvite />} />
         <Route
           path="/admin/trainer-applications"
           element={
@@ -135,11 +153,23 @@ function AppRoutes() {
         <Route path="/dashboard/career" element={<ProtectedRoute allowedRoles={["STUDENT"]}><CareerDashboard /></ProtectedRoute>} />
         <Route path="/my-resumes" element={<ProtectedRoute allowedRoles={["STUDENT"]}><ResumeManager /></ProtectedRoute>} />
         <Route path="/career-profile" element={<ProtectedRoute allowedRoles={["STUDENT"]}><CareerProfile /></ProtectedRoute>} />
-        <Route path="/admin/jobs" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobs /></ProtectedRoute>} />
-        <Route path="/admin/jobs/new" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobForm /></ProtectedRoute>} />
-        <Route path="/admin/jobs/:jobId/edit" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobForm /></ProtectedRoute>} />
-        <Route path="/admin/jobs/:jobId/applications" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminApplications /></ProtectedRoute>} />
-        <Route path="/admin/jobs/ingestion" element={<ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}><AdminJobIngestion /></ProtectedRoute>} />
+        {/* Admin Console routes */}
+        <Route path="/admin" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/admin/analytics" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminAnalytics /></ProtectedRoute>} />
+        <Route path="/admin/students" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminStudents /></ProtectedRoute>} />
+        <Route path="/admin/trainers" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminTrainers /></ProtectedRoute>} />
+        <Route path="/admin/courses" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminCourses /></ProtectedRoute>} />
+        <Route path="/admin/categories" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminCategories /></ProtectedRoute>} />
+        <Route path="/admin/companies" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminCompanies /></ProtectedRoute>} />
+        <Route path="/admin/announcements" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminAnnouncements /></ProtectedRoute>} />
+        <Route path="/admin/audit-logs" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminAuditLogs /></ProtectedRoute>} />
+        <Route path="/admin/settings" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminSettings /></ProtectedRoute>} />
+        <Route path="/admin/jobs" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminJobs /></ProtectedRoute>} />
+        <Route path="/admin/jobs/new" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminJobForm /></ProtectedRoute>} />
+        <Route path="/admin/jobs/:jobId/edit" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminJobForm /></ProtectedRoute>} />
+        <Route path="/admin/jobs/:jobId/applications" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminApplications /></ProtectedRoute>} />
+        <Route path="/admin/jobs/ingestion" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><AdminJobIngestion /></ProtectedRoute>} />
         {/* Workspace portal routes removed. */}
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:slug" element={<CourseDetail />} />
@@ -171,15 +201,23 @@ function AppRoutes() {
         <Route
           path="/trainer/dashboard"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/jobs"
+          element={
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
+              <TrainerJobs />
             </ProtectedRoute>
           }
         />
         <Route
           path="/trainer/courses"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerCourses />
             </ProtectedRoute>
           }
@@ -187,7 +225,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/new"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerCourseForm />
             </ProtectedRoute>
           }
@@ -195,7 +233,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/edit"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerCourseForm />
             </ProtectedRoute>
           }
@@ -203,15 +241,31 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/curriculum"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <CurriculumBuilder />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses/:slug/content"
+          element={
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
+              <TrainerCourseContent />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trainer/courses/:slug/preview"
+          element={
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
+              <TrainerCoursePreview />
             </ProtectedRoute>
           }
         />
         <Route
           path="/trainer/courses/:slug/students"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <CourseStudents />
             </ProtectedRoute>
           }
@@ -219,7 +273,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/students/:studentId"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <StudentCourseProgress />
             </ProtectedRoute>
           }
@@ -227,7 +281,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/assignments"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerAssignments />
             </ProtectedRoute>
           }
@@ -235,7 +289,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/assignments/:assignmentId/submissions"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <AssignmentSubmissions />
             </ProtectedRoute>
           }
@@ -251,7 +305,7 @@ function AppRoutes() {
         <Route
           path="/trainer/courses/:slug/assessments"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerAssessments />
             </ProtectedRoute>
           }
@@ -269,7 +323,7 @@ function AppRoutes() {
         <Route
           path="/trainer/problems"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <TrainerProblems />
             </ProtectedRoute>
           }
@@ -278,7 +332,7 @@ function AppRoutes() {
         <Route
             path="/trainer/problems/new"
             element={
-              <ProtectedRoute allowedRoles={["TRAINER"]}>
+              <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
                 <ProblemForm />
               </ProtectedRoute>
             }
@@ -286,7 +340,7 @@ function AppRoutes() {
           <Route
             path="/trainer/problems/:id/edit"
             element={
-              <ProtectedRoute allowedRoles={["TRAINER"]}>
+              <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
                 <ProblemForm />
               </ProtectedRoute>
             }
@@ -343,7 +397,7 @@ function AppRoutes() {
         <Route path="/verify/:verificationCode" element={<CertificateVerify />} />
         <Route path="/playground" element={<ProtectedRoute allowedRoles={["STUDENT", "TRAINER"]}><Playground /></ProtectedRoute>} />
 
-<Route path="/trainer/profile" element={<ProtectedRoute allowedRoles={[ "TRAINER" ]}><TrainerProfile /></ProtectedRoute>} />
+<Route path="/trainer/profile" element={<ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}><TrainerProfile /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute allowedRoles={["STUDENT", "TRAINER"]}><Profile /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute allowedRoles={["STUDENT", "TRAINER"]}><Settings /></ProtectedRoute>} />
 <Route path="/announcements" element={<ProtectedRoute allowedRoles={[ "STUDENT", "TRAINER" ]}><Announcements /></ProtectedRoute>} />
@@ -368,7 +422,7 @@ function AppRoutes() {
         <Route
           path="/trainer/students"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <Students />
             </ProtectedRoute>
           }
@@ -395,7 +449,7 @@ function AppRoutes() {
         <Route
           path="/trainer/students/:username"
           element={
-            <ProtectedRoute allowedRoles={["TRAINER"]}>
+            <ProtectedRoute allowedRoles={TRAINER_AND_ADMIN_ROLES}>
               <StudentDetail />
             </ProtectedRoute>
           }

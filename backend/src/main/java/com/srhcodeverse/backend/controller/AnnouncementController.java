@@ -27,20 +27,20 @@ public class AnnouncementController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     public AnnouncementResponse create(@Valid @RequestBody AnnouncementRequest request) {
         return service.create(request, currentUsername());
     }
 
     @PatchMapping("/{id}")
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     public AnnouncementResponse update(@PathVariable Long id,
                                        @Valid @RequestBody AnnouncementRequest request) {
         return service.update(id, request, currentUsername());
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id, currentUsername());
         return ResponseEntity.noContent().build();

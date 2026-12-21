@@ -20,5 +20,11 @@ public record CourseAdminRequest(
         @DecimalMin(value = "0", message = "price must not be negative") BigDecimal price,
         String currency,
         Boolean published,
-        Boolean enrollmentEnabled) {
+        Boolean enrollmentEnabled,
+        String language,
+        String tags,
+        String learningObjectives,
+        String prerequisites,
+        String skillsGained,
+        Boolean featuredPopular) {
 }

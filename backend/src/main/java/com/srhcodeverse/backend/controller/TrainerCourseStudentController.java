@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
  */
 @RestController
 @RequestMapping("/api/trainer/courses/{slug}/students")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
 public class TrainerCourseStudentController {
 
     private final TrainerCourseStudentService service;

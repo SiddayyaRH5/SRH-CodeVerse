@@ -11,6 +11,8 @@ export const deleteModule = (slug, moduleId) => axiosInstance.delete(`${base(slu
 
 export const createLesson = (slug, data) => axiosInstance.post(`${base(slug)}/lessons`, data)
 export const updateLesson = (slug, lessonId, data) => axiosInstance.put(`${base(slug)}/lessons/${lessonId}`, data)
+export const updateLessonVideo = (slug, lessonId, data) =>
+  axiosInstance.put(`${base(slug)}/lessons/${lessonId}/video`, data)
 export const deleteLesson = (slug, lessonId) => axiosInstance.delete(`${base(slug)}/lessons/${lessonId}`)
 
 export const reorderCurriculum = (slug, data) => axiosInstance.put(`${base(slug)}/reorder`, data)

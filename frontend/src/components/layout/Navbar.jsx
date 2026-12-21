@@ -193,7 +193,19 @@ function Navbar() {
       {menuOpen && (
         <div className="cv-user-menu absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-1.5 shadow-2xl z-50" role="menu">
           {[
-            [user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard", "Dashboard", House],
+            [
+              ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                ? "/admin/dashboard"
+                : user.role === "TRAINER"
+                ? "/trainer/dashboard"
+                : "/dashboard",
+              ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                ? "Admin Console"
+                : user.role === "TRAINER"
+                ? "Trainer Studio"
+                : "Dashboard",
+              House,
+            ],
             ...(user.role === "STUDENT" ? [
               ["/dashboard/career", "Career Dashboard", Briefcase],
               ["/saved-jobs", "Saved Jobs", Star],
@@ -201,7 +213,10 @@ function Navbar() {
               ["/career-profile", "Career Profile", UserRound],
             ] : []),
             ...(["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
-              ? [["/admin/jobs", "Manage Jobs", Briefcase]]
+              ? [
+                  ["/trainer/dashboard", "Trainer Studio", BookOpen],
+                  ["/admin/jobs", "Manage Jobs", Briefcase],
+                ]
               : []),
             ["/profile", "Profile", UserRound],
             ["/my-submissions", "My Submissions", ClipboardList],
@@ -346,8 +361,22 @@ function Navbar() {
         <div className="cv-mobile-nav-actions mt-3 pt-3 border-t border-[var(--cv-border)] flex gap-2">
           {user ? (
             <>
-              <Link to={user.role === "TRAINER" ? "/trainer/dashboard" : "/dashboard"} className="cv-secondary-btn flex-1 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>
-                Dashboard
+              <Link
+                to={
+                  ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                    ? "/admin/dashboard"
+                    : user.role === "TRAINER"
+                    ? "/trainer/dashboard"
+                    : "/dashboard"
+                }
+                className="cv-secondary-btn flex-1 !py-2"
+                tabIndex={mobileNavOpen ? 0 : -1}
+              >
+                {["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                  ? "Admin Console"
+                  : user.role === "TRAINER"
+                  ? "Trainer Studio"
+                  : "Dashboard"}
               </Link>
               <button onClick={handleLogout} className="cv-secondary-btn !text-red-500 !py-2" tabIndex={mobileNavOpen ? 0 : -1}>Logout</button>
             </>

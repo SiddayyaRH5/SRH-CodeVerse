@@ -3,14 +3,18 @@ package com.srhcodeverse.backend.service;
 import com.srhcodeverse.backend.dto.AnnouncementRequest;
 import com.srhcodeverse.backend.dto.AnnouncementResponse;
 import com.srhcodeverse.backend.entity.Announcement;
+import com.srhcodeverse.backend.entity.Course;
+import com.srhcodeverse.backend.entity.CourseProgress;
 import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.AnnouncementRepository;
+import com.srhcodeverse.backend.repository.CourseProgressRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -22,19 +26,44 @@ public class AnnouncementService {
 
     private final AnnouncementRepository announcementRepository;
     private final UserRepository userRepository;
+    private final CourseProgressRepository progressRepository;
+    private final CourseManagementService courseManagementService;
 
     public AnnouncementService(AnnouncementRepository announcementRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               CourseProgressRepository progressRepository,
+                               CourseManagementService courseManagementService) {
         this.announcementRepository = announcementRepository;
         this.userRepository = userRepository;
+        this.progressRepository = progressRepository;
+        this.courseManagementService = courseManagementService;
     }
 
     @Transactional(readOnly = true)
     public List<AnnouncementResponse> list(String username) {
         User user = user(username);
+        if (TrainerPermissionService.isAdminRole(user)) {
+            return announcementRepository.findAllByOrderByCreatedAtDesc().stream()
+                    .map(this::toResponse)
+                    .toList();
+        }
         String role = user.getRole() == null ? "STUDENT" : user.getRole().getName();
         List<String> audiences = List.of("ALL", role);
+        Set<String> visibleCourseSlugs = new HashSet<>();
+        if ("TRAINER".equalsIgnoreCase(role)) {
+            for (Course c : courseManagementService.coursesManagedBy(user)) {
+                if (c.getSlug() != null) visibleCourseSlugs.add(c.getSlug());
+            }
+        } else {
+            for (CourseProgress p : progressRepository.findByUser(user)) {
+                if (p.getCourse() != null && p.getCourse().getSlug() != null) {
+                    visibleCourseSlugs.add(p.getCourse().getSlug());
+                }
+            }
+        }
         return announcementRepository.findByAudienceInOrderByCreatedAtDesc(audiences).stream()
+                .filter(a -> a.getCourseSlug() == null || a.getCourseSlug().isBlank()
+                        || visibleCourseSlugs.contains(a.getCourseSlug()))
                 .map(this::toResponse)
                 .toList();
     }

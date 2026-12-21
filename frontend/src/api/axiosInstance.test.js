@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import {
   isPublicAuthRequest,
+  isVolatileGetRequest,
   notifyUnauthorized,
   setUnauthorizedHandler,
 } from "./axiosInstance"
@@ -32,8 +33,26 @@ describe("axiosInstance 401 handling", () => {
     expect(isPublicAuthRequest("/auth/register")).toBe(true)
     expect(isPublicAuthRequest("/auth/oauth/exchange-code")).toBe(true)
     expect(isPublicAuthRequest("/auth/login/oauth2/google")).toBe(true)
+    expect(isPublicAuthRequest("/auth/trainer-invitations/validate")).toBe(true)
+    expect(isPublicAuthRequest("/auth/trainer-invitations/accept")).toBe(true)
     expect(isPublicAuthRequest("/student/dashboard")).toBe(false)
     expect(isPublicAuthRequest("/problems")).toBe(false)
+  })
+
+  it("bypasses GET cache for admin, trainer, permission, audit, invitation, and announcement routes", () => {
+    expect(isVolatileGetRequest("/admin/dashboard/overview")).toBe(true)
+    expect(isVolatileGetRequest("/admin/courses?status=ALL")).toBe(true)
+    expect(isVolatileGetRequest("/trainer/dashboard/overview")).toBe(true)
+    expect(isVolatileGetRequest("/trainer/courses/java/cohorts")).toBe(true)
+    expect(isVolatileGetRequest("/trainer/jobs")).toBe(true)
+    expect(isVolatileGetRequest("/admin/trainers/1/permissions")).toBe(true)
+    expect(isVolatileGetRequest("/audit-logs")).toBe(true)
+    expect(isVolatileGetRequest("/announcements")).toBe(true)
+    expect(isVolatileGetRequest("/seats/availability")).toBe(true)
+    // Public catalog/content routes remain cacheable
+    expect(isVolatileGetRequest("/courses")).toBe(false)
+    expect(isVolatileGetRequest("/courses/java-mastery")).toBe(false)
+    expect(isVolatileGetRequest("/problems/two-sum")).toBe(false)
   })
 
   it("clears stored credentials and calls the registered handler", () => {

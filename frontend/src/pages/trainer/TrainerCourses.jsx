@@ -10,6 +10,8 @@ import ConfirmModal from "../../components/common/ConfirmModal"
 import EmptyState from "../../components/common/EmptyState"
 import { SkeletonCards } from "../../components/common/Skeleton"
 import { useToast } from "../../context/ToastContext"
+import ManagementShell from "../../components/management/ManagementShell"
+import { StatusBadge } from "../../components/management/ui"
 
 const FILTERS = ["ALL", "DRAFT", "PUBLISHED", "ARCHIVED"]
 
@@ -87,24 +89,17 @@ function TrainerCourses() {
   }
 
   return (
-    <main className="cv-premium-page relative overflow-hidden">
-      <div className="cv-hero-orb cv-orb-purple" aria-hidden="true" />
-      <div className="cv-hero-orb cv-orb-cyan" aria-hidden="true" />
-      <section className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="cv-kicker">TRAINER WORKSPACE</p>
-            <h1 className="mt-2 text-[28px] font-black tracking-tight sm:text-[32px]">
-              My <span className="cv-gradient-text">courses.</span>
-            </h1>
-            <p className="mt-2 text-[13px] text-[var(--cv-muted)]">
-              Manage the courses you own. You cannot see or edit another trainer&apos;s courses.
-            </p>
-          </div>
-          <Link to="/trainer/courses/new" className="cv-primary-btn !px-4 !py-2.5 text-sm">
-            + Create Course
-          </Link>
-        </div>
+    <ManagementShell
+      mode="trainer"
+      title="My Courses"
+      subtitle="Manage courses you own or are assigned to. Edit curriculum, content, students, assignments, and assessments."
+      actions={
+        <Link to="/trainer/courses/new" className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+          + Create Course
+        </Link>
+      }
+    >
+      <section className="relative z-10 w-full">
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {FILTERS.map((option) => (
@@ -170,9 +165,14 @@ function TrainerCourses() {
                     className="cv-panel flex flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-emerald-400/40"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${STATUS_STYLES[course.status] || ""}`}>
-                        {course.status}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${STATUS_STYLES[course.status] || ""}`}>
+                          {course.status}
+                        </span>
+                        {course.approvalStatus && course.approvalStatus !== "APPROVED" && (
+                          <StatusBadge value={course.approvalStatus} />
+                        )}
+                      </div>
                       <span className="text-[11px] text-[var(--cv-muted)]">
                         {course.courseType === "PAID" ? `${course.currency} ${course.price}` : "Free"}
                       </span>
@@ -196,6 +196,12 @@ function TrainerCourses() {
                       </Link>
                       <Link to={`/trainer/courses/${course.slug}/curriculum`} className="font-bold text-emerald-700 dark:text-lime-300 hover:text-emerald-800 dark:hover:text-emerald-300">
                         Curriculum
+                      </Link>
+                      <Link to={`/trainer/courses/${course.slug}/content`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">
+                        Content
+                      </Link>
+                      <Link to={`/trainer/courses/${course.slug}/preview`} className="font-bold text-[var(--cv-muted)] hover:text-[var(--cv-text)]">
+                        Preview
                       </Link>
                       <Link to={`/trainer/courses/${course.slug}/students`} className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300">
                         Students
@@ -246,7 +252,7 @@ function TrainerCourses() {
         onConfirm={runPendingAction}
         onCancel={() => (!working ? setPending(null) : null)}
       />
-    </main>
+    </ManagementShell>
   )
 }
 

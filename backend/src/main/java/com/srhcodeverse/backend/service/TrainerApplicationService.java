@@ -67,9 +67,9 @@ public class TrainerApplicationService {
                 .areasOfExpertise(trimToNull(request.getAreasOfExpertise()))
                 .teachingExperience(trimToNull(request.getTeachingExperience()))
                 .qualifications(trimToNull(request.getQualifications()))
-                .linkedinUrl(trimToNull(request.getLinkedinUrl()))
-                .githubUrl(trimToNull(request.getGithubUrl()))
-                .portfolioUrl(trimToNull(request.getPortfolioUrl()))
+                .linkedinUrl(VideoUrlValidator.validateOptionalHttpUrl(trimToNull(request.getLinkedinUrl()), "LinkedIn URL"))
+                .githubUrl(VideoUrlValidator.validateOptionalHttpUrl(trimToNull(request.getGithubUrl()), "GitHub URL"))
+                .portfolioUrl(VideoUrlValidator.validateOptionalHttpUrl(trimToNull(request.getPortfolioUrl()), "Portfolio URL"))
                 .status(TrainerApplicationStatus.PENDING_APPROVAL)
                 .build();
         return toResponse(applications.save(application));

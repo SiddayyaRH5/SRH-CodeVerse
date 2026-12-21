@@ -73,4 +73,18 @@ public class CourseLesson {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id")
     private CourseModule module;
+
+    /** YOUTUBE, VIMEO, DIRECT, or UPLOADED. Nullable for legacy lessons. */
+    @Column(name = "video_provider", length = 24)
+    private String videoProvider;
+
+    @Column(name = "video_duration_seconds")
+    private Integer videoDurationSeconds;
+
+    @Column(name = "video_thumbnail_url", length = 1000)
+    private String videoThumbnailUrl;
+
+    /** Private object-storage key (never exposed directly to unauthorized clients). */
+    @Column(name = "video_object_key", length = 500)
+    private String videoObjectKey;
 }

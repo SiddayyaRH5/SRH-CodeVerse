@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -26,4 +28,18 @@ public interface UserRepository extends JpaRepository<User, Long> {
     long countByRole(Role role);
     boolean existsByRole(Role role);
     List<User> findByRole_NameIn(Collection<String> roleNames);
+
+    @Query("""
+            select u from User u
+            where upper(u.role.name) in :roles
+              and (:status = '' or upper(coalesce(u.accountStatus, 'ACTIVE')) = upper(:status))
+              and (:q = '' or lower(u.username) like lower(concat('%', :q, '%'))
+                           or lower(u.email) like lower(concat('%', :q, '%'))
+                           or lower(coalesce(u.fullName, '')) like lower(concat('%', :q, '%')))
+            order by u.createdAt desc, u.id desc
+            """)
+    Page<User> searchByRoles(@Param("roles") Collection<String> roles,
+                             @Param("status") String status,
+                             @Param("q") String q,
+                             Pageable pageable);
 }

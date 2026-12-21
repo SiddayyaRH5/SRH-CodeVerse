@@ -23,6 +23,11 @@ const INITIAL_FORM = {
   currency: "INR",
   published: false,
   enrollmentEnabled: true,
+  language: "English",
+  tags: "",
+  learningObjectives: "",
+  prerequisites: "",
+  skillsGained: "",
 }
 
 const LABEL = "mb-1.5 block text-[13px] font-medium text-[var(--cv-muted)]"
@@ -62,6 +67,11 @@ function TrainerCourseForm() {
           currency: course.currency ?? "INR",
           published: Boolean(course.published),
           enrollmentEnabled: course.enrollmentEnabled !== false,
+          language: course.language ?? "English",
+          tags: course.tags ?? "",
+          learningObjectives: course.learningObjectives ?? "",
+          prerequisites: course.prerequisites ?? "",
+          skillsGained: course.skillsGained ?? "",
         }))
       })
       .catch((err) => setError(err.response?.data?.message || "Could not load the course."))
@@ -227,6 +237,33 @@ function TrainerCourseForm() {
             <div>
               <label className={LABEL} htmlFor="course-price">Price {form.courseType === "PAID" ? "*" : ""}</label>
               <input id="course-price" name="price" type="number" min="0" step="0.01" className="cv-input" value={form.price} onChange={update} disabled={saving || form.courseType !== "PAID"} />
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className={LABEL} htmlFor="course-language">Language</label>
+              <input id="course-language" name="language" className="cv-input" value={form.language} onChange={update} placeholder="English" disabled={saving} />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor="course-tags">Tags (comma-separated)</label>
+              <input id="course-tags" name="tags" className="cv-input" value={form.tags} onChange={update} placeholder="java, backend, spring" disabled={saving} />
+            </div>
+          </div>
+
+          <div>
+            <label className={LABEL} htmlFor="course-learningObjectives">Learning objectives</label>
+            <textarea id="course-learningObjectives" name="learningObjectives" className="cv-input min-h-[70px]" rows={2} value={form.learningObjectives} onChange={update} placeholder="What learners will achieve" disabled={saving} />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className={LABEL} htmlFor="course-prerequisites">Prerequisites</label>
+              <textarea id="course-prerequisites" name="prerequisites" className="cv-input min-h-[70px]" rows={2} value={form.prerequisites} onChange={update} disabled={saving} />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor="course-skillsGained">Skills gained</label>
+              <textarea id="course-skillsGained" name="skillsGained" className="cv-input min-h-[70px]" rows={2} value={form.skillsGained} onChange={update} disabled={saving} />
             </div>
           </div>
 
