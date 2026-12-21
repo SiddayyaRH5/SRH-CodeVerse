@@ -31,12 +31,12 @@ const communityLinks = [
 ]
 
 const supportLinks = [
-  { label: "About KodingTree", href: "mailto:siddusrh@gmail.com?subject=About%20KodingTree" },
-  { label: "Contact Us", href: "mailto:siddusrh@gmail.com" },
-  { label: "Help Center", href: "mailto:siddusrh@gmail.com?subject=KodingTree%20Support" },
-  { label: "FAQs", href: "mailto:siddusrh@gmail.com?subject=KodingTree%20FAQs" },
-  { label: "Privacy Policy", href: "mailto:siddusrh@gmail.com?subject=Privacy%20Policy%20Request" },
-  { label: "Terms & Conditions", href: "mailto:siddusrh@gmail.com?subject=Terms%20and%20Conditions%20Request" },
+  { label: "About KodingTree", href: "https://kodingtree.com/about-us/" },
+  { label: "Contact Us", href: "https://kodingtree.com/about-us/" },
+  { label: "Help Center", href: "https://kodingtree.com/about-us/" },
+  { label: "FAQs", href: "https://kodingtree.com/about-us/" },
+  { label: "Privacy Policy", href: "https://kodingtree.com/about-us/" },
+  { label: "Terms & Conditions", href: "https://kodingtree.com/about-us/" },
 ]
 
 const newsletterPerks = ["Learning tips", "New courses", "Platform updates"]
@@ -320,7 +320,7 @@ function Footer() {
           <ul>
             {supportLinks.map(({ label, href }) => (
               <li key={label}>
-                <a href={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer">
                   <ChevronRight size={14} strokeWidth={2.5} aria-hidden="true" />
                   <span>{label}</span>
                 </a>
