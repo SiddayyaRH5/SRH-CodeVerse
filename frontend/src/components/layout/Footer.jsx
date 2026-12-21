@@ -20,6 +20,21 @@ const WhatsAppIcon = (props) => (
     <path d="M19.11 4.93A9.84 9.84 0 0 0 12.1 2a9.9 9.9 0 0 0-8.57 14.82L2.2 22l5.3-1.39A9.86 9.86 0 0 0 12.09 22h.01A9.9 9.9 0 0 0 22 12.1a9.84 9.84 0 0 0-2.89-7.17ZM12.1 20.33h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.15.83.84-3.07-.2-.32a8.22 8.22 0 1 1 7 3.88Zm4.5-6.15c-.25-.12-1.47-.72-1.7-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.13.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z" />
   </svg>
 )
+const InstagramIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" />
+  </svg>
+)
+const FacebookIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.72V4.14A22.5 22.5 0 0 0 14.3 4c-2.5 0-4.2 1.52-4.2 4.32v2.28H7.3v3.2h2.8V22h3.4Z" />
+  </svg>
+)
+const YouTubeIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+  </svg>
+)
 const TelegramIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
     <path d="M21.94 4.66a1.25 1.25 0 0 0-1.3-.2L2.7 11.7a1.1 1.1 0 0 0 .03 2.04l4.56 1.57 1.76 5.56c.12.37.43.65.82.71.05.01.11.02.16.02.34 0 .67-.16.87-.44l2.53-3.45 4.78 3.5c.19.14.42.21.65.21.15 0 .3-.03.44-.09.36-.16.62-.49.69-.88l2.24-14.02c.09-.54-.11-1.09-.55-1.41ZM9.2 14.2l8.36-6.51-6.63 7.65-.35 2.84L9.2 14.2Z" />
@@ -91,7 +106,7 @@ function Footer() {
     { label: "Success Stories", to: "/announcements" },
   ]
   const supportLinks = [
-    { label: "About Us", to: "/" },
+    { label: "About Us", href: "https://kodingtree.com/about-us/", external: true },
     { label: "Contact Us", href: "mailto:siddusrh@gmail.com" },
     { label: "Help Center", href: "mailto:siddusrh@gmail.com?subject=KodingTree%20Help%20Center" },
     { label: "FAQs", href: "mailto:siddusrh@gmail.com?subject=KodingTree%20FAQs" },
@@ -99,10 +114,10 @@ function Footer() {
     { label: "Terms & Conditions", href: "mailto:siddusrh@gmail.com?subject=KodingTree%20Terms%20and%20Conditions" },
   ]
   const socialLinks = [
-    { label: "GitHub", href: "https://github.com/SiddayyaRH5", Icon: GitHubIcon },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/siddayyahiremath/", Icon: LinkedInIcon },
-    { label: "WhatsApp", href: "https://wa.me/918088285205", Icon: WhatsAppIcon },
-    { label: "Telegram", href: "https://t.me/siddusrh", Icon: TelegramIcon },
+    { label: "Instagram", href: "https://www.instagram.com/koding_tree/", Icon: InstagramIcon },
+    { label: "Facebook", href: "https://www.facebook.com/people/Koding-Tree/", Icon: FacebookIcon },
+    { label: "YouTube", href: "https://www.youtube.com/watch?v=J5JfmpFn6zA", Icon: YouTubeIcon },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/kodingtree/", Icon: LinkedInIcon },
   ]
 
   const renderLinks = (items) => items.map((item) => {
