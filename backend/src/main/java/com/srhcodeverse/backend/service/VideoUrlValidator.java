@@ -13,6 +13,11 @@ public final class VideoUrlValidator {
 
     public record ValidatedVideo(String url, String provider) {}
 
+    /** Returns the provider label for a safe video URL. */
+    public static String detectProvider(String rawUrl) {
+        return validateVideoUrl(rawUrl).provider();
+    }
+
     public static ValidatedVideo validateVideoUrl(String rawUrl) {
         if (rawUrl == null || rawUrl.isBlank()) {
             return new ValidatedVideo(null, null);
