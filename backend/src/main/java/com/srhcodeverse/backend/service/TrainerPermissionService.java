@@ -22,7 +22,7 @@ public class TrainerPermissionService {
     public static boolean isAdminRole(User user) {
         String role = user == null || user.getRole() == null || user.getRole().getName() == null
                 ? "" : user.getRole().getName().trim().toUpperCase(Locale.ROOT);
-        return "ADMIN".equals(role) || "ORG_ADMIN".equals(role) || "SUPER_ADMIN".equals(role);
+        return "ADMIN".equals(role);
     }
 
     @Transactional(readOnly = true)

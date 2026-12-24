@@ -36,6 +36,7 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        seedRole("ADMIN");
         seedRole("STUDENT");
         seedRole("TRAINER");
 

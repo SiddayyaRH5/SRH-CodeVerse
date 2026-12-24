@@ -276,13 +276,23 @@ describe("Login account type selection", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/trainer/dashboard")
   })
 
-  it("routes workspace roles to the workspace selector", async () => {
-    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "org", role: "ORG_ADMIN" } })
+  it("routes an ADMIN account to the admin dashboard regardless of toggle selection", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "admin", role: "ADMIN" } })
     render()
-    setInput("#login-identifier", "org")
+    setInput("#login-identifier", "admin")
     setInput("#login-password", "SecretPass1")
     submit()
     await settle()
-    expect(mocks.navigate).toHaveBeenCalledWith("/workspace/select")
+    expect(mocks.navigate).toHaveBeenCalledWith("/admin/dashboard")
+  })
+
+  it("never routes unknown or obsolete roles to the removed workspace selector", async () => {
+    mocks.loginUser.mockResolvedValue({ status: 200, data: { token: "t", username: "legacy", role: "LEGACY_ROLE" } })
+    render()
+    setInput("#login-identifier", "legacy")
+    setInput("#login-password", "SecretPass1")
+    submit()
+    await settle()
+    expect(mocks.navigate).toHaveBeenCalledWith("/")
   })
 })

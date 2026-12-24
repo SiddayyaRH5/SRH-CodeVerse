@@ -13,12 +13,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Administrator Console REST API. Strictly restricted to ADMIN, ORG_ADMIN and SUPER_ADMIN.
+ * Administrator Console REST API. Strictly restricted to ADMIN.
  * Trainers and students receive HTTP 403.
  */
 @RestController
 @RequestMapping("/api/admin")
-@PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
     private final AdminService adminService;

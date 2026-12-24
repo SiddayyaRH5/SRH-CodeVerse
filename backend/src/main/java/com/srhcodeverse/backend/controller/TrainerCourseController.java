@@ -16,7 +16,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/trainer/courses")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
 public class TrainerCourseController {
 
     private final CourseManagementService service;

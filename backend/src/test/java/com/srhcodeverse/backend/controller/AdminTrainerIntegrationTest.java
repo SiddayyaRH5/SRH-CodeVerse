@@ -102,8 +102,8 @@ class AdminTrainerIntegrationTest {
     @Test
     void trainerPermissionServiceRecognizesOnlyAdminRoles() {
         assertTrue(TrainerPermissionService.isAdminRole(userWithRole("ADMIN")));
-        assertTrue(TrainerPermissionService.isAdminRole(userWithRole("ORG_ADMIN")));
-        assertTrue(TrainerPermissionService.isAdminRole(userWithRole("SUPER_ADMIN")));
+        assertFalse(TrainerPermissionService.isAdminRole(userWithRole("ORG_ADMIN")));
+        assertFalse(TrainerPermissionService.isAdminRole(userWithRole("SUPER_ADMIN")));
         assertFalse(TrainerPermissionService.isAdminRole(userWithRole("TRAINER")));
         assertFalse(TrainerPermissionService.isAdminRole(userWithRole("STUDENT")));
     }

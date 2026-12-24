@@ -11,7 +11,7 @@ import java.util.Map;
 /** Administrative controls for automated job discovery. */
 @RestController
 @RequestMapping("/api/admin/jobs/ingestion")
-@PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN','ORG_ADMIN')")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminJobIngestionController {
 
     private final JobIngestionService ingestionService;

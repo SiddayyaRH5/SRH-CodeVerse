@@ -24,19 +24,19 @@ public class TrainerStudentController {
         this.dashboardService = dashboardService;
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/api/trainer/students")
     public List<StudentSummaryResponse> getAllStudents(Authentication authentication) {
         return trainerStudentService.getStudentsForActor(authentication.getName());
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/api/trainer/students/{username}")
     public StudentDetailResponse getStudentDetail(@PathVariable String username, Authentication authentication) {
         return trainerStudentService.getStudentDetailForActor(username, authentication.getName());
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/api/trainer/students/{username}/activity")
     public ActivityHeatmapResponse getStudentActivity(@PathVariable String username, Authentication authentication) {
         trainerStudentService.assertCanViewStudent(username, authentication.getName());

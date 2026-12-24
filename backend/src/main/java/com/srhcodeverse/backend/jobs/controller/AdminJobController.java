@@ -27,7 +27,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/admin/jobs")
-@PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN','ORG_ADMIN')")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminJobController {
 
     private final JobPostingService jobPostingService;

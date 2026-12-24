@@ -6,6 +6,7 @@ import ProtectedRoute from "./ProtectedRoute"
 import Landing from "../pages/student/Landing"
 import NotFound from "../pages/student/NotFound"
 import { getRouteLoader } from "./routeLoaders"
+import { ADMIN_ROLES, TRAINER_AND_ADMIN_ROLES } from "../utils/roles"
 
 const ForgotPassword = lazy(getRouteLoader("/forgot-password"))
 const MySubmissions = lazy(getRouteLoader("/my-submissions"))
@@ -82,9 +83,6 @@ const TrainerCoursePreview = lazy(() => import("../pages/trainer/TrainerCoursePr
 const TrainerJobs = lazy(getRouteLoader("/trainer/jobs"))
 const TrainerAcceptInvite = lazy(getRouteLoader("/trainer/accept-invite"))
 
-const ADMIN_ROLES = ["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]
-const TRAINER_AND_ADMIN_ROLES = ["TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]
-
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
 
@@ -140,7 +138,7 @@ function AppRoutes() {
         <Route
           path="/admin/trainer-applications"
           element={
-            <ProtectedRoute allowedRoles={["ADMIN", "ORG_ADMIN", "SUPER_ADMIN"]}>
+            <ProtectedRoute allowedRoles={ADMIN_ROLES}>
               <TrainerApplicationsAdmin />
             </ProtectedRoute>
           }

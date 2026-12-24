@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState } from "react"
 import { useAuth } from "../../context/AuthContext"
+import { STUDENT_AND_TRAINER_ROLES } from "../../utils/roles"
 import MentorIdentity from "./MentorIdentity"
 
 const loadMentorDrawer = () => import("./AIMentorDrawer")
@@ -13,12 +14,13 @@ function prefetchMentor() {
 /**
  * Lightweight shell mounted inside PageLayout so AIMentorDrawer, its markdown
  * renderer, and its API helpers stay out of the initial bundle until opened.
+ * Matches backend /api/ai/mentor/** policy: STUDENT and TRAINER only.
  */
 export default function AIMentorLazy() {
   const { user } = useAuth()
   const [activated, setActivated] = useState(false)
 
-  if (!user) return null
+  if (!user || !STUDENT_AND_TRAINER_ROLES.includes(user.role)) return null
 
   if (activated) {
     return (

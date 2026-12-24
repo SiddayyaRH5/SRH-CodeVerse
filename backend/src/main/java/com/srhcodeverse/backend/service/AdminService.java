@@ -33,7 +33,7 @@ public class AdminService {
 
     private static final List<String> STUDENT_ROLES = List.of("STUDENT");
     private static final List<String> TRAINER_ROLES = List.of("TRAINER");
-    private static final List<String> ADMIN_ROLES = List.of("ADMIN", "ORG_ADMIN", "SUPER_ADMIN");
+    private static final List<String> ADMIN_ROLES = List.of("ADMIN");
     private static final Set<String> VALID_ACCOUNT_STATUSES = Set.of("ACTIVE", "SUSPENDED", "DEACTIVATED");
     private static final Set<String> VALID_AUDIENCES = Set.of("ALL", "STUDENT", "TRAINER", "ADMIN");
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();

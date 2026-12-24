@@ -202,11 +202,11 @@ public SecurityFilterChain securityFilterChain(
                         .requestMatchers("/api/courses/*/progress", "/api/courses/*/enroll").authenticated()
                         .requestMatchers("/api/courses/**").permitAll()
                         .requestMatchers("/api/admin/**")
-                                .hasAnyRole("ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
+                                .hasRole("ADMIN")
                         .requestMatchers("/api/trainer/**")
-                                .hasAnyRole("TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
+                                .hasAnyRole("TRAINER", "ADMIN")
                         .requestMatchers("/api/problems/*/imported-data")
-                                .hasAnyRole("STUDENT", "TRAINER", "ADMIN", "ORG_ADMIN", "SUPER_ADMIN")
+                                .hasAnyRole("STUDENT", "TRAINER", "ADMIN")
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
                         .userInfoEndpoint(userInfo ->

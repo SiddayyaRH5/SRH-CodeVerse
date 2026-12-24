@@ -21,8 +21,7 @@ import java.util.Set;
 @RequestMapping("/api/student")
 public class StudentCareerController {
 
-    private static final Set<String> ADMIN_AUTHORITIES =
-            Set.of("ROLE_SUPER_ADMIN", "ROLE_ADMIN", "ROLE_ORG_ADMIN");
+    private static final Set<String> ADMIN_AUTHORITIES = Set.of("ROLE_ADMIN");
 
     private final ResumeService resumeService;
     private final CareerProfileService careerProfileService;

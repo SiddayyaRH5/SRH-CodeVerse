@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/trainer/courses/{slug}/curriculum")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
 public class TrainerCurriculumController {
 
     private final CurriculumService service;

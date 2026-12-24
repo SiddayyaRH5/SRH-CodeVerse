@@ -49,7 +49,7 @@ public class ProblemController {
 
     // ---------- TRAINER endpoints ----------
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @PostMapping("/trainer/problems")
     public ResponseEntity<ProblemResponse> createProblem(
             @Valid @RequestBody ProblemRequest request) {
@@ -61,7 +61,7 @@ public class ProblemController {
         );
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/trainer/problems")
     public ResponseEntity<List<ProblemResponse>> getAllProblemsForTrainer() {
 
@@ -70,7 +70,7 @@ public class ProblemController {
         );
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/trainer/problems/{id}")
     public ResponseEntity<ProblemResponse> getProblemForTrainer(
             @PathVariable Long id) {
@@ -80,7 +80,7 @@ public class ProblemController {
         );
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @PutMapping("/trainer/problems/{id}")
     public ResponseEntity<ProblemResponse> updateProblem(
             @PathVariable Long id,
@@ -91,7 +91,7 @@ public class ProblemController {
         );
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @DeleteMapping("/trainer/problems/{id}")
     public ResponseEntity<Void> deleteProblem(
             @PathVariable Long id) {

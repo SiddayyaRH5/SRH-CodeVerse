@@ -37,9 +37,10 @@ const ACCOUNT_TYPES = [
 
 // Maps the verified role to its landing page. The selected account type never grants access.
 function landingPathForRole(role) {
+  if (role === "ADMIN") return "/admin/dashboard"
   if (role === "TRAINER") return "/trainer/dashboard"
   if (role === "STUDENT") return "/dashboard"
-  return "/workspace/select"
+  return "/"
 }
 
 const GitHubIcon = () => (
@@ -149,14 +150,15 @@ function Login() {
     try {
       const response = await loginUser({ identifier, password: form.password })
       const role = response.data.role
+      const isAdmin = role === "ADMIN"
       const isTrainer = role === "TRAINER"
 
-      // The selected account type must match the verified role; it never grants access.
-      if (accountType === "trainer" && !isTrainer) {
+      // The selected account type must match Student/Trainer; it never grants access.
+      if (!isAdmin && accountType === "trainer" && !isTrainer) {
         setError("This account is not registered as a Trainer. Switch to Student or use a trainer account.")
         return
       }
-      if (accountType === "student" && isTrainer) {
+      if (!isAdmin && accountType === "student" && isTrainer) {
         setError("This is a Trainer account. Select Trainer to continue.")
         return
       }

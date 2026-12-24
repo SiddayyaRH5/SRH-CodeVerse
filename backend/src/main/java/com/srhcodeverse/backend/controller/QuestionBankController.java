@@ -14,7 +14,7 @@ import java.util.List;
 /** Trainer-owned reusable question bank. */
 @RestController
 @RequestMapping("/api/trainer/question-bank")
-@PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
 public class QuestionBankController {
 
     private final AssessmentService service;

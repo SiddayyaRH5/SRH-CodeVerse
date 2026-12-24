@@ -1,6 +1,6 @@
 import axiosInstance from "./axiosInstance"
 
-// Administrator Console API. Enforced server-side for ADMIN, ORG_ADMIN, SUPER_ADMIN.
+// Administrator Console API. Enforced server-side for ADMIN.
 export const getAdminDashboard = () => axiosInstance.get("/admin/dashboard")
 export const getAdminAnalytics = () => axiosInstance.get("/admin/analytics")
 export const getAdminJobAnalytics = () => axiosInstance.get("/admin/jobs/analytics")

@@ -18,7 +18,7 @@ public class AnalyticsController {
         this.analyticsService = analyticsService;
     }
 
-    @PreAuthorize("hasRole('TRAINER')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @GetMapping("/api/trainer/analytics")
     public AnalyticsResponse getAnalytics() {
         return analyticsService.getAnalytics();

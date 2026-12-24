@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 @Service
 public class JobApplicationService {
 
-    private static final Set<String> ADMIN_ROLES = Set.of("SUPER_ADMIN", "ADMIN", "ORG_ADMIN");
+    private static final Set<String> ADMIN_ROLES = Set.of("ADMIN");
 
     private static final Map<ApplicationStatus, Set<ApplicationStatus>> TRANSITIONS = buildTransitions();
     private static final Set<ApplicationStatus> WITHDRAWABLE = EnumSet.of(

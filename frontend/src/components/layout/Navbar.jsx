@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
 import { useTheme } from "../../context/ThemeContext"
 import { prefetchRoute } from "../../routes/routeLoaders"
+import { isAdminRole } from "../../utils/roles"
 import {
   Award,
   BarChart3,
@@ -194,12 +195,12 @@ function Navbar() {
         <div className="cv-user-menu absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-1.5 shadow-2xl z-50" role="menu">
           {[
             [
-              ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+              isAdminRole(user.role)
                 ? "/admin/dashboard"
                 : user.role === "TRAINER"
                 ? "/trainer/dashboard"
                 : "/dashboard",
-              ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+              isAdminRole(user.role)
                 ? "Admin Console"
                 : user.role === "TRAINER"
                 ? "Trainer Studio"
@@ -212,7 +213,7 @@ function Navbar() {
               ["/my-resumes", "My Resumes", FileText],
               ["/career-profile", "Career Profile", UserRound],
             ] : []),
-            ...(["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+            ...(isAdminRole(user.role)
               ? [
                   ["/trainer/dashboard", "Trainer Studio", BookOpen],
                   ["/admin/jobs", "Manage Jobs", Briefcase],
@@ -363,7 +364,7 @@ function Navbar() {
             <>
               <Link
                 to={
-                  ["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                  isAdminRole(user.role)
                     ? "/admin/dashboard"
                     : user.role === "TRAINER"
                     ? "/trainer/dashboard"
@@ -372,7 +373,7 @@ function Navbar() {
                 className="cv-secondary-btn flex-1 !py-2"
                 tabIndex={mobileNavOpen ? 0 : -1}
               >
-                {["SUPER_ADMIN", "ADMIN", "ORG_ADMIN"].includes(user.role)
+                {isAdminRole(user.role)
                   ? "Admin Console"
                   : user.role === "TRAINER"
                   ? "Trainer Studio"

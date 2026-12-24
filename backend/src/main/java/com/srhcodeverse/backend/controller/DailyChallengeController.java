@@ -24,7 +24,7 @@ public class DailyChallengeController {
         return dailyChallengeService.getTodaysChallenge(username);
     }
 
-    @PreAuthorize("hasAnyRole('TRAINER','ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('TRAINER','ADMIN')")
     @PutMapping("/trainer/daily-challenge")
     public void setTodaysChallenge(@Valid @RequestBody SetDailyChallengeRequest request) {
         dailyChallengeService.setTodaysChallenge(request);

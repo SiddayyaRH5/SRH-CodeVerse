@@ -81,7 +81,7 @@ class JobPortalIntegrationTest {
         }
 
         Role studentRole = ensureRole("STUDENT");
-        Role adminRole = ensureRole("SUPER_ADMIN");
+        Role adminRole = ensureRole("ADMIN");
         Role trainerRole = ensureRole("TRAINER");
         saveUser(ADMIN, adminRole);
         saveUser(STUDENT, studentRole);
@@ -149,20 +149,20 @@ class JobPortalIntegrationTest {
         Long applicationId = apply(jobId, STUDENT);
 
         mockMvc.perform(patch("/api/admin/jobs/{job}/applications/{app}/status", jobId, applicationId)
-                        .with(user(ADMIN).roles("SUPER_ADMIN"))
+                        .with(user(ADMIN).roles("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"SELECTED\"}"))
                 .andExpect(status().isBadRequest());
 
         mockMvc.perform(patch("/api/admin/jobs/{job}/applications/{app}/status", jobId, applicationId)
-                        .with(user(ADMIN).roles("SUPER_ADMIN"))
+                        .with(user(ADMIN).roles("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"UNDER_REVIEW\",\"publicNote\":\"Looks good\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UNDER_REVIEW"));
 
         mockMvc.perform(get("/api/admin/jobs/{job}/applications/{app}", jobId, applicationId)
-                        .with(user(ADMIN).roles("SUPER_ADMIN")))
+                        .with(user(ADMIN).roles("ADMIN")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.history.length()").value(2));
     }
@@ -244,7 +244,7 @@ class JobPortalIntegrationTest {
     private Long createJob(String title, JobStatus status, Map<String, Object> overrides) throws Exception {
         Map<String, Object> overridesCopy = overrides == null ? new HashMap<>() : new HashMap<>(overrides);
         String json = mockMvc.perform(post("/api/admin/jobs")
-                        .with(user(ADMIN).roles("SUPER_ADMIN"))
+                        .with(user(ADMIN).roles("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jobBody(title, overridesCopy)))
                 .andExpect(status().isCreated())
@@ -253,7 +253,7 @@ class JobPortalIntegrationTest {
 
         if (status != null && status != JobStatus.DRAFT) {
             mockMvc.perform(patch("/api/admin/jobs/{id}/status", id)
-                            .with(user(ADMIN).roles("SUPER_ADMIN"))
+                            .with(user(ADMIN).roles("ADMIN"))
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"status\":\"" + status.name() + "\"}"))
                     .andExpect(status().isOk());

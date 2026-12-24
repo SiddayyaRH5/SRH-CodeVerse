@@ -276,9 +276,9 @@ class JobIngestionIntegrationTest {
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", adminToken))
                 .andExpect(status().isOk());
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", orgAdminToken))
-                .andExpect(status().isOk());
+                .andExpect(status().isForbidden());
         mockMvc.perform(get("/api/admin/jobs/ingestion/status").header("Authorization", superAdminToken))
-                .andExpect(status().isOk());
+                .andExpect(status().isForbidden());
         mockMvc.perform(post("/api/admin/jobs/ingestion/expire").header("Authorization", adminToken))
                 .andExpect(status().isOk());
     }

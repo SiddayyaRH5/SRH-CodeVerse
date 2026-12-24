@@ -38,14 +38,14 @@ public class TrainerApplicationController {
     }
 
     @GetMapping("/api/admin/trainer-applications")
-    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<TrainerApplicationResponse>> list(
             @RequestParam(required = false) String status) {
         return ResponseEntity.ok(service.list(status));
     }
 
     @PutMapping("/api/admin/trainer-applications/{id}/approve")
-    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TrainerApplicationResponse> approve(
             @PathVariable Long id,
             @RequestBody(required = false) TrainerApplicationReviewRequest review,
@@ -55,7 +55,7 @@ public class TrainerApplicationController {
     }
 
     @PutMapping("/api/admin/trainer-applications/{id}/reject")
-    @PreAuthorize("hasAnyRole('ADMIN','ORG_ADMIN','SUPER_ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TrainerApplicationResponse> reject(
             @PathVariable Long id,
             @RequestBody(required = false) TrainerApplicationReviewRequest review,
