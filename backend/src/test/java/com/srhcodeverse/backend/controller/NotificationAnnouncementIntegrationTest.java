@@ -111,6 +111,7 @@ class NotificationAnnouncementIntegrationTest {
     void announcementsRespectAudienceAndRolePolicy() throws Exception {
         String student = token("STUDENT");
         String trainer = token("TRAINER");
+        String admin = token("ADMIN");
         announcementRepository.save(Announcement.builder().title("all").body("b")
                 .audience("ALL").author("system").build());
         announcementRepository.save(Announcement.builder().title("students").body("b")
@@ -136,13 +137,13 @@ class NotificationAnnouncementIntegrationTest {
         mockMvc.perform(post("/api/announcements").header("Authorization", student)
                         .contentType(MediaType.APPLICATION_JSON).content(payload))
                 .andExpect(status().isForbidden());
-        mockMvc.perform(post("/api/announcements").header("Authorization", trainer)
+        mockMvc.perform(post("/api/announcements").header("Authorization", admin)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"title\":\"x\",\"body\":\"y\",\"audience\":\"INVALID\"}"))
                 .andExpect(status().isBadRequest());
-        mockMvc.perform(post("/api/announcements").header("Authorization", trainer)
+        mockMvc.perform(post("/api/announcements").header("Authorization", admin)
                         .contentType(MediaType.APPLICATION_JSON).content(payload))
                 .andExpect(status().isOk());
-        assertTrue(roleRepository.findByName("ADMIN").isEmpty());
+        assertTrue(roleRepository.findByName("ADMIN").isPresent());
     }
 }

@@ -239,15 +239,20 @@ public class DockerExecutionService {
             return executeHostProcessBatch(sourceCode, inputs, selected, start);
         }
 
-        if ("java".equals(selected)) {
-            return executeBatchJavaInternal(sourceCode, inputs);
-        }
-
-        if (!"python".equals(selected) && !"javascript".equals(selected)) {
+        if (!"java".equals(selected) && !"python".equals(selected) && !"javascript".equals(selected)) {
             return new BatchDockerResult(false, "Unsupported language: " + selected, List.of(), 0);
         }
 
-        return executeInterpretedBatch(sourceCode, inputs, selected);
+        // A reachable Docker daemon does not guarantee that it can mount the
+        // application's temporary directory (common in CI and nested containers).
+        // Fall back to the isolated host runner when container startup fails.
+        BatchDockerResult dockerResult = "java".equals(selected)
+                ? executeBatchJavaInternal(sourceCode, inputs)
+                : executeInterpretedBatch(sourceCode, inputs, selected);
+        if (!dockerResult.compiled()) {
+            return executeHostProcessBatch(sourceCode, inputs, selected, start);
+        }
+        return dockerResult;
     }
 
     private BatchDockerResult executeInterpretedBatch(String sourceCode, List<String> inputs, String language) {
