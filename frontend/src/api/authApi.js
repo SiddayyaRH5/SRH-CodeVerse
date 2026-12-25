@@ -3,7 +3,7 @@ import axiosInstance from "./axiosInstance"
 // Derive OAuth endpoints from the configured API base URL so the same bundle
 // targets the local backend during development and the production backend when
 // VITE_API_URL is set at build time.
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080/api").replace(/\/$/, "")
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "https://srh-codeverse-backend.onrender.com/api").replace(/\/$/, "")
 
 export const OAUTH_INITIATION_URLS = {
   google: `${API_BASE_URL}/auth/login/oauth2/google`,
