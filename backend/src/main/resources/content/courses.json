@@ -13354,7 +13354,8 @@
         "learningObjectives": "Explain why software testing matters in modern delivery\nDistinguish positive, negative, and edge-case checks\nDescribe how testing lowers release risk",
         "commonMistakes": "Treating testing as only checking the happy path or waiting until coding is fully complete.",
         "expectedOutput": "A list of 8 categorized checks covering positive, negative, and edge scenarios.",
-        "estimatedMinutes": 20
+        "estimatedMinutes": 20,
+        "resources": "https://glossary.istqb.org/;https://www.istqb.org/"
       },
       {
         "moduleName": "Software Testing Fundamentals",
