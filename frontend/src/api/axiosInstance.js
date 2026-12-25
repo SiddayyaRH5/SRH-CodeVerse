@@ -8,7 +8,7 @@ import {
 import { safeGetItem, safeRemoveItem } from "../utils/storage"
 
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080/api",
+  baseURL: import.meta.env.VITE_API_URL || "https://srh-codeverse-backend.onrender.com/api",
   // Render Free may need time to wake. Never auto-retry auth or other POST requests.
   timeout: Number(import.meta.env.VITE_API_TIMEOUT_MS || 90000),
 })
