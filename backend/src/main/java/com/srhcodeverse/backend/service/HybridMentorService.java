@@ -362,6 +362,15 @@ public class HybridMentorService {
             if (global.size() >= config.globalPerMinute()) throw rateLimited();
             global.add(now);
         }
+        if (perUser.size() > 1_000) {
+            perUser.entrySet().removeIf(entry -> {
+                Deque<Instant> candidate = entry.getValue();
+                synchronized (candidate) {
+                    prune(candidate, cutoff);
+                    return candidate.isEmpty();
+                }
+            });
+        }
         Deque<Instant> window = perUser.computeIfAbsent(username, key -> new ArrayDeque<>());
         synchronized (window) {
             prune(window, cutoff);

@@ -142,6 +142,15 @@ public class GeminiMentorService {
             }
             global.add(now);
         }
+        if (perUser.size() > 1_000) {
+            perUser.entrySet().removeIf(entry -> {
+                Deque<Instant> candidate = entry.getValue();
+                synchronized (candidate) {
+                    prune(candidate, cutoff);
+                    return candidate.isEmpty();
+                }
+            });
+        }
         Deque<Instant> userWindow = perUser.computeIfAbsent(username, key -> new ArrayDeque<>());
         synchronized (userWindow) {
             prune(userWindow, cutoff);

@@ -109,6 +109,25 @@ public class ProblemController {
         return ResponseEntity.ok(problemService.getAllProblemsForStudent(username));
     }
 
+    @GetMapping("/problems/paged")
+    public ResponseEntity<Map<String, Object>> getProblemsPagedForStudent(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.max(1, Math.min(size, 50));
+        List<ProblemSummaryResponse> all = problemService.getAllProblemsForStudent(getCurrentUsername());
+        int total = all.size();
+        int totalPages = total == 0 ? 0 : (int) Math.ceil(total / (double) safeSize);
+        int from = Math.min(safePage * safeSize, total);
+        int to = Math.min(from + safeSize, total);
+        return ResponseEntity.ok(Map.of(
+                "items", all.subList(from, to),
+                "page", safePage,
+                "size", safeSize,
+                "total", total,
+                "totalPages", totalPages));
+    }
+
     @GetMapping("/problems/{id}")
     public ResponseEntity<ProblemDetailResponse>
     getProblemDetail(@PathVariable Long id) {

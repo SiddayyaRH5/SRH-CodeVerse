@@ -14,6 +14,7 @@ import com.srhcodeverse.backend.repository.CourseProgressRepository;
 import com.srhcodeverse.backend.repository.CourseRepository;
 import com.srhcodeverse.backend.repository.LessonBookmarkRepository;
 import com.srhcodeverse.backend.repository.LessonNoteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +47,8 @@ public class CurriculumService {
     private final CourseRepository courseRepository;
     private final CourseModuleRepository moduleRepository;
     private final CourseLessonRepository lessonRepository;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
     private final CourseProgressRepository progressRepository;
     private final LessonBookmarkRepository bookmarkRepository;
     private final LessonNoteRepository noteRepository;
@@ -384,6 +387,9 @@ public class CurriculumService {
     private void refreshLessonCount(Course course) {
         course.setLessonCount((int) lessonRepository.countByCourse(course));
         courseRepository.save(course);
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateCourse(course.getSlug());
+        }
     }
 
     /** Non-empty when student learning records reference this lesson. */

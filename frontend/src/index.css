@@ -2540,3 +2540,21 @@ body,.cv-app-shell{background:var(--cv-bg);color:var(--cv-text)}
  content-visibility:auto;
  contain-intrinsic-size:auto 420px;
 }
+
+/* Subtle route transition respecting prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+ .cv-route-transition {
+  animation: cvRouteFadeIn 180ms ease-out;
+ }
+ @keyframes cvRouteFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .cv-route-transition {
+  animation: none !important;
+  transform: none !important;
+ }
+}
+

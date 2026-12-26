@@ -392,8 +392,8 @@ function Register() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-light-only" />
-              <img src="/koding-tree-logo-dark.png" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-dark-only" />
+              <img src="/koding-tree-logo.webp" alt="Koding Tree" width={420} height={145} decoding="async" className="cv-auth-brand-logo kt-theme-light-only" />
+              <img src="/koding-tree-logo-dark.webp" alt="Koding Tree" width={395} height={91} decoding="async" className="cv-auth-brand-logo kt-theme-dark-only" />
             </Link>
             <span className="text-sm text-[var(--cv-muted)]">
               Already here?{" "}

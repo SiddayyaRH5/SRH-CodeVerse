@@ -40,6 +40,10 @@ function JobCard({ job }) {
           <img
             src={job.companyLogoUrl}
             alt={`${job.companyName} logo`}
+            width={44}
+            height={44}
+            loading="lazy"
+            decoding="async"
             className="h-11 w-11 rounded-xl border border-[var(--cv-border)] object-contain p-1"
           />
         ) : (

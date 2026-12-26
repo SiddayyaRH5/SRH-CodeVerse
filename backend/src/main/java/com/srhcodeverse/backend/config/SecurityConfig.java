@@ -2,6 +2,8 @@
 package com.srhcodeverse.backend.config;
 
 import com.srhcodeverse.backend.security.JwtAuthFilter;
+import com.srhcodeverse.backend.security.MigratingPasswordEncoder;
+import com.srhcodeverse.backend.security.RateLimitFilter;
 import com.srhcodeverse.backend.service.CustomOAuth2UserService;
 import com.srhcodeverse.backend.service.OAuth2LoginSuccessHandler;
 import java.util.ArrayList;
@@ -10,6 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,7 +23,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
@@ -63,7 +65,7 @@ public class SecurityConfig {
 
         @Bean
         public PasswordEncoder passwordEncoder() {
-                return new BCryptPasswordEncoder();
+                return new MigratingPasswordEncoder();
         }
 
         @Bean
@@ -180,7 +182,8 @@ public class SecurityConfig {
         @Bean
 public SecurityFilterChain securityFilterChain(
                 HttpSecurity http,
-                OAuth2UserService<OidcUserRequest, OidcUser> oidcUserService)
+                OAuth2UserService<OidcUserRequest, OidcUser> oidcUserService,
+                ObjectProvider<RateLimitFilter> rateLimitFilterProvider)
                 throws Exception {
 
         http
@@ -189,6 +192,11 @@ public SecurityFilterChain securityFilterChain(
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .headers(headers -> headers
+                        .contentTypeOptions(contentType -> {})
+                        .frameOptions(frame -> frame.deny())
+                        .httpStrictTransportSecurity(hsts -> hsts
+                                .includeSubDomains(true)
+                                .maxAgeInSeconds(31_536_000))
                         .referrerPolicy(referrer -> referrer
                                 .policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
                 .exceptionHandling(ex -> ex
@@ -197,6 +205,8 @@ public SecurityFilterChain securityFilterChain(
                                 PathPatternRequestMatcher.pathPattern("/api/**")))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/api/health/live", "/api/health/ready").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .requestMatchers("/api/certificates/verify/**").permitAll()
                         .requestMatchers("/api/payments/webhook").permitAll()
                         .requestMatchers("/api/courses/*/progress", "/api/courses/*/enroll").authenticated()
@@ -219,6 +229,11 @@ public SecurityFilterChain securityFilterChain(
                 .addFilterBefore(
                         jwtAuthFilter,
                         UsernamePasswordAuthenticationFilter.class);
+
+        RateLimitFilter rateLimitFilter = rateLimitFilterProvider.getIfAvailable();
+        if (rateLimitFilter != null) {
+                http.addFilterAfter(rateLimitFilter, JwtAuthFilter.class);
+        }
 
         return http.build();
 }

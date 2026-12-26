@@ -6,10 +6,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/courses")
 public class CourseController {
+    private static final int MAX_PAGE_SIZE = 50;
     private final CourseContentService service;
 
     public CourseController(CourseContentService service) {
@@ -19,6 +21,26 @@ public class CourseController {
     @GetMapping
     public ResponseEntity<List<CourseSummaryResponse>> courses(Authentication auth) {
         return ResponseEntity.ok(service.listCourses(auth == null ? null : auth.getName()));
+    }
+
+    @GetMapping("/paged")
+    public ResponseEntity<Map<String, Object>> coursesPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            Authentication auth) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+        List<CourseSummaryResponse> all = service.listCourses(auth == null ? null : auth.getName());
+        int total = all.size();
+        int totalPages = total == 0 ? 0 : (int) Math.ceil(total / (double) safeSize);
+        int from = Math.min(safePage * safeSize, total);
+        int to = Math.min(from + safeSize, total);
+        return ResponseEntity.ok(Map.of(
+                "items", all.subList(from, to),
+                "page", safePage,
+                "size", safeSize,
+                "total", total,
+                "totalPages", totalPages));
     }
 
     @GetMapping("/{slug}")

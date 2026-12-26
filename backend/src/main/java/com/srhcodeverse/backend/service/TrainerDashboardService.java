@@ -22,7 +22,9 @@ import com.srhcodeverse.backend.repository.CourseProgressRepository;
 import com.srhcodeverse.backend.repository.ProblemRepository;
 import com.srhcodeverse.backend.repository.RoleRepository;
 import com.srhcodeverse.backend.repository.SubmissionRepository;
+import com.srhcodeverse.backend.config.CacheProperties;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,6 +52,8 @@ public class TrainerDashboardService {
     private final AssessmentAttemptRepository assessmentAttemptRepository;
     private final CohortRepository cohortRepository;
     private final TrainerPermissionService permissionService;
+    @Autowired(required = false)
+    private HybridCacheService hybridCacheService;
 
     public TrainerDashboardService(UserRepository userRepository,
                                    RoleRepository roleRepository,
@@ -78,9 +82,21 @@ public class TrainerDashboardService {
     }
 
     public TrainerDashboardResponse getDashboard(String username) {
+        User actor = userRepository.findByUsername(username).orElse(null);
+        if (hybridCacheService == null || actor == null) {
+            return loadTrainerDashboard(username, actor);
+        }
+        String key = CacheInvalidationService.trainerDashboardKey(actor.getId());
+        return hybridCacheService.getOrLoad(
+                CacheProperties.DASHBOARD_TRAINER,
+                key,
+                TrainerDashboardResponse.class,
+                () -> loadTrainerDashboard(username, actor));
+    }
+
+    private TrainerDashboardResponse loadTrainerDashboard(String username, User actor) {
         Role studentRole = roleRepository.findByName("STUDENT")
                 .orElseThrow(() -> new IllegalStateException("STUDENT role not seeded"));
-        User actor = userRepository.findByUsername(username).orElse(null);
 
         LocalDateTime startOfToday = LocalDate.now().atStartOfDay();
         long totalStudents;

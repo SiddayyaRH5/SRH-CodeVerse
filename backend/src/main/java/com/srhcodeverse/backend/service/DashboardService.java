@@ -1,5 +1,6 @@
 package com.srhcodeverse.backend.service;
 
+import com.srhcodeverse.backend.config.CacheProperties;
 import com.srhcodeverse.backend.dto.AchievementResponse;
 import com.srhcodeverse.backend.dto.ActivityHeatmapResponse;
 import com.srhcodeverse.backend.dto.DashboardResponse;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -26,6 +28,8 @@ public class DashboardService {
     private final SubmissionRepository submissionRepository;
     private final LeaderboardService leaderboardService;
     private final StudentAchievementRepository studentAchievementRepository;
+    @Autowired(required = false)
+    private HybridCacheService hybridCacheService;
 
     /** Blank keeps the previous JVM-default-zone behaviour. */
     @Value("${codeverse.analytics.timezone:}")
@@ -50,13 +54,25 @@ public class DashboardService {
     }
 
     public DashboardResponse getDashboard(String username) {
-
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() ->
                         new IllegalArgumentException("User not found"));
 
-        long solvedCount =
-                submissionRepository.countDistinctSolvedProblems(user);
+        if (hybridCacheService == null) {
+            return loadStudentDashboard(user);
+        }
+
+        // User-isolated key: dashboard:student:{userId} — never shared across users.
+        String key = CacheInvalidationService.studentDashboardKey(user.getId());
+        return hybridCacheService.getOrLoad(
+                CacheProperties.DASHBOARD_STUDENT,
+                key,
+                DashboardResponse.class,
+                () -> loadStudentDashboard(user));
+    }
+
+    private DashboardResponse loadStudentDashboard(User user) {
+        long solvedCount = submissionRepository.countDistinctSolvedProblems(user);
 
         return DashboardResponse.builder()
                 .username(user.getUsername())
@@ -64,11 +80,10 @@ public class DashboardService {
                 .problemsSolved((int) solvedCount)
                 .forgeStreakCurrent(user.getForgeStreakCurrent())
                 .forgeStreakLongest(user.getForgeStreakLongest())
-                .rank(leaderboardService.getRankForUser(username))
+                .rank(leaderboardService.getRankForUser(user.getUsername()))
                 .build();
     }
-    
-    
+
     public ActivityHeatmapResponse getActivityHeatmap(String username) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
@@ -91,7 +106,6 @@ public class DashboardService {
     }
 
     public List<AchievementResponse> getAchievements(String username) {
-
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() ->
                         new IllegalArgumentException("User not found"));

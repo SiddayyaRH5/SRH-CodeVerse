@@ -17,7 +17,9 @@ function RoutesBoundary() {
 
   return (
     <ErrorBoundary resetKeys={[location.pathname]} title="This page could not be displayed">
-      <AppRoutes />
+      <div key={location.pathname} className="cv-route-transition">
+        <AppRoutes />
+      </div>
     </ErrorBoundary>
   )
 }

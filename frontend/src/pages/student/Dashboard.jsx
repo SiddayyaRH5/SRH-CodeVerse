@@ -4,6 +4,7 @@ import { getDashboard } from "../../api/dashboardApi"
 import { getTodaysChallenge } from "../../api/dailyChallengeApi"
 import { getAchievements } from "../../api/achievementApi"
 import FloatingTechScene from "../../components/common/FloatingTechScene"
+import Skeleton, { SkeletonCards } from "../../components/common/Skeleton"
 
 function DailyChallengeCard() {
   const [challenge, setChallenge] = useState(null)
@@ -111,8 +112,29 @@ function Dashboard() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <main className="cv-premium-page cv-dashboard-page"><div className="cv-dashboard-loading"><span className="cv-dashboard-spinner" /> Preparing your developer space…</div></main>
-  if (error) return <main className="cv-premium-page cv-dashboard-page"><div className="cv-dashboard-error"><span className="cv-dashboard-error-icon">!</span><div><h2>We couldn’t load your dashboard</h2><p>{error}</p><button className="cv-dashboard-button" onClick={() => window.location.reload()}>Try again <span>↻</span></button></div></div></main>
+  if (loading) {
+    return (
+      <main className="cv-premium-page cv-dashboard-page" aria-busy="true">
+        <div className="space-y-6">
+          <div className="cv-dashboard-welcome min-h-[220px] rounded-3xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-6 sm:p-8">
+            <Skeleton className="h-4 w-44" />
+            <Skeleton className="mt-4 h-10 w-80 max-w-full" />
+            <Skeleton className="mt-3 h-4 w-96 max-w-full" />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Skeleton className="h-11 w-44 rounded-xl" />
+              <Skeleton className="h-11 w-36 rounded-xl" />
+            </div>
+          </div>
+          <SkeletonCards count={4} />
+          <div className="grid gap-5 lg:grid-cols-2">
+            <Skeleton className="h-64 rounded-2xl" />
+            <Skeleton className="h-64 rounded-2xl" />
+          </div>
+        </div>
+      </main>
+    )
+  }
+  if (error) return <main className="cv-premium-page cv-dashboard-page"><div className="cv-dashboard-error" role="alert"><span className="cv-dashboard-error-icon">!</span><div><h2>We couldn’t load your dashboard</h2><p>{error}</p><button className="cv-dashboard-button" onClick={() => window.location.reload()}>Try again <span>↻</span></button></div></div></main>
 
   const username = data?.username || "developer"
 

@@ -49,6 +49,8 @@ describe("axiosInstance 401 handling", () => {
     expect(isVolatileGetRequest("/audit-logs")).toBe(true)
     expect(isVolatileGetRequest("/announcements")).toBe(true)
     expect(isVolatileGetRequest("/seats/availability")).toBe(true)
+    expect(isVolatileGetRequest("/submissions/my")).toBe(true)
+    expect(isVolatileGetRequest("/courses/java-mastery/progress")).toBe(true)
     // Public catalog/content routes remain cacheable
     expect(isVolatileGetRequest("/courses")).toBe(false)
     expect(isVolatileGetRequest("/courses/java-mastery")).toBe(false)

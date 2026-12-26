@@ -9,6 +9,7 @@ import com.srhcodeverse.backend.repository.CourseProgressRepository;
 import com.srhcodeverse.backend.repository.CourseRepository;
 import com.srhcodeverse.backend.repository.CourseTrainerAssignmentRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -47,6 +48,8 @@ public class CourseManagementService {
     private final CourseTrainerAssignmentRepository assignmentRepository;
     private final TrainerPermissionService permissionService;
     private final AuditLogService auditLogService;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
 
     public CourseManagementService(CourseRepository courseRepository,
                                    CoursePricing pricing,
@@ -113,6 +116,7 @@ public class CourseManagementService {
                 .build();
         applyPricing(course, request.courseType(), request.price(), request.currency());
         courseRepository.save(course);
+        invalidateCourse(course.getSlug());
         auditLogService.record("COURSE_CREATED", actorUsername, course.getSlug(),
                 "status=" + courseStatus(course) + ", approval=" + course.getApprovalStatus());
         return courseView(course);
@@ -166,6 +170,7 @@ public class CourseManagementService {
             applyPricing(course, request.courseType(), request.price(), request.currency());
         }
         courseRepository.save(course);
+        invalidateCourse(course.getSlug());
         auditLogService.record("COURSE_UPDATED", actorUsername, course.getSlug(),
                 "status=" + courseStatus(course) + ", approval=" + course.getApprovalStatus());
         return courseView(course);
@@ -195,6 +200,7 @@ public class CourseManagementService {
             course.setReviewedAt(LocalDateTime.now());
         }
         courseRepository.save(course);
+        invalidateCourse(course.getSlug());
         auditLogService.record(published ? "COURSE_PUBLISHED" : "COURSE_UNPUBLISHED", actorUsername, course.getSlug(), null);
         return courseView(course);
     }
@@ -205,6 +211,7 @@ public class CourseManagementService {
         course.setArchived(archived);
         if (archived) course.setPublished(false);
         courseRepository.save(course);
+        invalidateCourse(course.getSlug());
         auditLogService.record(archived ? "COURSE_ARCHIVED" : "COURSE_RESTORED", actorUsername, course.getSlug(), null);
         return courseView(course);
     }
@@ -219,10 +226,17 @@ public class CourseManagementService {
         course.setArchived(true);
         course.setPublished(false);
         courseRepository.save(course);
+        invalidateCourse(course.getSlug());
         auditLogService.record("COURSE_SOFT_DELETED", actorUsername, course.getSlug(), "Archived safely");
         Map<String, Object> out = courseView(course);
         out.put("action", "archived (soft delete)");
         return out;
+    }
+
+    private void invalidateCourse(String slug) {
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateCourse(slug);
+        }
     }
 
     @Transactional(readOnly = true)

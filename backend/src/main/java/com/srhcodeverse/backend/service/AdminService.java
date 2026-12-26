@@ -7,6 +7,7 @@ import com.srhcodeverse.backend.jobs.entity.JobStatus;
 import com.srhcodeverse.backend.jobs.repository.JobApplicationRepository;
 import com.srhcodeverse.backend.jobs.repository.JobPostingRepository;
 import com.srhcodeverse.backend.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -59,6 +60,8 @@ public class AdminService {
     private final CourseManagementService courseManagementService;
     private final TrainerPermissionService permissionService;
     private final AuditLogService auditLogService;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
 
     public AdminService(UserRepository userRepository,
                         RoleRepository roleRepository,
@@ -581,6 +584,7 @@ public class AdminService {
             course.setPublished(true);
         }
         courseRepository.save(course);
+        invalidateCourseCache(slug);
         auditLogService.record("ADMIN_COURSE_APPROVED", actor, slug, "publish=" + publish);
         return courseManagementService.courseView(course);
     }
@@ -595,6 +599,7 @@ public class AdminService {
         course.setReviewedAt(LocalDateTime.now());
         course.setPublished(false);
         courseRepository.save(course);
+        invalidateCourseCache(slug);
         auditLogService.record("ADMIN_COURSE_REJECTED", actor, slug, "note=" + trimOrNull(note));
         return courseManagementService.courseView(course);
     }
@@ -630,9 +635,16 @@ public class AdminService {
             course.setFeaturedPopular(boolVal(body.get("featuredPopular"), Boolean.TRUE.equals(course.getFeaturedPopular())));
         }
         courseRepository.save(course);
+        invalidateCourseCache(slug);
         auditLogService.record("ADMIN_COURSE_PRICING_UPDATED", actor, slug,
                 resolvedType + " " + course.getPrice() + " " + course.getCurrency());
         return courseManagementService.courseView(course);
+    }
+
+    private void invalidateCourseCache(String slug) {
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateCourse(slug);
+        }
     }
 
     // -------------------------------------------------------------------------

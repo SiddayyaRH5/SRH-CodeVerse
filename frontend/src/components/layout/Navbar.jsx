@@ -249,7 +249,7 @@ function Navbar() {
       <div className="max-w-[1600px] mx-auto h-[68px] px-3 sm:px-5 flex items-center cv-navbar-row">
         <Link to="/" className="shrink-0 flex items-center" aria-label="Koding Tree home" onClick={() => setMoreOpen(false)}>
           <img
-            src={theme === "dark" ? "/koding-tree-logo-dark.png" : "/koding-tree-logo.webp"}
+            src={theme === "dark" ? "/koding-tree-logo-dark.webp" : "/koding-tree-logo.webp"}
             alt="Koding Tree"
             width={theme === "dark" ? 395 : 420}
             height={theme === "dark" ? 91 : 145}

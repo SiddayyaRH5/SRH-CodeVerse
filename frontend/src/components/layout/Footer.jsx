@@ -245,7 +245,7 @@ function Footer() {
         <section className="kt-footer-brand-col" aria-label="KodingTree">
           <Link to="/" className="kt-footer-brand-link" aria-label="KodingTree home">
             <img
-              src={theme === "dark" ? "/koding-tree-logo-dark.png" : "/koding-tree-logo.webp"}
+              src={theme === "dark" ? "/koding-tree-logo-dark.webp" : "/koding-tree-logo.webp"}
               alt="Koding Tree — Software Training and Placement Institute"
               width={theme === "dark" ? 395 : 420}
               height={theme === "dark" ? 91 : 145}

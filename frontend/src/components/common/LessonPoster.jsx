@@ -15,7 +15,10 @@ export default function LessonPoster({ poster, title, durationMinutes, onPlay })
         <img
           src={poster}
           alt=""
+          width={640}
+          height={360}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
       )}

@@ -2,9 +2,11 @@ package com.srhcodeverse.backend.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.srhcodeverse.backend.config.CacheProperties;
 import com.srhcodeverse.backend.dto.*;
 import com.srhcodeverse.backend.entity.*;
 import com.srhcodeverse.backend.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -27,6 +29,10 @@ public class CourseContentService {
     private final ObjectMapper objectMapper;
     private final CoursePricing pricing;
     private final CourseProgressCalculator progressCalculator;
+    @Autowired(required = false)
+    private HybridCacheService hybridCacheService;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
 
     public CourseContentService(CourseRepository courseRepository, CourseLessonRepository lessonRepository,
             CourseProblemRepository problemRepository, CourseResourceRepository resourceRepository,
@@ -46,9 +52,52 @@ public class CourseContentService {
     }
 
     public List<CourseSummaryResponse> listCourses(String username) {
-        User user = username == null ? null : userRepository.findByUsername(username).orElse(null);
-        return courseRepository.findAll().stream().sorted(Comparator.comparing(Course::getId))
-                .map(c -> summary(c, user)).toList();
+        List<CourseSummaryResponse> publicCatalog = hybridCacheService == null
+                ? loadPublicCourseCatalog()
+                : hybridCacheService.getOrLoadList(
+                        CacheProperties.PUBLIC_COURSE_CATALOG,
+                        "all",
+                        CourseSummaryResponse.class,
+                        this::loadPublicCourseCatalog);
+
+        if (username == null) {
+            return publicCatalog;
+        }
+        User user = userRepository.findByUsername(username).orElse(null);
+        if (user == null) {
+            return publicCatalog;
+        }
+        Map<Long, CourseProgress> progressByCourseId = progressRepository.findByUser(user).stream()
+                .collect(Collectors.toMap(p -> p.getCourse().getId(), p -> p, (a, b) -> a));
+
+        return publicCatalog.stream()
+                .map(base -> copySummaryWithProgress(base, progressByCourseId.get(base.getId())))
+                .toList();
+    }
+
+    private List<CourseSummaryResponse> loadPublicCourseCatalog() {
+        return courseRepository.findAll().stream()
+                .sorted(Comparator.comparing(Course::getId))
+                .map(c -> summary(c, null))
+                .toList();
+    }
+
+    private CourseSummaryResponse copySummaryWithProgress(CourseSummaryResponse base, CourseProgress progress) {
+        int lessonTotal = base.getLessonCount() == null ? 0 : base.getLessonCount();
+        int completedCount = completedIds(progress).size();
+        return CourseSummaryResponse.builder()
+                .id(base.getId()).slug(base.getSlug()).title(base.getTitle())
+                .shortDescription(base.getShortDescription()).category(base.getCategory())
+                .difficulty(base.getDifficulty()).level(base.getLevel())
+                .thumbnail(base.getThumbnail()).thumbnailUrl(base.getThumbnailUrl())
+                .instructor(base.getInstructor()).courseType(base.getCourseType())
+                .price(base.getPrice()).currency(base.getCurrency())
+                .paid(base.getPaid()).published(base.getPublished())
+                .enrollmentEnabled(base.getEnrollmentEnabled())
+                .estimatedDurationMinutes(base.getEstimatedDurationMinutes())
+                .lessonCount(base.getLessonCount()).problemCount(base.getProblemCount())
+                .progressPercent(percent(completedCount, lessonTotal))
+                .build();
     }
 
     @Transactional(readOnly = true)
@@ -140,6 +189,9 @@ public class CourseContentService {
         p.setCurrentLessonId(lesson.getId());
         p.setXpEarned(ids.size() * 10);
         progressRepository.save(p);
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateLearningProgress(u.getId(), slug);
+        }
         return getCourse(slug, username);
     }
 
@@ -163,6 +215,9 @@ public class CourseContentService {
             return progressRepository.save(CourseProgress.builder().user(u).course(c).completedLessonIds("")
                     .currentLessonId(lessons.isEmpty() ? null : lessons.get(0).getId()).xpEarned(0).build());
         });
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateLearningProgress(u.getId(), slug);
+        }
         return getCourse(slug, username);
     }
 

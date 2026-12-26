@@ -20,12 +20,12 @@ public class SubmissionController {
     }
 
     @PostMapping("/problems/{id}/run")
-    public SubmissionResponse run(@PathVariable Long id, @RequestBody SubmissionRequest request) {
+    public SubmissionResponse run(@PathVariable Long id, @Valid @RequestBody SubmissionRequest request) {
         return submissionService.runCode(id, request.getCode(), request.getLanguage());
     }
 
     @PostMapping("/problems/{id}/submit")
-    public SubmissionResponse submit(@PathVariable Long id, @RequestBody SubmissionRequest request) {
+    public SubmissionResponse submit(@PathVariable Long id, @Valid @RequestBody SubmissionRequest request) {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         return submissionService.submitCode(id, request.getCode(), username, request.getLanguage());
     }

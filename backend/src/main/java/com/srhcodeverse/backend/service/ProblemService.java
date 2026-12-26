@@ -1,5 +1,6 @@
 package com.srhcodeverse.backend.service;
 
+import com.srhcodeverse.backend.config.CacheProperties;
 import com.srhcodeverse.backend.dto.*;
 import com.srhcodeverse.backend.entity.Problem;
 import com.srhcodeverse.backend.entity.Submission;
@@ -7,6 +8,7 @@ import com.srhcodeverse.backend.entity.TestCase;
 import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.ProblemRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,10 @@ public class ProblemService {
 	private final ProblemRepository problemRepository;
 	private final UserRepository userRepository;
 	private final SubmissionRepository submissionRepository;
+	@Autowired(required = false)
+	private HybridCacheService hybridCacheService;
+	@Autowired(required = false)
+	private CacheInvalidationService cacheInvalidationService;
 
 	public ProblemService(ProblemRepository problemRepository,UserRepository userRepository,SubmissionRepository submissionRepository) {
 	    this.problemRepository = problemRepository;
@@ -35,6 +41,17 @@ public class ProblemService {
  // ---------- READ (student - detail view) ----------
     @Transactional(readOnly = true)
     public ProblemDetailResponse getProblemDetailForStudent(Long id) {
+        if (hybridCacheService == null) {
+            return loadProblemDetailForStudent(id);
+        }
+        return hybridCacheService.getOrLoad(
+                CacheProperties.PUBLIC_PROBLEM_DETAIL,
+                String.valueOf(id),
+                ProblemDetailResponse.class,
+                () -> loadProblemDetailForStudent(id));
+    }
+
+    private ProblemDetailResponse loadProblemDetailForStudent(Long id) {
         Problem problem = problemRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
 
@@ -117,6 +134,9 @@ public class ProblemService {
         }
 
         Problem saved = problemRepository.save(problem);
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateProblem(saved.getId());
+        }
         return toProblemResponse(saved);
     }
 
@@ -151,6 +171,27 @@ public class ProblemService {
                 .map(s -> s.getProblem().getId())
                 .collect(Collectors.toSet());
 
+        List<ProblemSummaryResponse> publicCatalog = hybridCacheService == null
+                ? loadPublicProblemCatalog()
+                : hybridCacheService.getOrLoadList(
+                        CacheProperties.PUBLIC_PROBLEM_CATALOG,
+                        "all",
+                        ProblemSummaryResponse.class,
+                        this::loadPublicProblemCatalog);
+
+        return publicCatalog.stream()
+                .map(p -> ProblemSummaryResponse.builder()
+                        .id(p.getId())
+                        .title(p.getTitle())
+                        .difficulty(p.getDifficulty())
+                        .topic(p.getTopic())
+                        .estimatedTimeMinutes(p.getEstimatedTimeMinutes())
+                        .solved(solvedProblemIds.contains(p.getId()))
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    private List<ProblemSummaryResponse> loadPublicProblemCatalog() {
         return problemRepository.findAll().stream()
                 .map(p -> ProblemSummaryResponse.builder()
                         .id(p.getId())
@@ -158,7 +199,7 @@ public class ProblemService {
                         .difficulty(p.getDifficulty().name())
                         .topic(p.getTopic())
                         .estimatedTimeMinutes(p.getEstimatedTimeMinutes())
-                        .solved(solvedProblemIds.contains(p.getId()))
+                        .solved(false)
                         .build())
                 .collect(Collectors.toList());
     }
@@ -195,6 +236,9 @@ public class ProblemService {
         }
 
         Problem updated = problemRepository.save(problem);
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateProblem(updated.getId());
+        }
         return toProblemResponse(updated);
     }
 
@@ -203,6 +247,9 @@ public class ProblemService {
     public void deleteProblem(Long id, String actorUsername) {
         Problem problem = requireOwnedOrAdmin(id, actorUsername);
         problemRepository.delete(problem);
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateProblem(id);
+        }
     }
 
     private Problem requireOwnedOrAdmin(Long id, String actorUsername) {

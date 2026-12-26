@@ -16,6 +16,7 @@ import {
 import FloatingTechScene from "../../components/common/FloatingTechScene"
 import BackButton from "../../components/common/BackButton"
 import LessonNav from "../../components/common/LessonNav"
+import { runOptimisticToggle } from "../../utils/optimisticToggle"
 
 const LEARNING_RESOURCES = ["courses", "progress", "my", "bookmarks", "recommendations"]
 
@@ -597,14 +598,15 @@ export function LessonView() {
   }
 
   const toggleBookmark = async () => {
-    setBusy(true)
-    try {
-      const response = await toggleLessonBookmark(lessonId)
-      setLesson((current) => ({ ...current, bookmarked: response.data.bookmarked }))
-    } catch (err) {
-      setError(err?.response?.data?.message || "Unable to update bookmark.")
-    } finally {
-      setBusy(false)
+    if (!lesson) return
+    setError("")
+    const result = await runOptimisticToggle({
+      currentValue: lesson.bookmarked,
+      request: () => toggleLessonBookmark(lessonId),
+      apply: (bookmarked) => setLesson((current) => (current ? { ...current, bookmarked } : current)),
+    })
+    if (!result.ok) {
+      setError(result.error?.response?.data?.message || "Unable to update bookmark. Change reverted.")
     }
   }
 
@@ -622,7 +624,25 @@ export function LessonView() {
     }
   }
 
-  if (loading) return <main className="cv-premium-page cv-page"><div className="cv-panel h-64 animate-pulse rounded-2xl" /></main>
+  if (loading) {
+    return (
+      <main className="cv-lesson-experience cv-premium-page cv-page mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 lg:px-8" aria-busy="true">
+        <div className="animate-pulse space-y-5">
+          <div className="h-9 w-40 rounded-xl bg-[var(--cv-surface-2)]" />
+          <div className="cv-panel space-y-4 rounded-2xl p-6">
+            <div className="h-4 w-32 rounded bg-[var(--cv-surface-2)]" />
+            <div className="h-8 w-3/4 rounded bg-[var(--cv-surface-2)]" />
+            <div className="aspect-video w-full rounded-2xl bg-[var(--cv-surface-2)]" />
+            <div className="space-y-2 pt-2">
+              <div className="h-4 w-full rounded bg-[var(--cv-surface-2)]" />
+              <div className="h-4 w-11/12 rounded bg-[var(--cv-surface-2)]" />
+              <div className="h-4 w-4/5 rounded bg-[var(--cv-surface-2)]" />
+            </div>
+          </div>
+        </div>
+      </main>
+    )
+  }
   if (!lesson) {
     return (
       <main className="cv-premium-page cv-page">
@@ -720,12 +740,12 @@ export function LessonView() {
           <button type="button" disabled={busy} onClick={toggleComplete} className={lesson.completed ? "cv-secondary-btn !px-4 !py-2.5 text-sm" : "cv-primary-btn !px-4 !py-2.5 text-sm"}>
             {lesson.completed ? "Mark as incomplete" : "Mark lesson complete"}
           </button>
-          <button type="button" disabled={busy} onClick={toggleBookmark} className="cv-secondary-btn !px-4 !py-2.5 text-sm">
+          <button type="button" disabled={busy} onClick={toggleBookmark} aria-pressed={Boolean(lesson.bookmarked)} className="cv-secondary-btn !px-4 !py-2.5 text-sm">
             {lesson.bookmarked ? "★ Bookmarked" : "☆ Bookmark"}
           </button>
         </div>
 
-        {error && <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</div>}
+        {error && <div role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</div>}
 
         <div className="mt-6 rounded-xl border border-[var(--color-border)] p-4">
           <div className="flex items-center justify-between gap-3">

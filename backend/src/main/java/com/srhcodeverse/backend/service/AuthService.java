@@ -8,9 +8,11 @@ import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.UserRepository;
 import com.srhcodeverse.backend.security.JwtUtil;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /** Authentication entry points. Login is deliberately untouched by the OTP flow. */
@@ -23,6 +25,8 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
     private final OtpService otpService;
+    @Autowired(required = false)
+    private PasswordEncoder passwordEncoder;
 
     public AuthService(UserRepository userRepository, AuthenticationManager authenticationManager,
                        JwtUtil jwtUtil, OtpService otpService) {
@@ -55,6 +59,13 @@ public class AuthService {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(user.getUsername(), request.getPassword())
         );
+
+        // Transparently upgrade legacy BCrypt hashes to Argon2id after password verification.
+        if (passwordEncoder != null
+                && passwordEncoder.upgradeEncoding(user.getPasswordHash())) {
+            user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
+            userRepository.save(user);
+        }
 
         String token = jwtUtil.generateToken(user.getUsername(), user.getRole().getName(),
                 user.getTokenVersion());

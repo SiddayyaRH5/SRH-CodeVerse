@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { getProblems } from "../../api/problemApi"
 import DifficultyBadge from "../../components/common/DifficultyBadge"
@@ -7,9 +7,11 @@ import CustomSelect from "../../components/common/CustomSelect"
 import { Search } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { isBookmarked, toggleBookmark } from "../../utils/srhStudy"
-import { useToast } from "../../context/ToastContext"
+import { useDebouncedValue } from "../../hooks/useDebouncedValue"
+import { paginateItems } from "../../utils/pagination"
 
 const difficulties = ["EASY", "MEDIUM", "HARD"]
+const PROBLEMS_PAGE_SIZE = 20
 
 const difficultyStyles = {
   EASY: {
@@ -41,26 +43,30 @@ function Problems() {
   const [statusFilter, setStatusFilter] = useState("ALL")
   const [topicFilter, setTopicFilter] = useState("ALL")
   const [searchQuery, setSearchQuery] = useState("")
+  const debouncedSearchQuery = useDebouncedValue(searchQuery, 350)
   const [searchSuggestions, setSearchSuggestions] = useState([])
   const [isSearching, setIsSearching] = useState(false)
+  const [page, setPage] = useState(0)
   const { user } = useAuth()
 
   useEffect(() => {
+    const controller = new AbortController()
     let active = true
     setLoading(true)
     setError("")
 
-    getProblems()
+    getProblems({ signal: controller.signal })
       .then((res) => res.data)
       .then((data) => {
         if (active) setProblems(Array.isArray(data) ? data : [])
       })
       .catch((err) => {
-        if (active) {
-          setError(
-            err.response?.data?.message || "Failed to load problems."
-          )
+        if (!active || err?.code === "ERR_CANCELED" || err?.name === "CanceledError" || err?.name === "AbortError") {
+          return
         }
+        setError(
+          err.response?.data?.message || "Failed to load problems."
+        )
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -68,6 +74,7 @@ function Problems() {
 
     return () => {
       active = false
+      controller.abort()
     }
   }, [user?.username])
 
@@ -76,33 +83,29 @@ function Problems() {
   }, [difficultyFromUrl])
 
   useEffect(() => {
-    const trimmed = searchQuery.trim().toLowerCase()
+    const trimmed = debouncedSearchQuery.trim().toLowerCase()
     if (trimmed.length < 2) {
       setSearchSuggestions([])
       setIsSearching(false)
-      return undefined
+      return
     }
 
-    setIsSearching(true)
-    const timeoutId = setTimeout(() => {
-      const suggestions = problems
-        .filter(
-          (p) =>
-            String(p.title || "").toLowerCase().includes(trimmed) ||
-            String(p.topic || "").toLowerCase().includes(trimmed) ||
-            String(p.problemNumber ?? p.id ?? "").includes(trimmed)
-        )
-        .slice(0, 5)
-        .map((p) => ({
-          label: p.title || `Problem #${p.problemNumber ?? p.id}`,
-          value: p.id,
-          difficulty: p.difficulty,
-        }))
-      setSearchSuggestions(suggestions)
-      setIsSearching(false)
-    }, 180)
-    return () => clearTimeout(timeoutId)
-  }, [searchQuery, problems])
+    const suggestions = problems
+      .filter(
+        (p) =>
+          String(p.title || "").toLowerCase().includes(trimmed) ||
+          String(p.topic || "").toLowerCase().includes(trimmed) ||
+          String(p.problemNumber ?? p.id ?? "").includes(trimmed)
+      )
+      .slice(0, 5)
+      .map((p) => ({
+        label: p.title || `Problem #${p.problemNumber ?? p.id}`,
+        value: p.id,
+        difficulty: p.difficulty,
+      }))
+    setSearchSuggestions(suggestions)
+    setIsSearching(suggestions.length > 0)
+  }, [debouncedSearchQuery, problems])
 
   const topics = useMemo(
     () => [
@@ -115,7 +118,7 @@ function Problems() {
   )
 
   const filteredByOtherFilters = useMemo(() => {
-    const search = searchQuery.trim().toLowerCase()
+    const search = debouncedSearchQuery.trim().toLowerCase()
 
     return problems
       .slice()
@@ -145,7 +148,7 @@ function Problems() {
           matchesTopic
         )
       })
-  }, [problems, searchQuery, statusFilter, topicFilter])
+  }, [problems, debouncedSearchQuery, statusFilter, topicFilter])
 
   const filtered = useMemo(
     () =>
@@ -155,6 +158,15 @@ function Problems() {
           String(problem.difficulty || "").toUpperCase() === difficultyFilter
       ),
     [filteredByOtherFilters, difficultyFilter]
+  )
+
+  useEffect(() => {
+    setPage(0)
+  }, [debouncedSearchQuery, difficultyFilter, statusFilter, topicFilter])
+
+  const paginatedProblems = useMemo(
+    () => paginateItems(filtered, page, PROBLEMS_PAGE_SIZE),
+    [filtered, page]
   )
 
   const difficultyCounts = useMemo(
@@ -485,7 +497,7 @@ function Problems() {
           </div>
 
           <div className="cv-problem-list divide-y divide-[var(--color-border)]">
-            {filtered.map((problem) => {
+            {paginatedProblems.items.map((problem) => {
               const bookmarked = isBookmarked(problem.id)
 
               return (
@@ -553,6 +565,34 @@ function Problems() {
               )
             })}
           </div>
+          {paginatedProblems.totalPages > 1 && (
+            <nav
+              aria-label="Problem pagination"
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] px-5 py-4"
+            >
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                Page <strong>{paginatedProblems.page + 1}</strong> of {paginatedProblems.totalPages} ({paginatedProblems.total} problems)
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  disabled={paginatedProblems.page <= 0}
+                  className="rounded-lg border border-[var(--color-border)] px-3.5 py-2 text-sm font-semibold text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-tertiary)] disabled:opacity-50"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(paginatedProblems.totalPages - 1, p + 1))}
+                  disabled={paginatedProblems.page + 1 >= paginatedProblems.totalPages}
+                  className="rounded-lg border border-[var(--color-border)] px-3.5 py-2 text-sm font-semibold text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-tertiary)] disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            </nav>
+          )}
         </section>
       )}
     </main>

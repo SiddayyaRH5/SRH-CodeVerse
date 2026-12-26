@@ -3,8 +3,9 @@ package com.srhcodeverse.backend.dto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Data @Builder @AllArgsConstructor
+@Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class TrainerDashboardResponse {
     private String username;
     private long totalProblems;

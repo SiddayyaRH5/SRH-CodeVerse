@@ -135,8 +135,8 @@ function ForgotPassword() {
         <section className="cv-auth-form-side min-w-0">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src="/koding-tree-logo.webp" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-light-only" />
-              <img src="/koding-tree-logo-dark.png" alt="Koding Tree" className="cv-auth-brand-logo kt-theme-dark-only" />
+              <img src="/koding-tree-logo.webp" alt="Koding Tree" width={420} height={145} decoding="async" className="cv-auth-brand-logo kt-theme-light-only" />
+              <img src="/koding-tree-logo-dark.webp" alt="Koding Tree" width={395} height={91} decoding="async" className="cv-auth-brand-logo kt-theme-dark-only" />
             </Link>
             <span className="text-[13px] text-[var(--cv-muted)]">
               Remembered it?{" "}

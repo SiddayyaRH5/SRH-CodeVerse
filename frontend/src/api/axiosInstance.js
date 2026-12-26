@@ -57,7 +57,7 @@ axiosInstance.interceptors.request.use((config) => {
   return config
 })
 
-const VOLATILE_GET_ENDPOINT = /\/(?:auth|my-code|payments?|orders?|enrollments?|verify|seats?|availability|admin|trainer|permissions?|audit-logs?|invitations?|announcements?)(?:[/?#]|$)/i
+const VOLATILE_GET_ENDPOINT = /\/(?:auth|my-code|payments?|orders?|enrollments?|verify|seats?|availability|admin|trainer|permissions?|audit-logs?|invitations?|announcements?|submissions?|progress)(?:[/?#]|$)/i
 
 export function isVolatileGetRequest(url = "") {
   return VOLATILE_GET_ENDPOINT.test(String(url))

@@ -256,8 +256,26 @@ function CourseDetail() {
 
   if (loading) {
     return (
-      <main className="cv-premium-page max-w-[1280px] mx-auto px-5 sm:px-8 py-10">
-        Loading course...
+      <main className="cv-premium-page max-w-[1280px] mx-auto px-5 sm:px-8 py-10" aria-busy="true">
+        <div className="animate-pulse space-y-6">
+          <div className="cv-section-panel rounded-3xl p-7 sm:p-10 space-y-5">
+            <div className="h-9 w-36 rounded-xl bg-[var(--cv-surface-2)]" />
+            <div className="aspect-video max-h-80 w-full rounded-2xl bg-[var(--cv-surface-2)]" />
+            <div className="h-4 w-44 rounded bg-[var(--cv-surface-2)]" />
+            <div className="h-10 w-2/3 rounded bg-[var(--cv-surface-2)]" />
+            <div className="h-4 w-full max-w-2xl rounded bg-[var(--cv-surface-2)]" />
+          </div>
+          <div className="flex gap-3">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="h-10 w-28 rounded-xl bg-[var(--cv-surface-2)]" />
+            ))}
+          </div>
+          <div className="space-y-3">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="h-20 rounded-2xl bg-[var(--cv-surface-2)]" />
+            ))}
+          </div>
+        </div>
       </main>
     )
   }
@@ -265,9 +283,9 @@ function CourseDetail() {
   if (!course) {
     return (
       <main className="cv-premium-page max-w-[1280px] mx-auto px-5 sm:px-8 py-10">
-        <p className="text-red-500">
+        <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-400">
           {error || 'Course not found.'}
-        </p>
+        </div>
 
         <div className="mt-4">
           <BackButton to="/courses">Back to courses</BackButton>
@@ -302,6 +320,9 @@ function CourseDetail() {
             <img
               src={course.thumbnailUrl || course.thumbnail}
               alt={`${course.title} course thumbnail`}
+              width={1280}
+              height={720}
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

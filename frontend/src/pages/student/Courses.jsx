@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { getCourses } from "../../api/courseApi"
+import { useDebouncedValue } from "../../hooks/useDebouncedValue"
+import { paginateItems } from "../../utils/pagination"
 import {
   Atom,
   BookOpen,
@@ -19,6 +21,7 @@ import {
 
 const LEVELS = ["ALL", "Beginner", "Intermediate", "Advanced"]
 const ACCESS = ["ALL", "FREE", "PAID"]
+const COURSES_PAGE_SIZE = 24
 const SORTS = [
   { value: "featured", label: "Featured" },
   { value: "title", label: "Title A-Z" },
@@ -76,22 +79,27 @@ function Courses() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [query, setQuery] = useState("")
+  const debouncedQuery = useDebouncedValue(query, 350)
   const [category, setCategory] = useState("ALL")
   const [level, setLevel] = useState("ALL")
   const [access, setAccess] = useState("ALL")
   const [sort, setSort] = useState("featured")
+  const [page, setPage] = useState(0)
   const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
+    const controller = new AbortController()
     let active = true
 
-    getCourses()
+    getCourses({ signal: controller.signal })
       .then((response) => {
         if (!active) return
         setCourses(Array.isArray(response.data) ? response.data : [])
       })
       .catch((err) => {
-        if (!active) return
+        if (!active || err?.code === "ERR_CANCELED" || err?.name === "CanceledError" || err?.name === "AbortError") {
+          return
+        }
         setError(
           err.response?.data?.message || "Unable to load courses. Please try again."
         )
@@ -102,6 +110,7 @@ function Courses() {
 
     return () => {
       active = false
+      controller.abort()
     }
   }, [])
 
@@ -119,7 +128,7 @@ function Courses() {
   )
 
   const filtered = useMemo(() => {
-    const search = query.toLowerCase().trim()
+    const search = debouncedQuery.toLowerCase().trim()
 
     const result = courses.filter((course) => {
       const matchesCategory =
@@ -164,7 +173,16 @@ function Courses() {
       })
     }
     return sorted
-  }, [courses, category, level, access, query, sort])
+  }, [courses, category, level, access, debouncedQuery, sort])
+
+  useEffect(() => {
+    setPage(0)
+  }, [category, level, access, debouncedQuery, sort])
+
+  const paginatedCourses = useMemo(
+    () => paginateItems(filtered, page, COURSES_PAGE_SIZE),
+    [filtered, page]
+  )
 
   const clearFilters = () => {
     setQuery("")
@@ -172,6 +190,7 @@ function Courses() {
     setLevel("ALL")
     setAccess("ALL")
     setSort("featured")
+    setPage(0)
   }
 
   if (loading) {
@@ -369,11 +388,12 @@ function Courses() {
       </section>
 
       {filtered.length > 0 ? (
+        <>
         <section
           aria-label="Available courses"
           className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3"
         >
-          {filtered.map((course) => {
+          {paginatedCourses.items.map((course) => {
             const progress = Math.min(
               100,
               Math.max(0, Number(course.progressPercent) || 0)
@@ -397,7 +417,10 @@ function Courses() {
                     <img
                       src={image}
                       alt={`${course.title} course thumbnail`}
+                      width={640}
+                      height={360}
                       loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setBrokenImages((current) => ({
                           ...current,
@@ -442,7 +465,7 @@ function Courses() {
                     )}
                   </div>
 
-                  <h2 className="text-xl font-black leading-snug transition group-hover:text-emerald-700 dark:group-hover:text-emerald-800 dark:hover:text-emerald-300">
+                  <h2 className="text-xl font-black leading-snug transition group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
                     {course.title}
                   </h2>
 
@@ -496,6 +519,35 @@ function Courses() {
             )
           })}
         </section>
+        {paginatedCourses.totalPages > 1 && (
+          <nav
+            aria-label="Course pagination"
+            className="mt-8 flex items-center justify-between gap-4 border-t border-[var(--cv-border)] pt-5"
+          >
+            <p className="text-sm text-[var(--cv-muted)]">
+              Page <strong>{paginatedCourses.page + 1}</strong> of {paginatedCourses.totalPages} ({paginatedCourses.total} courses)
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                disabled={paginatedCourses.page <= 0}
+                className="cv-secondary-btn !px-4 !py-2 text-sm disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.min(paginatedCourses.totalPages - 1, p + 1))}
+                disabled={paginatedCourses.page + 1 >= paginatedCourses.totalPages}
+                className="cv-secondary-btn !px-4 !py-2 text-sm disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          </nav>
+        )}
+        </>
       ) : (
         <section className="rounded-2xl border border-[var(--cv-border)] bg-[var(--cv-surface)] px-6 py-16 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-2xl">

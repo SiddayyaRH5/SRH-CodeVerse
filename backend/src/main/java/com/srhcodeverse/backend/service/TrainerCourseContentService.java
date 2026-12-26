@@ -2,6 +2,7 @@ package com.srhcodeverse.backend.service;
 
 import com.srhcodeverse.backend.entity.*;
 import com.srhcodeverse.backend.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,8 @@ public class TrainerCourseContentService {
     private final UserRepository userRepository;
     private final TrainerPermissionService permissionService;
     private final AuditLogService auditLogService;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
 
     public TrainerCourseContentService(
             CourseManagementService courseManagement,
@@ -130,6 +133,7 @@ public class TrainerCourseContentService {
                 .build());
         course.setProblemCount(problemRepository.findByCourseOrderByIdAsc(course).size());
         courseRepository.save(course);
+        invalidateCourseCache(slug);
         auditLogService.record("COURSE_PROBLEM_CREATED", actor, slug, "problemId=" + saved.getId() + ", title=" + title);
         return problemMap(saved);
     }
@@ -157,6 +161,7 @@ public class TrainerCourseContentService {
         if (body.containsKey("xp")) p.setXp(intVal(body, "xp", p.getXp()));
         if (body.containsKey("estimatedTimeMinutes")) p.setEstimatedTimeMinutes(intVal(body, "estimatedTimeMinutes", p.getEstimatedTimeMinutes()));
         problemRepository.save(p);
+        invalidateCourseCache(slug);
         auditLogService.record("COURSE_PROBLEM_UPDATED", actor, slug, "problemId=" + p.getId());
         return problemMap(p);
     }
@@ -170,7 +175,14 @@ public class TrainerCourseContentService {
         problemRepository.delete(p);
         course.setProblemCount(problemRepository.findByCourseOrderByIdAsc(course).size());
         courseRepository.save(course);
+        invalidateCourseCache(slug);
         auditLogService.record("COURSE_PROBLEM_DELETED", actor, slug, "problemId=" + problemId);
+    }
+
+    private void invalidateCourseCache(String slug) {
+        if (cacheInvalidationService != null) {
+            cacheInvalidationService.invalidateCourse(slug);
+        }
     }
 
     // ------------------------------------------------------------- projects

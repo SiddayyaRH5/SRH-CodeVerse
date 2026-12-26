@@ -8,6 +8,7 @@ import com.srhcodeverse.backend.repository.DailyChallengeRepository;
 import com.srhcodeverse.backend.repository.ProblemRepository;
 import com.srhcodeverse.backend.repository.SubmissionRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +27,8 @@ public class SubmissionService {
     // NEW
     private final DailyChallengeRepository dailyChallengeRepository;
     private final AchievementService achievementService;
+    @Autowired(required = false)
+    private CacheInvalidationService cacheInvalidationService;
 
     public SubmissionService(
             ProblemRepository problemRepository,
@@ -48,6 +51,7 @@ public class SubmissionService {
     // "Run" - visible test cases only, nothing saved to DB
     @Transactional(readOnly = true)
     public SubmissionResponse runCode(Long problemId, String code, String language) {
+        validateCodeSize(code);
 
         Problem problem = problemRepository.findById(problemId)
                 .orElseThrow(() ->
@@ -67,6 +71,7 @@ public class SubmissionService {
             String code,
             String username,
             String language) {
+        validateCodeSize(code);
 
         String selectedLanguage = normalizeLanguage(language);
 
@@ -114,6 +119,13 @@ public class SubmissionService {
                     student,
                     isDailyChallenge
             );
+
+            // 4. Invalidate user dashboard, leaderboard, and trainer dashboards after commit
+            if (cacheInvalidationService != null) {
+                cacheInvalidationService.invalidateStudentDashboard(student.getId());
+                cacheInvalidationService.invalidateLeaderboard();
+                cacheInvalidationService.invalidateAllTrainerDashboards();
+            }
         }
 
         return response;
@@ -262,5 +274,14 @@ public class SubmissionService {
         return language == null || language.isBlank()
                 ? "java"
                 : language.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private void validateCodeSize(String code) {
+        if (code == null || code.isBlank()) {
+            throw new IllegalArgumentException("Code cannot be empty.");
+        }
+        if (code.length() > DockerExecutionService.MAX_SOURCE_CODE_CHARS) {
+            throw new IllegalArgumentException("Code exceeds the maximum allowed size of 64 KB.");
+        }
     }
 }

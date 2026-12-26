@@ -1,15 +1,18 @@
 package com.srhcodeverse.backend.service;
 
+import com.srhcodeverse.backend.config.CacheProperties;
 import com.srhcodeverse.backend.dto.LeaderboardEntry;
 import com.srhcodeverse.backend.entity.Role;
 import com.srhcodeverse.backend.entity.User;
 import com.srhcodeverse.backend.repository.RoleRepository;
 import com.srhcodeverse.backend.repository.SubmissionRepository;
 import com.srhcodeverse.backend.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.cache.annotation.Cacheable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,16 +21,35 @@ public class LeaderboardService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final SubmissionRepository submissionRepository;
+    private final HybridCacheService hybridCacheService;
 
     public LeaderboardService(UserRepository userRepository, RoleRepository roleRepository,
-                               SubmissionRepository submissionRepository) {
+                              SubmissionRepository submissionRepository) {
+        this(userRepository, roleRepository, submissionRepository, null);
+    }
+
+    @Autowired
+    public LeaderboardService(UserRepository userRepository, RoleRepository roleRepository,
+                              SubmissionRepository submissionRepository,
+                              HybridCacheService hybridCacheService) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.submissionRepository = submissionRepository;
+        this.hybridCacheService = hybridCacheService;
     }
 
-    @Cacheable("publicLeaderboard")
     public List<LeaderboardEntry> getLeaderboard() {
+        if (hybridCacheService == null) {
+            return loadLeaderboardFromDb();
+        }
+        return hybridCacheService.getOrLoadList(
+                CacheProperties.PUBLIC_LEADERBOARD,
+                "all",
+                LeaderboardEntry.class,
+                this::loadLeaderboardFromDb);
+    }
+
+    private List<LeaderboardEntry> loadLeaderboardFromDb() {
         Role studentRole = roleRepository.findByName("STUDENT")
                 .orElseThrow(() -> new IllegalStateException("STUDENT role not seeded"));
 
@@ -42,8 +64,8 @@ public class LeaderboardService {
                 .sorted((a, b) -> {
                     long solvedA = solvedCounts.getOrDefault(a.getId(), 0L);
                     long solvedB = solvedCounts.getOrDefault(b.getId(), 0L);
-                    if (solvedB != solvedA) return Long.compare(solvedB, solvedA); // more solved = better
-                    return Integer.compare(b.getForgeStreakCurrent(), a.getForgeStreakCurrent()); // tie-break: streak
+                    if (solvedB != solvedA) return Long.compare(solvedB, solvedA);
+                    return Integer.compare(b.getForgeStreakCurrent(), a.getForgeStreakCurrent());
                 })
                 .toList();
 
