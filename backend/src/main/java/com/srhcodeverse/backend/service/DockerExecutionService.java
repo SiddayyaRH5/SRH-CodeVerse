@@ -146,7 +146,11 @@ public class DockerExecutionService {
     public BatchDockerResult executeBatchJavaInternal(String sourceCode, List<String> inputs) {
         long start = System.nanoTime();
         if (!isDockerAvailable()) {
-            return executeHostProcessBatch(sourceCode, inputs, "java", start);
+            return new BatchDockerResult(
+                    false,
+                    "Code execution sandbox is unavailable. Please try again later.",
+                    List.of(),
+                    elapsedMs(start));
         }
 
         if (sourceCode == null || sourceCode.isBlank()) {
@@ -236,23 +240,22 @@ public class DockerExecutionService {
         String selected = language == null ? "java" : language.trim().toLowerCase(Locale.ROOT);
 
         if (!isDockerAvailable()) {
-            return executeHostProcessBatch(sourceCode, inputs, selected, start);
+            return new BatchDockerResult(
+                    false,
+                    "Code execution sandbox is unavailable. Please try again later.",
+                    List.of(),
+                    elapsedMs(start));
         }
 
         if (!"java".equals(selected) && !"python".equals(selected) && !"javascript".equals(selected)) {
             return new BatchDockerResult(false, "Unsupported language: " + selected, List.of(), 0);
         }
 
-        // A reachable Docker daemon does not guarantee that it can mount the
-        // application's temporary directory (common in CI and nested containers).
-        // Fall back to the isolated host runner when container startup fails.
-        BatchDockerResult dockerResult = "java".equals(selected)
+        // Never execute untrusted submissions on the application host. If Docker
+        // cannot start a container, return the sandbox error to the caller.
+        return "java".equals(selected)
                 ? executeBatchJavaInternal(sourceCode, inputs)
                 : executeInterpretedBatch(sourceCode, inputs, selected);
-        if (!dockerResult.compiled()) {
-            return executeHostProcessBatch(sourceCode, inputs, selected, start);
-        }
-        return dockerResult;
     }
 
     private BatchDockerResult executeInterpretedBatch(String sourceCode, List<String> inputs, String language) {
@@ -373,77 +376,4 @@ public class DockerExecutionService {
         }
     }
 
-    private BatchDockerResult executeHostProcessBatch(String sourceCode, List<String> inputs, String language, long start) {
-        Path tempDir = null;
-        String lang = language == null ? "java" : language.toLowerCase(Locale.ROOT);
-        try {
-            tempDir = Files.createTempDirectory("srh_host_exec_");
-            String fileName = switch (lang) {
-                case "python" -> "Main.py";
-                case "javascript" -> "Main.js";
-                default -> "Main.java";
-            };
-            Files.writeString(tempDir.resolve(fileName), sourceCode, StandardCharsets.UTF_8);
-
-            for (int i = 0; i < inputs.size(); i++) {
-                Files.writeString(tempDir.resolve("input-" + i + ".txt"), inputs.get(i) == null ? "" : inputs.get(i), StandardCharsets.UTF_8);
-            }
-
-            if ("java".equals(lang)) {
-                Process compileProcess = new ProcessBuilder("javac", "-proc:none", "Main.java")
-                        .directory(tempDir.toFile())
-                        .redirectErrorStream(true)
-                        .start();
-                String compileOutput = new String(compileProcess.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-                if (!compileProcess.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS) || compileProcess.exitValue() != 0) {
-                    compileProcess.destroyForcibly();
-                    return new BatchDockerResult(false, compileOutput.isBlank() ? "Compilation Failed" : compileOutput.trim(), List.of(), elapsedMs(start));
-                }
-            }
-
-            List<DockerResult> results = new ArrayList<>();
-            for (int i = 0; i < inputs.size(); i++) {
-                List<String> command = switch (lang) {
-                    case "python" -> List.of(hostPythonCommand(), "Main.py");
-                    case "javascript" -> List.of("node", "Main.js");
-                    default -> List.of("java", "-Xms16m", "-Xmx64m", "-cp", ".", "Main");
-                };
-
-                ProcessBuilder pb = new ProcessBuilder(command);
-                pb.directory(tempDir.toFile());
-                Process runProcess = pb.start();
-
-                Path inputFile = tempDir.resolve("input-" + i + ".txt");
-                if (Files.exists(inputFile) && Files.size(inputFile) > 0) {
-                    Files.copy(inputFile, runProcess.getOutputStream());
-                    runProcess.getOutputStream().close();
-                }
-
-                boolean finished = runProcess.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS);
-                if (!finished) {
-                    runProcess.destroyForcibly();
-                    results.add(new DockerResult(false, "", "Time Limit Exceeded", TIMEOUT_SECONDS * 1000, true));
-                    continue;
-                }
-
-                String stdout = new String(runProcess.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-                String stderr = new String(runProcess.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
-                boolean success = runProcess.exitValue() == 0;
-                results.add(new DockerResult(success, stdout, success ? null : "Runtime Error: " + stderr, elapsedMs(start), false));
-            }
-
-            return new BatchDockerResult(true, null, results, elapsedMs(start));
-
-        } catch (Exception e) {
-            return new BatchDockerResult(false, "System Execution Error: " + e.getMessage(), List.of(), elapsedMs(start));
-        } finally {
-            if (tempDir != null) deleteDirectory(tempDir);
-        }
-    }
-
-    private String hostPythonCommand() {
-        return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")
-                ? "python"
-                : "python3";
-    }
 }
