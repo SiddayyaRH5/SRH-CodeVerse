@@ -5,6 +5,7 @@ import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -32,6 +33,7 @@ public class CacheMetricsConfig {
     private final Map<String, AtomicLong> invalidations = new ConcurrentHashMap<>();
     private final AtomicInteger circuitOpenGauge = new AtomicInteger(0);
 
+    @Autowired
     public CacheMetricsConfig(ObjectProvider<MeterRegistry> registryProvider) {
         this.registry = registryProvider.getIfAvailable();
         if (this.registry != null) {
