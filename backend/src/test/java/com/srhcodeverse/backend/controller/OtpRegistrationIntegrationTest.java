@@ -38,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @TestPropertySource(properties = {
         "spring.datasource.url=jdbc:h2:mem:otpregistration;DB_CLOSE_DELAY=-1",
+        "codeverse.rate-limit.enabled=false",
         "spring.datasource.driver-class-name=org.h2.Driver",
         "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
         "jwt.secret=otp-registration-test-secret-key-at-least-32-bytes",
