@@ -95,7 +95,7 @@ public class CacheConfig implements CachingConfigurer {
             return wrappers.computeIfAbsent(name, cacheName -> {
                 CaffeineCache delegate = new CaffeineCache(
                         cacheName,
-                        hybridCacheService.getOrCreateLocalCache(cacheName),
+                        asObjectCache(hybridCacheService.getOrCreateLocalCache(cacheName)),
                         false);
                 return new InvalidatingCacheWrapper(delegate, invalidationService);
             });
@@ -105,6 +105,12 @@ public class CacheConfig implements CachingConfigurer {
         public Collection<String> getCacheNames() {
             return hybridCacheService.getCacheNames();
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static com.github.benmanes.caffeine.cache.Cache<Object, Object> asObjectCache(
+            com.github.benmanes.caffeine.cache.Cache<String, Object> cache) {
+        return (com.github.benmanes.caffeine.cache.Cache<Object, Object>) (com.github.benmanes.caffeine.cache.Cache<?, ?>) cache;
     }
 
     static final class InvalidatingCacheWrapper implements Cache {
