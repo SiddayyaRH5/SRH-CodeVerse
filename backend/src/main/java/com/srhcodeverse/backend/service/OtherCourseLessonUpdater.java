@@ -85,11 +85,10 @@ public class OtherCourseLessonUpdater {
                 }
 
                 if (blank(lesson.getQuiz())) {
-                    lesson.setQuiz(
-                        "Question: Explain the purpose of " + title +
-                        " in " + entry.getValue() +
-                        ". Give one practical example and describe its expected result."
-                    );
+                    lesson.setQuiz("""
+                        [{"question":"What is the main purpose of this lesson?","options":["To understand and apply the topic","To avoid practising the topic"],"answer":0},
+                         {"question":"How should you check your understanding?","options":["By testing a practical example","By skipping the example"],"answer":0}]
+                        """);
                     changed = true;
                 }
 
