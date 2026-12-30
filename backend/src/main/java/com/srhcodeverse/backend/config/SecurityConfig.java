@@ -149,6 +149,7 @@ public class SecurityConfig {
 
                 Set<String> origins = new LinkedHashSet<>(List.of(
                                 "https://srh-codeverse.vercel.app",
+                                "https://kodingtree.vercel.app",
                                 "https://srh-codeverse-5eo3ol4jh-sidus-projects-0ae5cf1a.vercel.app",
                                 "http://localhost:3000",
                                 "http://localhost:5173",
