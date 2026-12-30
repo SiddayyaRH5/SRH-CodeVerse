@@ -3,6 +3,7 @@ package com.srhcodeverse.backend.service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -36,6 +37,7 @@ public class RateLimitService {
     public record RateLimitResult(boolean allowed, long retryAfterSeconds) {
     }
 
+    @Autowired
     public RateLimitService(
             ObjectProvider<StringRedisTemplate> redisTemplateProvider,
             @Value("${codeverse.cache.key-namespace:srhcv:v1}") String keyNamespace) {
