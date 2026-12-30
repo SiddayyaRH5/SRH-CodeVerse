@@ -1,6 +1,7 @@
 package com.srhcodeverse.backend.service;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assumptions;
 
 import java.util.List;
 
@@ -11,8 +12,23 @@ class ExecutionServiceTest {
 
     private final ExecutionService executionService = new ExecutionService(new DockerExecutionService());
 
+    private void assumeDockerAvailable() {
+        boolean available = false;
+        try {
+            Process process = new ProcessBuilder("docker", "info")
+                    .redirectErrorStream(true).start();
+            available = process.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)
+                    && process.exitValue() == 0;
+            if (process.isAlive()) process.destroyForcibly();
+        } catch (Exception ignored) {
+            // Docker is optional on CI agents; sandbox behaviour is covered where Docker is available.
+        }
+        Assumptions.assumeTrue(available, "Docker daemon is required for sandbox integration tests");
+    }
+
     @Test
     void executesTwoSumFunctionStyleExamples() {
+        assumeDockerAvailable();
         String code = """
                 public int[] twoSum(int[] nums, int target) {
                     for (int i = 0; i < nums.length; i++)
@@ -33,6 +49,7 @@ class ExecutionServiceTest {
 
     @Test
     void executesLinkedListExamplesWithBareMethod() {
+        assumeDockerAvailable();
         String code = """
                 public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
                     ListNode dummy = new ListNode(0), tail = dummy;
@@ -61,6 +78,7 @@ class ExecutionServiceTest {
 
     @Test
     void executesLinkedListExamplesWithStudentDefinedNodes() {
+        assumeDockerAvailable();
         String code = """
                 class ListNode {
                     int val; ListNode next;
@@ -91,6 +109,7 @@ class ExecutionServiceTest {
 
     @Test
     void parsesNestedArraysAndStringsContainingCommas() {
+        assumeDockerAvailable();
         String code = """
                 public String[] describe(int[][] matrix, String[] labels) {
                     return new String[] { labels[0], String.valueOf(matrix[1][0]) };
@@ -108,6 +127,7 @@ class ExecutionServiceTest {
 
     @Test
     void marksIncorrectOutputAsFailed() {
+        assumeDockerAvailable();
         String code = "public int[] twoSum(int[] nums, int target) { return new int[] { 0, 0 }; }";
 
         ExecutionService.ExecutionOutcome outcome = executionService.runAgainstTestCases(
@@ -119,6 +139,7 @@ class ExecutionServiceTest {
 
     @Test
     void preservesPythonAndJavaScriptExecutionPaths() {
+        assumeDockerAvailable();
         ExecutionService.ExecutionOutcome python = executionService.runAgainstTestCases(
                 "import sys\nprint(sys.stdin.read().strip())",
                 List.of("python input"), List.of("python input"), "python");
@@ -140,6 +161,7 @@ class ExecutionServiceTest {
 
     @Test
     void executesTreeNodeFunctionWithStudentDefinedNodes() {
+        assumeDockerAvailable();
         String code = """
                 class TreeNode {
                     int val; TreeNode left; TreeNode right;
