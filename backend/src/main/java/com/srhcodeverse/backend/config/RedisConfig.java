@@ -4,6 +4,7 @@ import com.srhcodeverse.backend.service.CacheInvalidationService;
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.SocketOptions;
 import io.lettuce.core.TimeoutOptions;
+import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.resource.ClientResources;
 import io.lettuce.core.resource.DefaultClientResources;
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
@@ -69,7 +70,7 @@ public class RedisConfig {
 
         LettuceClientConfiguration clientConfig;
         if (redis.getPool().isEnabled()) {
-            GenericObjectPoolConfig<?> poolConfig = new GenericObjectPoolConfig<>();
+            GenericObjectPoolConfig<StatefulConnection<?, ?>> poolConfig = new GenericObjectPoolConfig<>();
             poolConfig.setMaxTotal(redis.getPool().getMaxActive());
             poolConfig.setMaxIdle(redis.getPool().getMaxIdle());
             poolConfig.setMinIdle(redis.getPool().getMinIdle());
